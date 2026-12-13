@@ -1,0 +1,24 @@
+# Cấu hình chạy trên Hugging Face Space.
+# Cập nhật theo cấu hình tốt nhất sau Giai đoạn 6.
+name: production
+embedding:
+  model: phongvt/uit-embedding-ft
+  query_prefix: ""
+  device: cpu                 # Space free chỉ có CPU
+index_dir: artifacts/index/finetuned
+hub:
+  model_repo: phongvt/uit-embedding-ft
+  dataset_repo: phongvt/uit-regulations   # tải index về index_dir khi khởi động
+retriever:
+  mode: hybrid
+  vector_k: 10
+  bm25_k: 10
+  weights: [0.6, 0.4]
+  final_k: 5
+llm:
+  provider: local             # chạy bằng transformers trên máy / Space
+  model: Qwen/Qwen3-1.7B
+  device: cpu
+  temperature: 0.1
+  max_new_tokens: 512
+  enable_thinking: false      # tắt chế độ "suy nghĩ" của Qwen3 để trả lời trực tiếp

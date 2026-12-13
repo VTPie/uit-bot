@@ -1,0 +1,15 @@
+# B. Chỉ BM25 (không dùng embedding)
+name: baseline_bm25
+embedding: null
+index_dir: artifacts/index/base
+retriever:
+  mode: bm25
+  bm25_k: 10
+  final_k: 5
+llm:
+  provider: local             # chạy bằng transformers trên máy / Space
+  model: Qwen/Qwen3-1.7B
+  device: mps
+  temperature: 0.1
+  max_new_tokens: 512
+  enable_thinking: false      # tắt chế độ "suy nghĩ" của Qwen3 để trả lời trực tiếp

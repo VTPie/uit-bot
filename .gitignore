@@ -1,0 +1,22 @@
+# Môi trường Python
+.venv/
+__pycache__/
+*.pyc
+
+# Bí mật (API key, token)
+.env
+
+# Bộ test (không công khai) và các câu sai chứa câu hỏi của bộ test
+data/eval/
+results/errors/
+
+# Chỉ mục build ra được (đẩy lên HF dataset repo, không commit)
+artifacts/
+
+# Cache, model tải về, checkpoint
+.cache/
+models/
+checkpoints/
+
+# macOS
+.DS_Store
