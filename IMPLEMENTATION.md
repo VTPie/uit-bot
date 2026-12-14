@@ -27,49 +27,8 @@ Tài liệu mô tả các giai đoạn xây dựng UIT Bot. Mỗi giai đoạn g
 
 **Công việc**
 - ✅ Tạo môi trường Python 3.12 bằng `uv venv` (thư mục `.venv/`) và cài `requirements.txt`.
-- ✅ Tạo cấu trúc thư mục:
-  ```
-  uit-bot/
-  ├── knowledge/                    14 file PDF gốc
-  ├── data/
-  │   ├── raw_md/                   Markdown thô sau trích xuất / OCR (chưa soát)
-  │   ├── processed/                Markdown đã soát tay, có YAML metadata
-  │   ├── chunks.jsonl              Các đoạn văn bản + metadata
-  │   ├── train/                    train.jsonl, val.jsonl (fine-tune embedding)
-  │   └── eval/                     test.jsonl (bộ test, không commit)
-  ├── artifacts/
-  │   └── index/
-  │       ├── base/                 Chỉ mục build bằng model gốc
-  │       └── finetuned/            Chỉ mục build bằng model fine-tune
-  ├── src/
-  │   ├── config.py                 Đọc file config + .env
-  │   ├── extract.py                PDF → data/raw_md/
-  │   ├── chunk.py                  data/processed/ → data/chunks.jsonl
-  │   ├── build_index.py            chunks.jsonl → artifacts/index/<base|finetuned>/
-  │   ├── retriever.py              Vector / BM25 / hybrid (dùng chung cho app và evaluate)
-  │   ├── prompts.py                Prompt cho LLM
-  │   ├── rag.py                    Chain LangChain
-  │   ├── gen_train.py              Sinh dữ liệu fine-tune → data/train/
-  │   └── evaluate.py               Đánh giá một config → results/
-  ├── notebooks/
-  │   └── finetune_embedding.ipynb  Fine-tune trên Colab / Kaggle
-  ├── configs/                      Mỗi cấu hình thí nghiệm là một file YAML
-  │   ├── baseline_vector.yaml      A. Vector, model gốc
-  │   ├── baseline_bm25.yaml        B. BM25
-  │   ├── baseline_hybrid.yaml      C. Hybrid, model gốc
-  │   ├── finetuned_vector.yaml     D. Vector, model fine-tune
-  │   ├── finetuned_hybrid.yaml     E. Hybrid, model fine-tune
-  │   └── production.yaml           Cấu hình chạy trên HF Space
-  ├── results/
-  │   ├── <tên config>.json         Chỉ số của từng cấu hình
-  │   ├── summary.md                Bảng so sánh các cấu hình
-  │   └── errors/                   Các câu trả lời sai (không commit)
-  ├── app.py                        Giao diện Gradio
-  └── requirements.txt
-  ```
-- ✅ `.gitignore`: bỏ qua `.venv/`, `.env`, `data/eval/`, `results/errors/`, `artifacts/`, cache.
+- ✅ Tạo cấu trúc thư mục (xem [README.md, mục 5](README.md#5-cấu-trúc-thư-mục)).
 - ✅ Khởi tạo git (nhánh `main`).
-- ✅ Tài khoản Hugging Face `phongvt`, `HF_TOKEN` (quyền write) lưu trong `.env`.
 - ✅ Chọn embedding model gốc: `AITeamVN/Vietnamese_Embedding`.
 - ✅ Chọn LLM: `Qwen/Qwen3-1.7B` chạy local bằng `transformers` (tắt chế độ thinking), đã điền vào phần `llm` của các file `configs/`. Không cần API key. HF Inference Providers không dùng được vì tài khoản không còn credit free (lỗi 402).
 - Kiểm tra truy cập GPU trên Colab hoặc Kaggle (bật GPU T4, chạy `!nvidia-smi`).
@@ -99,25 +58,37 @@ Tài liệu mô tả các giai đoạn xây dựng UIT Bot. Mỗi giai đoạn g
 | Nhóm | File | Cách xử lý |
 |---|---|---|
 | Có text, ít bảng | 20 | Trích xuất trực tiếp |
-| Có text, nhiều bảng | 4, 5 | Trích xuất, kiểm tra kỹ bảng |
-| Có text + sơ đồ quy trình | 6, 7 | Trích xuất text; sơ đồ viết lại thành các bước |
-| Hướng dẫn, đã xóa hình | 27 | Trích xuất trực tiếp phần chữ |
-| Scan, văn bản thường | 28, 29, 36 | OCR |
-| Scan, có bảng / biểu mẫu | 16, 17 | OCR (file 16 bỏ lớp text cũ bị lỗi) |
-| Scan, trang xoay + sơ đồ quy trình | 19, 32, 38 | Xoay trang, OCR, viết lại sơ đồ |
+| Có text, nhiều bảng | 4, 5 | Trích xuất, kiểm tra kỹ bảng (file 4: trang 16–20; file 5: trang 3, 6, 7, 9, 10) |
+| Có text + sơ đồ quy trình | 6, 7 | Trích xuất text; sơ đồ viết lại thành các bước. Sơ đồ file 6 trang 10–11 và file 7 trang 5, 10, 14, 17 là **ảnh chèn**, không có chữ, phải nhìn ảnh để viết lại. Sơ đồ file 6 trang 9 là hình vector, lấy được chữ nhưng các ô bị trộn thứ tự |
+| Hướng dẫn, đã xóa hình | 27 | Trích xuất phần chữ bằng pdfplumber (xem bước 6 ở 1.2). Trang 2 và 7 trống |
+| Scan, văn bản thường | 29, 36 | OCR |
+| Scan, có bảng / biểu mẫu | 16, 17 | OCR. File 16 bỏ lớp text cũ (lỗi font, ví dụ `TRUONG D~I HQC`). File 17 trang 7–10 là biểu mẫu khổ ngang in xoay, cần xoay thêm 90° |
+| Scan + sơ đồ quy trình | 19, 28, 32, 38 | OCR, viết lại sơ đồ. File 28 trang 9 là sơ đồ khổ ngang in xoay, cần xoay thêm 90° |
+
+**Kết quả khảo sát (14/12/2026):** 14 file, 153 trang, trong đó 61 trang scan phải OCR (file 16, 17, 19, 28, 29, 32, 36, 38). Mọi file scan bằng máy RICOH (17, 19, 28, 29, 32, 36, 38) đều có cờ `/Rotate 270` ở tất cả các trang; pymupdf tự áp dụng cờ này khi render nên các trang đứng thẳng. Sau khi render, Tesseract OSD chỉ phát hiện 5 trang cần xoay thêm: file 17 trang 7–10 và file 28 trang 9.
 
 ### 1.2. Công việc
-1. **Chọn công cụ OCR:** thử 2–3 công cụ (Docling, Marker, PaddleOCR, Tesseract `vie`, vision-LLM) trên cùng 2–3 trang mẫu. Chọn công cụ giữ dấu và số liệu tốt nhất.
-2. **Xử lý trang xoay:** phát hiện hướng trang (ví dụ Tesseract OSD) và xoay về đúng chiều trước khi OCR.
-3. **Trích xuất** toàn bộ file sang Markdown thô bằng `src/extract.py`, ghi vào `data/raw_md/`. Sau đó chép sang `data/processed/` để soát tay, nhờ vậy chạy lại `extract.py` không ghi đè lên phần đã sửa.
+1. ✅ **Chọn công cụ OCR:** đã chốt **Docling + Apple Vision** (`OcrMacOptions`, ngôn ngữ `vi-VT`). Kết quả so sánh và lưu ý xem mục 1.3.
+2. ✅ **Xử lý trang xoay:** render trang bằng pymupdf (tự áp dụng cờ `/Rotate` của PDF), sau đó chạy Tesseract OSD (`--psm 0`) trên ảnh và xoay thêm nếu OSD báo cần. Đã làm trong `src/extract.py`; khi chạy, script tự xoay đúng 5 trang như khảo sát ở 1.1 (file 17 trang 7–10, file 28 trang 9).
+3. ✅ **Trích xuất** toàn bộ file sang Markdown thô bằng `src/extract.py`, ghi vào `data/raw_md/`. Sau đó chép sang `data/processed/` để soát tay, nhờ vậy chạy lại `extract.py` không ghi đè lên phần đã sửa.
+   ```bash
+   python -m src.extract configs/extract.yaml                # cả 14 file, khoảng 75 giây trên M1 Pro
+   python -m src.extract configs/extract.yaml --only 16 27   # chỉ chạy vài file
+   python -m src.extract configs/extract.yaml --no-copy      # chạy thử, không chép sang processed/
+   ```
+   - Cách xử lý từng file khai báo trong `configs/extract.yaml`: `docling` (file có text; chỉ OCR vùng ảnh), `docling_ocr` (file scan; OCR toàn trang), `pdfplumber` (file 27).
+   - Làm sạch tự động: chuẩn hóa NFC, bỏ số trang và header/footer lặp; `Chương` thành `## Chương`, tên Điều thành `### Điều N.` (các Điều trong phần Quyết định ở đầu văn bản giữ là đoạn văn); heading khác do Docling nhận ra thành `####`.
+   - Mỗi trang bắt đầu bằng `<!-- page: N -->` để giữ số trang cho trích dẫn. Đầu file có YAML: `doc_id`, `source`, `method`, `ocr` (kèm phiên bản macOS), `rotated_pages`, `extracted_at`.
+   - Chữ trong ảnh / sơ đồ: Docling OCR được nhưng không đưa vào Markdown, nên script lấy riêng, xếp theo hàng, đặt dưới nhãn `> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]`.
+   - Kết quả kiểm tra: số Điều liên tục ở mọi văn bản chia theo Điều; 3 trang trống đều không mất nội dung (file 27 trang 2, 7 trống từ bản gốc; file 6 và 29 trang 13 có câu nối được Docling gộp lên trang trước).
 4. **Bảng:** chuyển sang Markdown table, kiểm tra không lệch cột.
-5. **Sơ đồ quy trình:** viết lại thành văn bản theo mẫu:
+5. **Sơ đồ quy trình:** tìm các khối `> [Hình: chữ OCR thô ...]` (sơ đồ dạng ảnh) và các bảng có cột là đơn vị, hàng là mốc thời gian (sơ đồ dạng làn), viết lại thành văn bản theo mẫu:
    ```
    [Mô tả sơ đồ: Quy trình cảnh báo sinh viên]
    Bước 1 (Phòng ĐTĐH): ...
    Bước 2 (Khoa): ... Nếu ... thì chuyển sang Bước 4, ngược lại ...
    ```
-6. **File 27 (hướng dẫn ĐKHP):** các ảnh chụp màn hình đã được xóa, chỉ cần trích xuất phần chữ. Dùng pdfplumber với `x_tolerance=1.5`, vì PyMuPDF đọc file này bị dính chữ (ví dụ "hệthống", "sẽtiến").
+6. ✅ **File 27 (hướng dẫn ĐKHP):** đã làm trong `src/extract.py` (hàm `fix_plumber_lines`). Các ảnh chụp màn hình đã được xóa, chỉ cần trích xuất phần chữ. Dùng pdfplumber với `x_tolerance=1.5`, vì PyMuPDF đọc file này bị dính chữ (ví dụ "hệthống", "sẽtiến", "ởngay"). pdfplumber tách chữ đúng nhưng đẩy ký hiệu đầu dòng `o` xuống một dòng riêng, nên cần một bước hậu xử lý để đưa nó về đầu dòng. Trang 2 và 7 trống.
 7. **Biểu mẫu phụ lục (file 7, 17):** chỉ giữ tên biểu mẫu, mục đích và người nộp. Không chép các ô trống.
 8. **Soát tay theo checklist:**
    - [ ] Dấu tiếng Việt đúng
@@ -125,11 +96,55 @@ Tài liệu mô tả các giai đoạn xây dựng UIT Bot. Mỗi giai đoạn g
    - [ ] Số Chương / Điều / Khoản đúng thứ tự
    - [ ] Bảng đủ hàng, đủ cột
    - [ ] Bỏ phần không cần (header lặp, chữ ký, con dấu, "Nơi nhận")
-9. **Thêm metadata YAML** vào đầu mỗi file: `doc_id`, `title`, `so_hieu`, `ngay_ban_hanh`, `doi_tuong`, `effective`, `thay_the` (nếu có).
+   - [ ] Thứ tự đoạn đúng (file scan đôi khi bị đảo, ví dụ file 16: mục "1. Đối tượng áp dụng" nằm trước câu dẫn "Phòng Kế hoạch Tài chính thông báo…")
+   - [ ] Heading đúng: heading `####` do Docling đoán chưa đáng tin (ví dụ file 28 tên Chương II bị cắt đôi); file 19 có `### Điều 3.` nhận nhầm từ phần Quyết định
+9. **Thêm metadata YAML** vào đầu mỗi file: `doc_id`, `title`, `so_hieu`, `ngay_ban_hanh`, `doi_tuong`, `effective`, `thay_the` (nếu có). `extract.py` đã điền sẵn `doc_id`, `source`, `method`, `ocr`, `pages`, `extracted_at`; các trường còn lại điền tay.
 
 **Đầu ra:** `data/raw_md/*.md` (bản thô), `data/processed/*.md` (14 file đã soát) và bảng ghi chú lỗi OCR thường gặp (dùng trong báo cáo).
 
 **Tiêu chí hoàn thành:** đọc lại mỗi file Markdown thấy đầy đủ, đúng so với PDF gốc. Toàn bộ sơ đồ và bảng đã được chuyển đổi.
+
+### 1.3. Chọn công cụ OCR (14/12/2026)
+
+**Cách thử:** 6 cấu hình trên 3 trang mẫu, render 300 dpi:
+
+| Trang mẫu | Đặc điểm |
+|---|---|
+| A: file 36, trang 1 | Văn bản thường, nhiều số hiệu và ngày tháng |
+| B: file 16, trang 1 | 2 bảng, trong đó 1 bảng có ô gộp |
+| C: file 32, trang 3 | Sơ đồ quy trình dạng làn (swimlane) |
+
+Bản chuẩn được chép tay từ ảnh, không tính phần chữ viết tay (số hiệu, ngày ký). Hai thước đo:
+- **Từ đúng:** F1 theo từ, không xét thứ tự; phản ánh lỗi dấu và lỗi chữ.
+- **Số/mã đúng:** số mục giữ đúng y nguyên trong danh sách con số, ngày tháng, mã văn bản, tỷ lệ %.
+
+**Kết quả:**
+
+| Công cụ | Từ đúng (A / B / C) | Số/mã đúng (A / B / C) | Bảng | Sơ đồ |
+|---|---|---|---|---|
+| **Docling + Apple Vision** | 0,97 / 0,91\* / 0,96 | **12/13 · 39/39 · 13/13** | ✅ Đúng cả bảng gộp ô | ✅ Thành bảng: hàng là mốc thời gian, cột là đơn vị |
+| Apple Vision (chạy riêng) | 0,95 / 0,96 / 0,98 | 13/13 · 36/39 · 13/13 | ❌ Chỉ có các dòng chữ | Chỉ có các dòng chữ |
+| Marker | 0,94 / 0,93 / 0,93 | 12/13 · 36/39 · 9/13 | ⚠️ Bảng đơn đúng, bảng gộp ô bị vỡ | ❌ Vỡ |
+| Tesseract `vie` (psm 3) | 0,93 / 0,87 / 0,83 | 8/13 · 28/39 · 10/13 | ❌ | ❌ Nhiều ký tự rác |
+| Docling + Tesseract | 0,93 / 0,82 / 0,75 | 6/13 · 28/39 · 7/13 | ⚠️ | ⚠️ |
+| Tesseract `vie` (psm 6) | 0,89 / 0,75 / 0,84 | 11/13 · 15/39 · 9/13 | ❌ | ❌ |
+
+\* Điểm thấp hơn thực tế vì Docling chép nội dung ô gộp vào từng ô con nên bị tính là thừa từ. Với RAG, cách này lại có lợi vì mỗi hàng của bảng tự đủ nghĩa.
+
+**Lỗi còn lại của Docling + Apple Vision** (cần bắt khi soát tay): sai dấu (`TRƯƠNG` → TRƯỜNG, `kế từ` → kể từ, `chê` → chế, `Kêt` → Kết), `P.DTĐH` → P.ĐTĐH, chữ viết tay đọc sai (`2H1`), đảo thứ tự đoạn (đoạn "2.1" nằm trước bảng thứ nhất; tiêu đề "Bước 1" nằm sau đoạn diễn giải của nó). Ngược lại, Tesseract sai ngay ở số hiệu văn bản: `134/2006/QĐ-TT`, `86 7/9Đ-DHQG`, `I7`, `546/QĐð`.
+
+**Tốc độ:** khoảng 1–3 giây mỗi trang trên M1 Pro.
+
+**Chưa thử:** PaddleOCR, EasyOCR (Docling + Apple Vision đã đủ tốt) và vision-LLM (để dành làm phương án dự phòng cho các sơ đồ là ảnh chèn trong file 6, 7).
+
+**Lưu ý: Apple Vision chỉ chạy trên macOS.**
+- Không ảnh hưởng Giai đoạn 2–7: các giai đoạn sau chỉ đọc `data/processed/` và `chunks.jsonl`, HF Space không chạy OCR.
+- Ảnh hưởng: không tái lập đúng kết quả OCR trên Linux / Windows / Colab; thêm văn bản mới cần máy Mac; kết quả có thể thay đổi nhẹ theo phiên bản macOS; Apple Vision là phần mềm đóng nên báo cáo chỉ ghi được phiên bản macOS.
+- Cách giảm rủi ro:
+  - Commit cả `data/raw_md/` để ai cũng xem được đầu ra OCR gốc.
+  - Cho chọn công cụ OCR qua config (`ocr_engine: ocrmac | tesseract`); không có macOS thì `extract.py` chuyển sang Tesseract và in cảnh báo.
+  - Ghi nguồn gốc vào metadata mỗi file, ví dụ `ocr: docling+ocrmac, macOS 27.2`.
+  - Trong `requirements.txt`, khai báo `ocrmac; sys_platform == "darwin"` để cài trên Linux / Colab không bị lỗi.
 
 ---
 

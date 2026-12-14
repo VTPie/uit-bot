@@ -1,0 +1,34 @@
+# Giai đoạn 1: trích xuất PDF sang Markdown thô.
+# Chạy: python -m src.extract configs/extract.yaml
+name: extract
+input_dir: knowledge
+output_dir: data/raw_md          # bản thô, chạy lại sẽ ghi đè
+processed_dir: data/processed    # bản soát tay, chỉ chép sang khi chưa có file
+
+ocr:
+  engine: ocrmac                 # ocrmac (Apple Vision, chỉ macOS) | tesseract
+  ocrmac_lang: [vi-VT]
+  tesseract_lang: [vie]
+  images_scale: 2.0              # tỷ lệ render trang đưa vào OCR (1.0 = 72 dpi, 2.0 = 144 dpi)
+  auto_rotate: true              # dùng Tesseract OSD để xoay thêm trang in ngang
+  osd_min_confidence: 5.0
+
+# Cách trích xuất từng file (xem IMPLEMENTATION.md, mục 1.1):
+#   docling     : đọc lớp text có sẵn, Docling dựng bảng và bố cục
+#   docling_ocr : OCR toàn trang (bỏ qua lớp text cũ nếu có)
+#   pdfplumber  : đọc text bằng pdfplumber (x_tolerance=1.5)
+files:
+  4-quy-dinh-ve-he-tai-nang: docling
+  5-quy-dinh-ve-ngoai-ngu: docling
+  6-quy-dinh-ve-kltn: docling
+  7-quy-dinh-ve-thi-tap-trung: docling
+  16-quy-dinh-ve-hoc-phi: docling_ocr
+  17-quy-dinh-ve-ho-tro-cbkh: docling_ocr
+  19-quy-trinh-ve-nop-kltn: docling_ocr
+  20-quy-dinh-ve-he-tien-tien: docling
+  27-quy-trinh-dkhp: pdfplumber
+  28-quy-dinh-ve-dao-tao-song-nganh: docling_ocr
+  29-quy-dinh-ve-datn-doanh-nghiep: docling_ocr
+  32-quy-trinh-canh-bao-sv: docling_ocr
+  36-quy-dinh-ve-datn: docling_ocr
+  38-quy-trinh-xu-ly-hoc-vu: docling_ocr

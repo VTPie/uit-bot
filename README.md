@@ -75,20 +75,44 @@ ONLINE (Hugging Face Space)
 
 ```
 uit-bot/
-├── knowledge/                 14 file PDF gốc
+├── knowledge/                    14 file PDF gốc
 ├── data/
-│   ├── raw_md/                Markdown thô sau trích xuất / OCR
-│   ├── processed/             Markdown đã soát tay, có metadata
-│   ├── chunks.jsonl           Các đoạn văn bản + metadata
-│   ├── train/                 Dữ liệu fine-tune embedding
-│   └── eval/                  Bộ test (không commit)
-├── artifacts/index/           Chỉ mục tìm kiếm (base/, finetuned/)
-├── src/                       Code: trích xuất, chunking, build index, retriever, RAG, đánh giá
-├── notebooks/                 Notebook fine-tune embedding (Colab / Kaggle)
-├── configs/                   Cấu hình từng thí nghiệm và cấu hình production
-├── results/                   Kết quả đánh giá
-├── app.py                     Giao diện Gradio
-└── requirements.txt
+│   ├── raw_md/                   Markdown thô sau trích xuất / OCR (chưa soát)
+│   ├── processed/                Markdown đã soát tay, có YAML metadata
+│   ├── chunks.jsonl              Các đoạn văn bản + metadata
+│   ├── train/                    train.jsonl, val.jsonl (fine-tune embedding)
+│   └── eval/                     test.jsonl (bộ test, không commit)
+├── artifacts/
+│   └── index/
+│       ├── base/                 Chỉ mục build bằng model gốc
+│       └── finetuned/            Chỉ mục build bằng model fine-tune
+├── src/
+│   ├── config.py                 Đọc file config + .env
+│   ├── extract.py                PDF → data/raw_md/
+│   ├── chunk.py                  data/processed/ → data/chunks.jsonl
+│   ├── build_index.py            chunks.jsonl → artifacts/index/<base|finetuned>/
+│   ├── retriever.py              Vector / BM25 / hybrid (dùng chung cho app và evaluate)
+│   ├── prompts.py                Prompt cho LLM
+│   ├── rag.py                    Chain LangChain
+│   ├── gen_train.py              Sinh dữ liệu fine-tune → data/train/
+│   └── evaluate.py               Đánh giá một config → results/
+├── notebooks/
+│   └── finetune_embedding.ipynb  Fine-tune trên Colab / Kaggle
+├── configs/                      Mỗi cấu hình thí nghiệm là một file YAML
+│   ├── baseline_vector.yaml      A. Vector, model gốc
+│   ├── baseline_bm25.yaml        B. BM25
+│   ├── baseline_hybrid.yaml      C. Hybrid, model gốc
+│   ├── finetuned_vector.yaml     D. Vector, model fine-tune
+│   ├── finetuned_hybrid.yaml     E. Hybrid, model fine-tune
+│   └── production.yaml           Cấu hình chạy trên HF Space
+├── results/
+│   ├── <tên config>.json         Chỉ số của từng cấu hình
+│   ├── summary.md                Bảng so sánh các cấu hình
+│   └── errors/                   Các câu trả lời sai (không commit)
+├── app.py                        Giao diện Gradio
+├── requirements.txt
+├── .env                          HF_TOKEN và biến môi trường bí mật (không commit)
+└── .gitignore                    Bỏ qua .venv/, .env, data/eval/, results/errors/, artifacts/, cache
 ```
 
 ## 6. Các repo trên Hugging Face
