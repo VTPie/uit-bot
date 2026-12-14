@@ -1,5 +1,11 @@
 ---
 doc_id: 5-quy-dinh-ve-ngoai-ngu
+title: "Quy định đào tạo ngoại ngữ đối với hệ đại học chính quy"
+so_hieu: "956/QĐ-ĐHCNTT"
+ngay_ban_hanh: "2026-08-10"
+effective: "2026-08-10"
+doi_tuong: "Sinh viên đại học chính quy (CTC, CTA, CTTN, CTTT, VB2, LT); bắt buộc với khóa tuyển sinh từ năm 2026, đào tạo từ năm học 2026-2027"
+thay_the: []
 source: knowledge/5-quy-dinh-ve-ngoai-ngu.pdf
 method: docling
 ocr: ocrmac (Apple Vision), chỉ vùng ảnh, macOS 27.2.1
@@ -9,11 +15,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 956/QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập -Tự do - Hạnh phúc
 
 Tp.Hồ Chí Minh, ngày 10 tháng 8 năm 2026
 
@@ -39,16 +41,7 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học,
 - Điều 2. Quyết định này có hiệu lực kể từ ngày ký.
 - Điều 3. Các Ông/Bà Trưởng các Phòng, Ban, Khoa, Trung tâm Phát triển Công nghệ thông tin, Trung tâm Ngoại ngữ và đơn vị có liên quan chịu trách nhiệm thi hành Quyết định này.
 
-| Nơi nhận: - Như Điều 3;   | KT.HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG   |
-|---------------------------|----------------------------------|
-| - Lưu: VT, ĐTĐH (Nh)      |                                  |
-|                           | (đã ký)                          |
-|                           | Nguyễn Lưu Thùy                  |
-|                           | Ngân                             |
-
 <!-- page: 2 -->
-
-ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 
 #### QUY ĐỊNH ĐÀO TẠO NGOẠI NGỮ ĐỐI VỚI HỆ ĐẠI HỌC CHÍNH QUY CỦA TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 
@@ -66,11 +59,9 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học,
 
 1. Chương trình giảng dạy tiếng Anh nhằm mục đích giúp sinh viên:
 - a) Phát triển toàn diện 4 kỹ năng sử dụng tiếng Anh tổng quát: nghe, nói, đọc, viết; phát triển kỹ năng sử dụng tiếng Anh chuyên ngành ở mức độ phù hợp với trình độ đào tạo, ngành đào tạo và loại chương trình đào tạo.
-- b) Đáp ứng được chuẩn ngoại ngữ tiếng Anh đầu ra để xét tốt nghiệp theo quy định của Bộ GD&amp;ĐT, ĐHQG-HCM.
+- b) Đáp ứng được chuẩn ngoại ngữ tiếng Anh đầu ra để xét tốt nghiệp theo quy định của Bộ GD&ĐT, ĐHQG-HCM.
 2. Các ngoại ngữ khác tiếng Anh được đưa vào nhằm khuyến khích sinh viên học tập để đáp ứng nhu cầu đa dạng của thị trường lao động.
 3. Các chuẩn quá trình được xây dựng nhằm thúc đẩy sinh viên học ngoại ngữ. Việc xét chuẩn quá trình thực hiện theo Điều 11 của Quy định này. Không xét chuẩn quá trình đối với chương trình đào tạo có ngoại ngữ khác tiếng Anh, khác tiếng Nhật, chương trình đào tạo VB2, LT.
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập -Tự do - Hạnh phúc
 
 <!-- page: 3 -->
 
@@ -79,8 +70,8 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học,
 Các văn bằng, chứng chỉ, chứng nhận quy định tại Điều này được sử dụng để xét miễn học, xét chuẩn quá trình, xét điều kiện học môn học ngoại ngữ chuyên môn, xét điều kiện làm khóa luận tốt nghiệp và xét chuẩn ngoại ngữ để tốt nghiệp.
 
 1. Trường công nhận cả chứng chỉ IELTS Academic và IELTS General.
-2. Trường công nhận chứng chỉ theo khung năng lực ngoại ngữ 6 bậc được cấp bởi các cơ sở đào tạo được Bộ GD&amp;ĐT cho phép.
-3. Trường công nhận các loại chứng chỉ tiếng Anh quốc tế khác chưa được liệt kê trong Quy định này theo quy định hiện hành của Bộ GD&amp;ĐT, ĐHQG-HCM hoặc do Hiệu trưởng xem xét quyết định.
+2. Trường công nhận chứng chỉ theo khung năng lực ngoại ngữ 6 bậc được cấp bởi các cơ sở đào tạo được Bộ GD&ĐT cho phép.
+3. Trường công nhận các loại chứng chỉ tiếng Anh quốc tế khác chưa được liệt kê trong Quy định này theo quy định hiện hành của Bộ GD&ĐT, ĐHQG-HCM hoặc do Hiệu trưởng xem xét quyết định.
 4. Trường công nhận văn bằng tốt nghiệp đại học, trên đại học mà ngôn ngữ sử dụng toàn phần trong đào tạo (không thông qua phiên dịch) là tiếng Anh, tiếng Pháp, tiếng Nhật; văn bằng tốt nghiệp cử nhân ngoại ngữ, sư phạm ngoại ngữ tiếng Anh, tiếng Pháp, tiếng Nhật được tổ chức đào tạo tại Việt Nam.
 
 ## Chương II. - CHƯƠNG TRÌNH GIẢNG DẠY VÀ TỔ CHỨC ĐÀO TẠO NGOẠI NGỮ
@@ -131,7 +122,7 @@ Chương trình giảng dạy tiếng Nhật được thiết kế theo từng C
 
 Bảng 2. Trình độ để xét miễn môn học tiếng Anh
 
-|   Chứng chỉ/Chứng nhận - TOEIC - Nghe Đọc |   Chứng chỉ/Chứng nhận - TOEIC - Nói Viết | Chứng chỉ/Chứng nhận - TOEFL iBT (thang điểm - mới)   | Chứng chỉ/Chứng nhận - IELTS   |   Chứng chỉ/Chứng nhận - VNU - -EPT | Chứng chỉ/Chứng nhận - VSTEP          | Chứng chỉ/Chứng nhận - Cambridge English    | Môn học được miễn - CTC/ - CTTN   | Môn học được miễn - CTA   | Môn học được miễn - CTTT   |
+|   Chứng chỉ/Chứng nhận - TOEIC - Nghe Đọc |   Chứng chỉ/Chứng nhận - TOEIC - Nói Viết | Chứng chỉ/Chứng nhận - TOEFL iBT (thang điểm - mới)   | Chứng chỉ/Chứng nhận - IELTS   |   Chứng chỉ/Chứng nhận - VNU-EPT | Chứng chỉ/Chứng nhận - VSTEP          | Chứng chỉ/Chứng nhận - Cambridge English    | Môn học được miễn - CTC/ - CTTN   | Môn học được miễn - CTA   | Môn học được miễn - CTTT   |
 |-------------------------------------------|-------------------------------------------|-------------------------------------------------------|--------------------------------|-------------------------------------|---------------------------------------|---------------------------------------------|-----------------------------------|---------------------------|----------------------------|
 |                                       350 |                                       100 | 2,5                                                   | 3,5                            |                                 152 | VSTEP-từ điểm 2,5 đến cận 3,0         | Cambridge English Scale từ 140 đến 144 điểm | Mã môn học PET01 hoặc IEL01       |                           |                            |
 |                                       400 |                                       120 | 3,0                                                   | 4,0                            |                                 165 | VSTEP-từ điểm 3,0 đến cận 4           | Cambridge English Scale từ 145 đến 150 điểm | Mã môn học PET02 hoặc IEL02       |                           |                            |
@@ -175,12 +166,13 @@ Bảng 3. Trình độ để xét miễn môn học tiếng Nhật
 
 - a) Sau 2 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt môn học tiếng Anh trong CTĐT là môn học PET01 hoặc IEL01. Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
 - b) Sau 4 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt môn học tiếng Anh trong CTĐT là môn học PET02 hoặc IEL02. Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
-2. Đối với sinh viên chương trình CTA:
-- a) Sau 2 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt môn học tiếng Anh trong CTĐT là môn học IEL04. Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ
+
+#### 2. Đối với sinh viên chương trình CTA:
+
+- a) Sau 2 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt môn học tiếng Anh trong CTĐT là môn học IEL04. Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
 
 <!-- page: 8 -->
 
-- ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
 - b) Sau 3 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt môn học tiếng Anh trong CTĐT là môn học IEL05. Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
 - c) Sau 4 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt chuẩn đầu ra để xét tốt nghiệp (theo Bảng 6 của Quy định này). Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
 
@@ -194,7 +186,7 @@ Bảng 3. Trình độ để xét miễn môn học tiếng Nhật
 
 ### Điều 12. Điều kiện xét cho sinh viên CTTT làm khóa luận tốt nghiệp
 
-Đối với sinh viên CTTT, để làm khóa luận tốt nghiệp sinh viên phải đáp ứng điều kiện được quy định tại Bảng 4 .
+Đối với sinh viên CTTT, để làm khóa luận tốt nghiệp sinh viên phải đáp ứng điều kiện được quy định tại Bảng 4.
 
 <!-- page: 9 -->
 
@@ -218,7 +210,7 @@ Bảng 4. Chứng chỉ, chứng nhận tiếng Anh dùng để xét đăng ký 
 
 #### Bảng 5. Chứng chỉ, chứng nhận tiếng Anh dùng để xét công nhận tốt nghiệp
 
-| Chứng chỉ Chương trình   |   TOEIC - Nghe Đọc |   TOEIC - Nói Viết | TOEFL iBT (thang điểm mới)   | IELTS   | Cambridge English                           |   VNU- EPT | VSTEP                                  |
+| Chứng chỉ Chương trình   |   TOEIC - Nghe Đọc |   TOEIC - Nói Viết | TOEFL iBT (thang điểm mới)   | IELTS   | Cambridge English                           |    VNU-EPT | VSTEP                                  |
 |--------------------------|--------------------|--------------------|------------------------------|---------|---------------------------------------------|------------|----------------------------------------|
 | VB2, LT, CTC             |                450 |                185 | 3                            | 4,5     | Cambridge English Scale từ 145 đến 150 điểm |        176 | Bậc 3                                  |
 | CTTN                     |                555 |                205 | 4                            | 5,5     | Cambridge English Scale từ 161 đến 167 điểm |        251 | Bậc 4 (điểm trung bình từ 6 đến cận 7) |
@@ -284,38 +276,4 @@ Chủ trì biên soạn chương trình đào tạo, đề cương chi tiết, t
 
 Trong quá trình thực hiện, bản Quy định này có thể được sửa đổi, bổ sung phù hợp với yêu cầu thực tế và theo các quy định của Nhà nước, Bộ Giáo dục và Đào tạo, ĐHQG-HCM và của Trường.
 
-#### KT.HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG
-
-(đã ký)
-
-#### Nguyễn Lưu Thùy Ngân
-
 <!-- page: 13 -->
-
-#### MỤC LỤC
-
-| CHƯƠNG I - NHỮNG QUY ĐỊNH CHUNG....................................................................                                                                                                                   | 1       |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
-| Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng ..........................................................                                                                                                            | 1       |
-| Điều 2. Mục đích đào tạo ngoại ngữ ...............................................................................                                                                                                    | 1       |
-| Điều 3. Văn bằng, chứng chỉ, chứng nhận được Trường công nhận trong đào tạo ngoại ngữ .........................................................................................................................       | 2       |
-| CHƯƠNG II - CHƯƠNG TRÌNH GIẢNG DẠY VÀ TỔ CHỨC ĐÀO TẠO NGOẠI NGỮ ....................................................................................................................................                  | 2       |
-| Điều 4. Chương trình giảng dạy tiếng Anh .....................................................................                                                                                                        | 2       |
-| Điều 5. Chương trình giảng dạy tiếng Nhật ....................................................................                                                                                                        | 3       |
-| Điều 6. Kiểm tra tiếng Anh để xếp lớp đầu khóa cho sinh viên chính quy thuộc CTC, CTTN, CTTT ........................................................................................................                 | 4       |
-| Điều 7. Xét miễn các môn học tiếng Anh .......................................................................                                                                                                        | 4       |
-| Điều 8. Xét miễn các môn học tiếng Nhật.......................................................................                                                                                                        | 5       |
-| Điều 9. Thời điểm xét miễn các môn học tiếng Anh đối với chứng chỉ, chứng nhận                                                                                                                                        | ..... 6 |
-| Điều 10. Cách tính điểm, số tín chỉ tích lũy các môn học ngoại ngữ được miễn học                                                                                                                                      | ..... 6 |
-| Điều 11. Chuẩn quá trình về ngoại ngữ ...........................................................................                                                                                                     | 6       |
-| Điều 12. Điều kiện xét cho sinh viên CTTT làm khóa luận tốt nghiệp...........................                                                                                                                         | 7       |
-| Điều 13. Văn bằng, chứng chỉ, chứng nhận được sử dụng để công nhận đạt chuẩn xét tốt nghiệp ...................................................................................................................       | 8       |
-| CHƯƠNG III - GIẢNG DẠY CHUYÊN NGÀNH BẰNG NGOẠI NGỮ .......................                                                                                                                                            | 9       |
-| Điều 14. Chương trình giảng dạy và tổ chức giảng dạy NNCM .....................................                                                                                                                       | 9       |
-| Điều 15. Yêu cầu về cán bộ giảng dạy NNCM .............................................................                                                                                                               | 10      |
-| Điều 16. Quyền lợi của sinh viên học NNCM ..............................................................                                                                                                              | 10      |
-| CHƯƠNG IV - TỔ CHỨC THỰC HIỆN .........................................................................                                                                                                               | 10      |
-| Điều 17. Trách nhiệm của Phòng Đào tạo Đại học, Văn phòng các chương trình đặc biệt ................................................................................................................................. | 10      |
-| Điều 18. Trách nhiệm của Trung tâm Ngoại ngữ ..........................................................                                                                                                               | 10      |
-| Điều 19. Trách nhiệm của các Khoa phụ trách các ngành đào tạo ................................                                                                                                                        | 10      |
-| Điều 20. Điều khoản thi hành ........................................................................................                                                                                                 | 11      |

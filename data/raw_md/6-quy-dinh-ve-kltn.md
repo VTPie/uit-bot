@@ -9,8 +9,6 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
-
 #### QUY ĐỊNH
 
 #### Về Khóa luận tốt nghiệp cho bậc đại học hệ chính quy
@@ -197,12 +195,6 @@ Thù lao hướng dẫn và tổ chức các hội đồng được chi trả th
 Quy định này có hiệu lực thi hành kể từ ngày ký. Mọi quy định trước đây trái với quy định này đều bãi bỏ.
 
 Mọi sự thay đổi, hoặc bổ sung về nội dung, các điều khoản của quy định này do Hiệu trưởng quyết định.
-
-#### KT. HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG
-
-(Đã ký)
-
-#### Nguyễn Lưu Thùy Ngân
 
 <!-- page: 8 -->
 

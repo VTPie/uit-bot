@@ -10,11 +10,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP. HCM TRƯƠNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 547/QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 Thành phố Hồ Chí Minh, ngày 01 tháng 6 năm 2023
 
@@ -42,22 +38,7 @@ Theo đề nghị của Trưởng phòng Đào tạo Sau đại học và Khoa h
 
 Quyết định có hiệu lực kể từ ngày k . p
 
-#### Nơi nhận:
-
-- Như Điều 3;
-- Lưu: VT, ĐTSĐH-KHCN (C).
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> GIA THÂN, EU TRƯỞNG
-> PHO
-> TRƯỢNG ĐẶT HỌC CÔNG NGHỆN Ổ THÔNG TIN
-> Fo Nguyễn Hoàng Tú Anh
-
 <!-- page: 2 -->
-
-#### ĐẠI HỌC QUỐC GIA TP. HCM TRƯƠNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 #### QUY ĐỊNH
 
@@ -91,13 +72,6 @@ Tên bài báo khoa học: Advanced ML method in...
 Nguyen van A',,...
 
 1. University of Information Technology, Ho Chi Minh City, Vietnam
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> THAI
-> TRƯỜ
-> ĐẠI I
-> CONG
-> THÔI
 
 <!-- page: 3 -->
 
@@ -175,20 +149,9 @@ Trường tổ chức 2 đợt xét mỗi năm vào tháng 6 và tháng 11. Phò
 - Quy định này được áp dụng cho các bài báo khoa học có sự tham gia của SV, HVCH, NCS được công bố kể từ tháng 05 năm 2023.
 - Trong quá trình thực hiện, nếu có vấn đề phát sinh hoặc khó khăn, vướng mắc thì các đơn vị, cá nhân kịp thời phản ánh về phòng ĐTSĐH&amp;KHCN để báo cáo Hiệu trưởng xem xét, quyết định sửa đổi, bổ sung cho phù hợp.
 
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> HIỆU TRƯỞNG 1
-> THANA | PHO
-> TRƯỜNG
-> ĐẠI HỌC
-> CONG NGHE
-> O THÔNG TIN
-> To Ngựyền Hoàng Tú Anh
-
 <!-- page: 7 -->
 
 Phụ lục 1: Mẫu này được trình bày ngang (Landscape) (Khoa thực hiện)
-
-Trường Đại học Công nghệ Thông tin
 
 Khoa: ....
 
@@ -219,8 +182,6 @@ Trưởng Khoa năm
 <!-- page: 8 -->
 
 Phụ lục 2: Mẫu này được trình bày ngang (Landscape) (Khoa thực hiện)
-
-Trường Đại học Công nghệ Thông tin
 
 Khoa: ....
 
@@ -256,8 +217,6 @@ Trưởng Khoa năm
 
 Phụ lục 3: Mẫu này được trình bày ngang (Landscape)
 
-Trường Đại học Công nghệ Thông tin
-
 Phòng ĐTSĐH&amp; KHCN
 
 #### BẢNG TỔNG HỢP ĐỂ XUẤT MỨC HỖ TRỢ CÔNG BÓ KHOA HỌC
@@ -285,8 +244,6 @@ Ngày tháng năm
 Trưởng phòng Phụ lục 4: Mâu này được trình bày ngang (Landscape)
 
 <!-- page: 10 -->
-
-Trường Đại học Công nghệ Thông tin
 
 Phòng ĐTSĐH&amp; KHCN
 
@@ -320,8 +277,6 @@ Trưởng phòng năm
 
 #### Phụ lục 5 (Khoa thực hiện)
 
-TRƯỜNG ĐH CÔNG NGHỆ THÔNG TIN
-
 KHOA/BỘ MÔN: .
 
 #### DANH SÁCH TUYÊN DƯƠNG NGHIÊN CỨU KHOA HỌC
@@ -351,8 +306,6 @@ Ngày tháng năm
 Trưởng Khoa Phụ lục 7
 
 <!-- page: 12 -->
-
-TRƯỜNG ĐH CÔNG NGHỆ THÔNG TIN
 
 #### PHÒNG ĐTSĐH&amp; KHCN
 

@@ -10,13 +10,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Sô: 112 /QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-
-#### Độc lập -Tự do - Hạnh phúc
 
 TP. Hồ Chí Minh, ngày 01 tháng 1năm 2024
 
@@ -41,54 +35,11 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học.
 - Điều 1. Ban hành kèm theo quyết định này "Quy định đào tạo song ngành trình độ đại học hệ chính quy của Trường Đại học Công nghệ Thông tin".
 - Điều 2. Quyết định này có hiệu lực kể từ ngày ký. Các Ông/Bà Trưởng các Phòng, Ban, Khoa, VPCCTĐB, Bộ môn có liên quan chịu trách nhiệm thi hành Quyết định này.
 
-Nguyên Lưu Thùy Ngân
-
-#### Nơi nhận:
-
-- Như Điều 2;
-- Lưu: VT, ĐTĐH (Ta).
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> ỔKH. HIẸU TRƯỞNG
-> PHỞ FAỆY TRƯỞNG
-> ĐẠI HỌC
-> CÔNG NGHE
-> CÓH | THÔNG TIN | taan
-> HN!
-
 <!-- page: 2 -->
-
-ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 #### QUY ĐỊNH ĐÀO TẠO SONG NGÀNH TRÌNH ĐỘ ĐẠI HỌC HỆ CHÍNH QUY CỦA TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 
 (Ban hành kèm theo Quyết định số: 112/QĐ-ĐHCNTT, ngày 01 tháng 12năm 2023 của Hiệu trưởng Trường Đại học Công nghệ Thông tin)
-
-#### MỤC LỤC
-
-| CHƯƠNG I. NHỮNG QUY ĐỊNH CHUNG.                                                                                            |     |
-|----------------------------------------------------------------------------------------------------------------------------|-----|
-| Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng.                                                                           |     |
-| Điều 2. Giải thích từ ngữ..                                                                                                |     |
-| Điều 3. Mục tiêu                                                                                                           |     |
-| CHƯƠNG II. NỘI DUNG VÀ CẦU TRÚC CHƯƠNG TRÌNH ĐÀO TẠO SONG NGÀNH..2                                                         |     |
-| Điều 4. Nội dung và cấu trúc CTĐT song ngành                                                                               | . 2 |
-|                                                                                                                            | . 2 |
-| CHƯƠNG III. ĐIỀU KIỆN, HỒ SƠ ĐĂNG KÝ HỌC SONG NGÀNH                                                                        | 2   |
-| Điều 5. Điều kiện đăng ký học song ngành CHƯƠNG IV. TỔ CHỨC ĐÀO TẠO, QUẢN LÝ SINH VIÊN, ĐIỀU KIỆN TỐT NGHIỆP VÀ CẤP BĂNG.. | . 3 |
-| Điều 6. Tổ chức đào tạo ..                                                                                                 | 3   |
-|                                                                                                                            | ‚4  |
-| Điều 7. Công tác tài chính                                                                                                 |     |
-| Điều 8. Quản lý sinh viên.                                                                                                 | .4  |
-| Điều 9. Điều kiện tốt nghiệp và cấp băng ...                                                                               | 4   |
-| CHƯƠNG V. TỔ CHỨC THỰC HIỆN                                                                                                |     |
-| Điều 10. Trách nhiệm chung.                                                                                                | 5   |
-| Điều 11. Trách nhiệm cụ thể..                                                                                              |     |
-| PHỤ LỤC 1. QUY TRÌNH ĐĂNG KÝ, TỎ CHỨC ĐÀO TẠO VÀ XÉT TỐT NGHIỆP ĐỐI VỚI ĐÀO TẠO SONG NGANH                                 |     |
-| 1. Lưu đồ quy trình..                                                                                                      |     |
-| 2. Diễn giải các bước của quy trình                                                                                        | 1   |
 
 <!-- page: 3 -->
 
@@ -215,14 +166,6 @@ Các đơn vị trong Trường tăng cường tuyên truyền để SV biết, 
 2. Các đơn vị khác trong Trường có trách nhiệm phối hợp hỗ trợ, quản lý SV theo đúng chức năng, nhiệm vụ của đơn vị.
 
 Trong quá trình triển khai thực hiện, nếu có gì chưa hợp lý, cần sửa đổi bổ sung, các đơn vị đề xuất (thông qua P.ĐTĐH) để trình Hiệu trưởng xem xét điều chỉnh.
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> GINKT MIỆU TRƯỞNG
-> PHỞMEC | TRƯỞNG
-> ĐẠI HỌC
-> CÔNG NGHY
-> DÖH | THÔNG TIN
-> IỲQ guyên Lưu Thùy Ngân
 
 <!-- page: 8 -->
 

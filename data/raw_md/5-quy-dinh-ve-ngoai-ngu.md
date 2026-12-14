@@ -9,11 +9,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 956/QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập -Tự do - Hạnh phúc
 
 Tp.Hồ Chí Minh, ngày 10 tháng 8 năm 2026
 
@@ -39,16 +35,7 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học,
 - Điều 2. Quyết định này có hiệu lực kể từ ngày ký.
 - Điều 3. Các Ông/Bà Trưởng các Phòng, Ban, Khoa, Trung tâm Phát triển Công nghệ thông tin, Trung tâm Ngoại ngữ và đơn vị có liên quan chịu trách nhiệm thi hành Quyết định này.
 
-| Nơi nhận: - Như Điều 3;   | KT.HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG   |
-|---------------------------|----------------------------------|
-| - Lưu: VT, ĐTĐH (Nh)      |                                  |
-|                           | (đã ký)                          |
-|                           | Nguyễn Lưu Thùy                  |
-|                           | Ngân                             |
-
 <!-- page: 2 -->
-
-ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 
 #### QUY ĐỊNH ĐÀO TẠO NGOẠI NGỮ ĐỐI VỚI HỆ ĐẠI HỌC CHÍNH QUY CỦA TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 
@@ -69,8 +56,6 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học,
 - b) Đáp ứng được chuẩn ngoại ngữ tiếng Anh đầu ra để xét tốt nghiệp theo quy định của Bộ GD&amp;ĐT, ĐHQG-HCM.
 2. Các ngoại ngữ khác tiếng Anh được đưa vào nhằm khuyến khích sinh viên học tập để đáp ứng nhu cầu đa dạng của thị trường lao động.
 3. Các chuẩn quá trình được xây dựng nhằm thúc đẩy sinh viên học ngoại ngữ. Việc xét chuẩn quá trình thực hiện theo Điều 11 của Quy định này. Không xét chuẩn quá trình đối với chương trình đào tạo có ngoại ngữ khác tiếng Anh, khác tiếng Nhật, chương trình đào tạo VB2, LT.
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập -Tự do - Hạnh phúc
 
 <!-- page: 3 -->
 
@@ -284,38 +269,4 @@ Chủ trì biên soạn chương trình đào tạo, đề cương chi tiết, t
 
 Trong quá trình thực hiện, bản Quy định này có thể được sửa đổi, bổ sung phù hợp với yêu cầu thực tế và theo các quy định của Nhà nước, Bộ Giáo dục và Đào tạo, ĐHQG-HCM và của Trường.
 
-#### KT.HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG
-
-(đã ký)
-
-#### Nguyễn Lưu Thùy Ngân
-
 <!-- page: 13 -->
-
-#### MỤC LỤC
-
-| CHƯƠNG I - NHỮNG QUY ĐỊNH CHUNG....................................................................                                                                                                                   | 1       |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
-| Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng ..........................................................                                                                                                            | 1       |
-| Điều 2. Mục đích đào tạo ngoại ngữ ...............................................................................                                                                                                    | 1       |
-| Điều 3. Văn bằng, chứng chỉ, chứng nhận được Trường công nhận trong đào tạo ngoại ngữ .........................................................................................................................       | 2       |
-| CHƯƠNG II - CHƯƠNG TRÌNH GIẢNG DẠY VÀ TỔ CHỨC ĐÀO TẠO NGOẠI NGỮ ....................................................................................................................................                  | 2       |
-| Điều 4. Chương trình giảng dạy tiếng Anh .....................................................................                                                                                                        | 2       |
-| Điều 5. Chương trình giảng dạy tiếng Nhật ....................................................................                                                                                                        | 3       |
-| Điều 6. Kiểm tra tiếng Anh để xếp lớp đầu khóa cho sinh viên chính quy thuộc CTC, CTTN, CTTT ........................................................................................................                 | 4       |
-| Điều 7. Xét miễn các môn học tiếng Anh .......................................................................                                                                                                        | 4       |
-| Điều 8. Xét miễn các môn học tiếng Nhật.......................................................................                                                                                                        | 5       |
-| Điều 9. Thời điểm xét miễn các môn học tiếng Anh đối với chứng chỉ, chứng nhận                                                                                                                                        | ..... 6 |
-| Điều 10. Cách tính điểm, số tín chỉ tích lũy các môn học ngoại ngữ được miễn học                                                                                                                                      | ..... 6 |
-| Điều 11. Chuẩn quá trình về ngoại ngữ ...........................................................................                                                                                                     | 6       |
-| Điều 12. Điều kiện xét cho sinh viên CTTT làm khóa luận tốt nghiệp...........................                                                                                                                         | 7       |
-| Điều 13. Văn bằng, chứng chỉ, chứng nhận được sử dụng để công nhận đạt chuẩn xét tốt nghiệp ...................................................................................................................       | 8       |
-| CHƯƠNG III - GIẢNG DẠY CHUYÊN NGÀNH BẰNG NGOẠI NGỮ .......................                                                                                                                                            | 9       |
-| Điều 14. Chương trình giảng dạy và tổ chức giảng dạy NNCM .....................................                                                                                                                       | 9       |
-| Điều 15. Yêu cầu về cán bộ giảng dạy NNCM .............................................................                                                                                                               | 10      |
-| Điều 16. Quyền lợi của sinh viên học NNCM ..............................................................                                                                                                              | 10      |
-| CHƯƠNG IV - TỔ CHỨC THỰC HIỆN .........................................................................                                                                                                               | 10      |
-| Điều 17. Trách nhiệm của Phòng Đào tạo Đại học, Văn phòng các chương trình đặc biệt ................................................................................................................................. | 10      |
-| Điều 18. Trách nhiệm của Trung tâm Ngoại ngữ ..........................................................                                                                                                               | 10      |
-| Điều 19. Trách nhiệm của các Khoa phụ trách các ngành đào tạo ................................                                                                                                                        | 10      |
-| Điều 20. Điều khoản thi hành ........................................................................................                                                                                                 | 11      |

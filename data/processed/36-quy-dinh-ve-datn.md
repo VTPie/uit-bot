@@ -1,5 +1,11 @@
 ---
 doc_id: 36-quy-dinh-ve-datn
+title: "Quy định về đồ án tốt nghiệp"
+so_hieu: "217/QĐ-ĐHCNTT"
+ngay_ban_hanh: "2025-03-21"
+effective: "2025-03-21"
+doi_tuong: "Sinh viên chính quy khóa tuyển từ năm 2024 học chương trình có học phần Đồ án tốt nghiệp; các cá nhân, đơn vị liên quan"
+thay_the: []
 source: knowledge/36-quy-dinh-ve-datn.pdf
 method: docling_ocr
 ocr: ocrmac (Apple Vision), toàn trang, macOS 27.2.1
@@ -9,13 +15,9 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯƠNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
+Số: 217/QĐ-ĐHCNTT
 
-Số: 2H1/QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
-
-Tp. Hồ Chí Minh, ngày 11 tháng 3 năm 2025
+Tp. Hồ Chí Minh, ngày 21 tháng 3 năm 2025
 
 #### QUYẾT ĐỊNH
 
@@ -40,70 +42,23 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học.
 - Điều 1. Ban hành kèm theo Quyết định này "Quy định về đồ án tốt nghiệp của Trường Đại học Công nghệ Thông tin".
 - Điều 2. Các Ông/Bà Trưởng các Phòng, Ban, Khoa và các đơn vị có liên quan chịu trách nhiệm thi hành Quyết định này.
 
-Quyết định có hiệu lực kế từ ngày ký . nươm/
-
-#### Nơi nhận:
-
-- Như Điều 2;
-- Lưu: VT, ĐTĐH (Nh).
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KT. HIỆU TRƯỞNG
-> PHO HIỆU TRƯỞNG
-> TRƯỜNG ĐẠI HẶC CONG NGHỆ THÔNG TIN
-> CÓH
-> Hg uyển tưu Thuy Ngân
+Quyết định có hiệu lực kể từ ngày ký.
 
 <!-- page: 2 -->
 
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> ĐẠI HỌC QUỐC GIA TP.HCM
-> TRƯỜNG ĐẠI HỌC
-> NG NGHỆ THÔNG TIN
-> CONG NGHỆ
-> THÔNG TIM
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-
-Độc lập - Tự do - Hạnh phúc
-
 #### QUY ĐỊNH
 
-#### Ề ĐÒ ÁN TÔT NGHIỆP CỦA TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
+#### VỀ ĐỒ ÁN TỐT NGHIỆP CỦA TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 
-(Ban hành theo Quyết định số 217/QĐ-ĐHCNTT ngày21 tháng 3 năm 2025 của Hiệu trưởng Trường Đại học Công nghệ Thông tin)
-
-#### MỌC LỤC
-
-| Điều 1. Mô tả học phần, mục đích, đổi tượng, phạm vi áp dụng. 1   |
-|-------------------------------------------------------------------|
-| Điều 2. Giải thích từ ngữ, chữ viết tắt.. 1                       |
-| Điều 3. Yêu cầu đối với đề tài ĐATN... 1                          |
-| Điều 4. Thời lượng của ĐATN ..                                    |
-| Điều 5. Yêu cầu đối với sinh viên thực hiện ĐATN 2                |
-| Điều 6. Đăng ký thực hiện ĐATN ..                                 |
-| Điều 7. Giảng viên hướng dẫn và người đồng hướng dẫn ĐATN 2       |
-| Điều 8. Đánh giá kết quả ĐATN. 2                                  |
-| Điều 9. Chế độ lưu trữ. 3                                         |
-| Điều 10. Thù lao hướng dẫn và các hội đồng                        |
-| Điều 11. Tổ chức thực hiện. 3                                     |
-| Điều 12. Điều khoản thi hành 4                                    |
+(Ban hành theo Quyết định số 217/QĐ-ĐHCNTT ngày 21 tháng 3 năm 2025 của Hiệu trưởng Trường Đại học Công nghệ Thông tin)
 
 <!-- page: 3 -->
 
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> ĐẠI HỌC QƯỐC GIA TP.HCM
-> PRƯỜNG ĐẶI HỌC
-> NG NC HẾ THÔNG TIN
-> THÔNG TIN
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
-
 #### QUY ĐỊNH
 
-#### VẾ ĐỎ ÁN TỐT NGHIỆP CỦA TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
+#### VỀ ĐỒ ÁN TỐT NGHIỆP CỦA TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 
-(Ban hành theo Quyết định số 21/QĐ-ĐHCNTT ngày 21 tháng 3 năm 2025 của Hiệu trưởng Trường Đại học Công nghệ Thông tin)
+(Ban hành theo Quyết định số 217/QĐ-ĐHCNTT ngày 21 tháng 3 năm 2025 của Hiệu trưởng Trường Đại học Công nghệ Thông tin)
 
 ### Điều 1. Mô tả học phần, mục đích, đối tượng, phạm vi áp dụng
 
@@ -111,7 +66,7 @@ Quyết định có hiệu lực kế từ ngày ký . nươm/
 - Tên học phần bằng tiếng Việt: Đồ án tốt nghiệp.
 - Tên học phần bằng tiếng Anh: Capstone project.
 - Số lượng tín chỉ của học phần: 6.
-- Học phần Đồ án tốt nghiệp thuộc khối kiền thức tốt nghiệp trong chương trình đào tạo trình độ đại học.
+- Học phần Đồ án tốt nghiệp thuộc khối kiến thức tốt nghiệp trong chương trình đào tạo trình độ đại học.
 
 #### 2. Mục đích
 
@@ -150,11 +105,11 @@ Trong Quy định này, các từ ngữ dưới đây được hiểu như sau:
 1. Thời gian thực hiện ĐATN là 01 học kỳ theo lịch đào tạo của Trường.
 2. Nếu hết một học kỳ mà sinh viên chưa hoàn thành ĐATN thì phải nhận điểm 0 cho học phần này.
 
-### Điều 5. Yêu cầu đôi với sinh viên thực hiện ĐATN
+### Điều 5. Yêu cầu đối với sinh viên thực hiện ĐATN
 
 1. Sinh viên cần tích cực tìm hiểu các vấn đề liên quan đến đề tài, có thái độ hợp tác, trung thực khi thực hiện ĐATN.
 2. Nghiêm túc chấp hành các quy định về học phần ĐATN: thời gian thực hiện, quy trình thực hiện, các biểu mẫu liên quan, hình thức nộp, phản biện và bảo vệ đồ án.
-3. Thường xuyên báo cáo cho CBHD về tình hình thực hiện ĐATN. Tuân thủ quy định về liêm chính học thuật của Trường. Nghiêm cấm mọi hành vi đạo văn, làm giả số hiệu.
+3. Thường xuyên báo cáo cho CBHD về tình hình thực hiện ĐATN. Tuân thủ quy định về liêm chính học thuật của Trường. Nghiêm cấm mọi hành vi đạo văn, làm giả số liệu.
 
 ### Điều 6. Đăng ký thực hiện ĐATN
 
@@ -164,9 +119,9 @@ Trong Quy định này, các từ ngữ dưới đây được hiểu như sau:
 
 ### Điều 7. Giảng viên hướng dẫn và người đồng hướng dẫn ĐATN
 
-1. Mỗi đề tài ĐATN tối thiểu 1 CBHD có học vị từ thạc sĩ trở lên hướng dẫn. Nếu ĐATN gôm 2 CBHD thì phải phân rõ trách nhiệm hướng dẫn chính và hướng dẫn phụ.
+1. Mỗi đề tài ĐATN tối thiểu 1 CBHD có học vị từ thạc sĩ trở lên hướng dẫn. Nếu ĐATN gồm 2 CBHD thì phải phân rõ trách nhiệm hướng dẫn chính và hướng dẫn phụ.
 2. CBHD không được là người có quan hệ ruột thịt với SV thực hiện (cha, mẹ, vợ, chồng, anh, chị, em ruột).
-3. CBHD có trách nhiệm: phổ biến quy định ĐATN, thông báo quy trình cho SV; thường xuyên giữ liên lạc và năm tình hình SV để hỗ trợ, hướng dẫn kịp thời; báo cáo với trưởng ĐVCM khi được yêu cầu hoặc khi có vấn đề phát sinh.
+3. CBHD có trách nhiệm: phổ biến quy định ĐATN, thông báo quy trình cho SV; thường xuyên giữ liên lạc và nắm tình hình SV để hỗ trợ, hướng dẫn kịp thời; báo cáo với trưởng ĐVCM khi được yêu cầu hoặc khi có vấn đề phát sinh.
 
 ### Điều 8. Đánh giá kết quả ĐATN
 
@@ -177,20 +132,20 @@ Trong Quy định này, các từ ngữ dưới đây được hiểu như sau:
 
 trước Hội đồng đánh giá ĐATN. ĐVCM có thể quy định thêm tiêu chí đánh giá chi tiết, đảm bảo:
 
-- b) Báo cáo ĐATN đáp ứng các quy định về nội dung và hình thức báo cáo theo quy định của Trường.
 - a) ĐATN đáp ứng được các chuẩn đầu ra của ĐATN theo ngành học.
+- b) Báo cáo ĐATN đáp ứng các quy định về nội dung và hình thức báo cáo theo quy định của Trường.
 3. Hội đồng đánh giá ĐATN gồm 03 thành viên: Chủ tịch, Ủy viên thư ký và Ủy viên. Chủ tịch Hội đồng đánh giá ĐATN có học vị/chức danh là Tiến sĩ hoặc Giảng viên chính; các thành viên khác là giảng viên của ĐVCM hoặc của Trường có chuyên môn phù hợp. Tất cả các thành viên phải có mặt trong buổi trình bày báo cáo ĐATN. Sau khi nghe SV trình bày báo cáo ĐATN, mỗi thành viên cho điểm theo thang điểm 10 (lẻ đến 0,5). Điểm tổng kết học phần của ĐATN được tính theo công thức sau (làm tròn đến 0,1):
 
-Điểm ĐATN = (Điểm của Chủ tịch Hội đồng + Điểm của Thư ký Hội đồng + Điểm của Ủy viên Hội đồng + Điếm của CBHD * 2) / 5
+Điểm ĐATN = (Điểm của Chủ tịch Hội đồng + Điểm của Thư ký Hội đồng + Điểm của Ủy viên Hội đồng + Điểm của CBHD * 2) / 5
 
-4. Nếu điểm của một thành viên Hội đồng và/hoặc CBHD sai biệt từ 2 điểm trở lên so với điểm tổng kết thì Hội đồng phải tiến hành họp giữa các thành viên Hội đồng và/hoặc CBHD đề thống nhất (Chủ tịch Hội đồng chủ trì).
-6. Kết quả chính thức phải được công bố cho SV trong ngày Hội đồng hợp đánh giá.
+4. Nếu điểm của một thành viên Hội đồng và/hoặc CBHD sai biệt từ 2 điểm trở lên so với điểm tổng kết thì Hội đồng phải tiến hành họp giữa các thành viên Hội đồng và/hoặc CBHD để thống nhất (Chủ tịch Hội đồng chủ trì).
 5. Số trang báo cáo ĐATN tối thiểu là 15 (chỉ tính nội dung, không tính mục lục; theo định dạng được quy định của Trường).
+6. Kết quả chính thức phải được công bố cho SV trong ngày Hội đồng họp đánh giá.
 
 ### Điều 9. Chế độ lưu trữ
 
-1. Lưu trữ báo cáo ĐATN vào hệ thống thông tin của Trường. Phòng ĐTĐH phối hợp Phòng Dữ liệu và Công nghệ Thông tin hướng dẫn quy trình cụ thế cho các bên liên quan.
-2. Thư ký Hội đồng bàn giao toàn bộ biên bản, hồ sơ báo cáo ĐATN cho ĐVCM để lưu trữ tối thiều 05 năm.
+1. Lưu trữ báo cáo ĐATN vào hệ thống thông tin của Trường. Phòng ĐTĐH phối hợp Phòng Dữ liệu và Công nghệ Thông tin hướng dẫn quy trình cụ thể cho các bên liên quan.
+2. Thư ký Hội đồng bàn giao toàn bộ biên bản, hồ sơ báo cáo ĐATN cho ĐVCM để lưu trữ tối thiểu 05 năm.
 
 ### Điều 10. Thù lao hướng dẫn và các hội đồng
 
@@ -198,7 +153,7 @@ Thù lao cho CBHD và các hội đồng đánh giá ĐATN được chi trả th
 
 ### Điều 11. Tổ chức thực hiện
 
-1. Phòng ĐTĐH ban hành các biếu mẫu đáp ứng việc triền khai Quy định này.
+1. Phòng ĐTĐH ban hành các biểu mẫu đáp ứng việc triển khai Quy định này.
 2. Phòng ĐTĐH, VPCCTĐB: Tổ chức ĐKHP, công nhận kết quả ĐATN cho SV.
 3. Các ĐVCM xem xét đưa ĐATN vào chương trình đào tạo, tổ chức cho SV đăng ký đề tài ĐATN, tổ chức cho SV báo cáo cuối kỳ.
 4. Phòng Thanh tra Pháp chế và Đảm bảo Chất lượng: Tổ chức lấy ý kiến đánh giá của người học và các bên liên quan để theo dõi, cải tiến chất lượng.
@@ -206,11 +161,6 @@ Thù lao cho CBHD và các hội đồng đánh giá ĐATN được chi trả th
 
 <!-- page: 6 -->
 
-### Điều 12. Điêu khoản thi hành
+### Điều 12. Điều khoản thi hành
 
-Trong quá trình thực hiện, những vướng mắc phát sinh được phản ánh kịp thời về Phòng Đào tạo Đại học. Việc điều chỉnh, bổ sung các điều khoản quy định do Hiệu trưởng quyết định . .m
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KT. HIỆU TRƯỞNG G PHO HIỆU TRƯỞNG
-> TRƯỜNG ĐẠI HỌC CÔNG NGHẸ THÔNG TIN
-> VòNguyễn Lưu Thùy Ngân
+Trong quá trình thực hiện, những vướng mắc phát sinh được phản ánh kịp thời về Phòng Đào tạo Đại học. Việc điều chỉnh, bổ sung các điều khoản quy định do Hiệu trưởng quyết định.

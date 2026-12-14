@@ -9,15 +9,6 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> Số: 58/QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-
-#### Độc lập -Tự do - Hạnh phúc
-
 Tp. Hồ Chí Minh, ngày 12 tháng 6 năm 2023
 
 #### QUYẾT ĐỊNH
@@ -39,20 +30,6 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học.
 - Điều 1. Ban hành kèm theo Quyết định này Quy trình nộp khóa luận tốt nghiệp sau khi bảo vệ trước Hội đồng bảo vệ khóa luận tốt nghiệp của Trường Đại học Công nghệ Thông tin.
 - Điều 2. Quyết định có hiệu lực thi hành kế từ ngày ký. Các quy định, thông báo trước đây trái với Quyết định này đều bãi bỏ.
 ### Điều 3. Các Ông/Bà Trưởng các Phòng, Ban, Khoa có liên quan chịu trách nhiệm thi hành Quyết định này. / (
-
-#### Nơi nhận:
-
-- Như Điều 3;
-- Lưu: VT, ĐTĐH (Nh).
-
-KT. HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> GIA | THANH
-> TRƯỜNG
-> ĐẠI HỌC
-> CÔNG NGHẸ
-> IV G THÔNguyC Tau Thùy Ngân HNIV
 
 <!-- page: 2 -->
 
@@ -161,9 +138,3 @@ Từ thời điểm t + 1 đến trước thời điểm t + 14:
 Trước thời điểm t + 17: Khoa phải tiến hành kiểm tra và nhập điểm cho các SV lên hệ thống; đồng thời tiến hành nộp bảng điểm giấy cho P.ĐTĐH (đối với chương trình đại trà, chương trình chuẩn, chương trình văn bằng 2, chương trình liên thông) hoặc VPĐB (đối với các chương trình còn lại).
 
 Thời điểm t + 17: Kết thúc quy trình. L
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KT. HIỆU TRƯƠNG PHOJIEU TRƯỚNG
-> TRƯỜNG ĐẠI HỌC CONG NGHỆ THÔNG TIN
-> o*
-> Nguyền Tưu Thùy Ngân

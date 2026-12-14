@@ -9,11 +9,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 43 /TB - ĐHCNTT
-
-#### CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 Tp. Hồ Chí Minh, ngày 23 tháng 6 năm 2020
 
@@ -68,22 +64,3 @@ Phòng Kế hoạch Tài chính thông báo về việc áp dụng mức thu h�
 |         2019 | 4 năm                                     | Tháng 08/2023                 | HK 1, NH 2023-2024           |
 
 Thông báo đến tất cả các SV biết và thực hiện. Trân trọng./.
-
-#### Nơi nhận:
-
-- Như trên;
-- P.ĐTĐH, P.CTSV
-- P.DL&amp;CNTT, VPCCTĐB (p/h);
-- Lưu: VT, KHTC.
-
-TL.HIỆU TRƯỞNG TRƯỞNG PHÒNG KỂ HOẠCH TÀI CHÍNH
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> TRƯỜNG
-> ĐẠI HỌC
-> V ONG NGHỆ THONG THY
-> Trân Thị Phương Trang
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> HONG TIN | THO
-> SNIW

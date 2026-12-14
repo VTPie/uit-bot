@@ -9,11 +9,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯƠNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 832 /QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 TP. Hồ Chí Minh, ngày 12 tháng 8 năm 2024
 
@@ -41,29 +37,7 @@ Quyết định có hiệu lực kể từ ngày ký./.
 
 - Điều 2. Các Ông/Bà Trưởng các Phòng, Ban, Khoa, Bộ môn và các đơn vị có liên quan của Trường Đại học Công nghệ Thông tin chịu trách nhiệm thi hành Quyết định này.
 
-#### Nơi nhận:
-
-- Như Điêu 2;
-- Lưu VT, ĐTĐH (Ti).
-
-Nguyên Lưu Thùy Ngân
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KT. HIẸU TRƯỚNG HIÊU TRƯỞNG
-> TRƯỜNG ĐẠI HỌC CÔNG NGHẸÙ THÔNG TIN
-> AVIW
-> Nguyên Lưu Thùy Ngân
-
 <!-- page: 2 -->
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> ĐẠI HỌC QUỐC GIA TP.HCM
-> TRƯỜNG ĐẬI | HỌC
-> NẠHS TH | G TIN
-> ĐÖH | CÔNG NGHẸ
-> THÔNG TIN
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 #### QUY TRÌNH
 
@@ -196,13 +170,3 @@ Từ ngày t + 11 đến ngày t + 15: P.CTSV kiểm tra kết quả cảnh báo
 Ngày t + 16: Kết thúc xử lý, đóng hồ sợ để phục vụ hỗ trợ sinh viên trong các kỳ cảnh
 
 báo sau.
-
-Nguyên Lưu Thùy Ngân
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KT. HIỆU TRƯỞNG PHỞ HIỆU TRƯỞNG
-> TRƯỜNG
-> ĐẠI HỌC/Ù
-> CONGNGHỆ | AViL
-> THONG TIM,
-> Nguyên Lưu Thùy Ngân

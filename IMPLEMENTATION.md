@@ -70,35 +70,104 @@ Tài liệu mô tả các giai đoạn xây dựng UIT Bot. Mỗi giai đoạn g
 ### 1.2. Công việc
 1. ✅ **Chọn công cụ OCR:** đã chốt **Docling + Apple Vision** (`OcrMacOptions`, ngôn ngữ `vi-VT`). Kết quả so sánh và lưu ý xem mục 1.3.
 2. ✅ **Xử lý trang xoay:** render trang bằng pymupdf (tự áp dụng cờ `/Rotate` của PDF), sau đó chạy Tesseract OSD (`--psm 0`) trên ảnh và xoay thêm nếu OSD báo cần. Đã làm trong `src/extract.py`; khi chạy, script tự xoay đúng 5 trang như khảo sát ở 1.1 (file 17 trang 7–10, file 28 trang 9).
-3. ✅ **Trích xuất** toàn bộ file sang Markdown thô bằng `src/extract.py`, ghi vào `data/raw_md/`. Sau đó chép sang `data/processed/` để soát tay, nhờ vậy chạy lại `extract.py` không ghi đè lên phần đã sửa.
+3. ✅ **Trích xuất** toàn bộ file sang Markdown thô bằng `src/extract.py`, ghi vào `data/raw_md/`. Script chỉ chép sang `data/processed/` những file chưa có ở đó, nên chạy lại không ghi đè phần đã soát tay.
    ```bash
-   python -m src.extract configs/extract.yaml                # cả 14 file, khoảng 75 giây trên M1 Pro
-   python -m src.extract configs/extract.yaml --only 16 27   # chỉ chạy vài file
-   python -m src.extract configs/extract.yaml --no-copy      # chạy thử, không chép sang processed/
+   python -m src.extract configs/extract.yaml                        # cả 14 file, khoảng 75 giây trên M1 Pro
+   python -m src.extract configs/extract.yaml --only 16 27           # chỉ chạy vài file
+   python -m src.extract configs/extract.yaml --no-copy              # chạy thử, không chép sang processed/
+   python -m src.extract configs/extract.yaml --overwrite-processed  # ghi đè processed/ (mất phần sửa tay)
    ```
    - Cách xử lý từng file khai báo trong `configs/extract.yaml`: `docling` (file có text; chỉ OCR vùng ảnh), `docling_ocr` (file scan; OCR toàn trang), `pdfplumber` (file 27).
-   - Làm sạch tự động: chuẩn hóa NFC, bỏ số trang và header/footer lặp; `Chương` thành `## Chương`, tên Điều thành `### Điều N.` (các Điều trong phần Quyết định ở đầu văn bản giữ là đoạn văn); heading khác do Docling nhận ra thành `####`.
+   - Làm sạch tự động:
+     - Chuẩn hóa NFC, bỏ số trang và header/footer lặp.
+     - `Chương` thành `## Chương`, tên Điều thành `### Điều N.` (các Điều trong phần Quyết định ở đầu văn bản giữ là đoạn văn); heading khác do Docling nhận ra thành `####`.
+     - Bỏ quốc hiệu, tiêu ngữ và tên cơ quan ở đầu văn bản ("ĐẠI HỌC QUỐC GIA TP.HCM", "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN", "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", "Độc lập - Tự do - Hạnh phúc"). Chỉ bỏ dòng khớp trọn vẹn, nên câu trong thân văn bản có nhắc tên Trường không bị ảnh hưởng.
+     - Bỏ khối "Nơi nhận" và chữ ký (từ "Nơi nhận" hoặc "KT./TL. HIỆU TRƯỞNG" tới hết trang, nếu phần còn lại ngắn và không chứa Chương / Điều), kèm dòng tên người ký.
+     - Bỏ chữ OCR từ con dấu: khối chữ trong ảnh quá ngắn (dưới 120 ký tự) hoặc ngắn mà chứa "HIỆU TRƯỞNG", "TRƯỞNG PHÒNG", "Đã ký".
+     - Bỏ bảng mục lục (file 4, 5, 20, 28, 29, 36) và tiêu đề "MỤC LỤC" / "NỘI DUNG" ngay trước nó. Mục lục chỉ lặp tên Điều kèm số trang bản in, không có nội dung riêng, lại dễ được truy xuất thay cho Điều thật. Bảng bị coi là mục lục khi ít nhất 3 dòng và một nửa số dòng mở đầu bằng Chương / Điều / Phụ lục, đồng thời có dấu chấm dẫn hoặc số trang (ở ô riêng hoặc dính cuối ô). Tiêu đề so trên chữ bỏ dấu để bắt cả lỗi OCR như "MỌC LỤC".
+   - Khi sửa script rồi chạy lại: chạy với `--no-copy`, so `processed/` với bản `raw_md/` cũ để biết file nào đã sửa tay. File chưa sửa thì chép đè; file đã sửa thì áp thay đổi trực tiếp lên `processed/` (sao lưu trước).
    - Mỗi trang bắt đầu bằng `<!-- page: N -->` để giữ số trang cho trích dẫn. Đầu file có YAML: `doc_id`, `source`, `method`, `ocr` (kèm phiên bản macOS), `rotated_pages`, `extracted_at`.
    - Chữ trong ảnh / sơ đồ: Docling OCR được nhưng không đưa vào Markdown, nên script lấy riêng, xếp theo hàng, đặt dưới nhãn `> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]`.
    - Kết quả kiểm tra: số Điều liên tục ở mọi văn bản chia theo Điều; 3 trang trống đều không mất nội dung (file 27 trang 2, 7 trống từ bản gốc; file 6 và 29 trang 13 có câu nối được Docling gộp lên trang trước).
-4. **Bảng:** chuyển sang Markdown table, kiểm tra không lệch cột.
-5. **Sơ đồ quy trình:** tìm các khối `> [Hình: chữ OCR thô ...]` (sơ đồ dạng ảnh) và các bảng có cột là đơn vị, hàng là mốc thời gian (sơ đồ dạng làn), viết lại thành văn bản theo mẫu:
+4. ✅ **Bảng:** chuyển sang Markdown table, kiểm tra không lệch cột.
+   - Bảng bị cắt qua hai trang được gộp thành một bảng (bỏ dòng tiêu đề lặp), dấu `<!-- page: N -->` của trang sau dời xuống ngay sau bảng. Đã gộp: file 4 (điểm ngoại ngữ, điểm bài báo khoa học), file 7 (4 bảng "Nội dung quy trình" và bảng lưu trữ ở Điều 21), file 16 (bảng mục 2.1), file 17 (Bảng 1, bảng phân công ở Điều 7), file 29 (Quy trình phối hợp).
+   - Vì dời dấu trang nên file 7 trang 19 và file 29 trang 9 không còn nội dung riêng; hàng của bảng được trích dẫn theo trang bắt đầu bảng.
+5. ✅ **Sơ đồ quy trình:** các sơ đồ dạng ảnh (khối `> [Hình: chữ OCR thô ...]`) được viết lại thành **bảng các bước** thay cho đoạn văn, nhìn ảnh gốc để chép:
    ```
-   [Mô tả sơ đồ: Quy trình cảnh báo sinh viên]
-   Bước 1 (Phòng ĐTĐH): ...
-   Bước 2 (Khoa): ... Nếu ... thì chuyển sang Bước 4, ngược lại ...
+   <!-- content_type: diagram -->
+
+   **Lưu đồ quy trình nộp KLTN sau khi bảo vệ** (t: ngày bảo vệ KLTN; các mốc tính theo ngày)
+
+   | Bước | Thời điểm | Đơn vị thực hiện | Công việc | Bước tiếp theo |
+   |---|---|---|---|---|
+   | Bắt đầu | t + 1 | SV | Bắt đầu quy trình | Bước 1 |
+   | 1 | từ t + 1 | SV | Nộp KLTN | Bước 2a |
+   | 2a | t + 1 đến trước t + 14 | GVHD | Kiểm tra, xác nhận KLTN | Xét "Đạt yêu cầu?" |
+   | Rẽ nhánh | t + 1 đến trước t + 14 | GVHD | KLTN đạt yêu cầu? | Có: Bước 3. Không: Bước 2b |
    ```
+   - Ô quyết định (hình thoi) thành hàng "Rẽ nhánh", ghi rõ nhánh Có / Không ở cột "Bước tiếp theo"; điểm đầu, cuối là "Bắt đầu", "Kết thúc".
+   - Dòng in đậm đứng trước bảng ghi tên sơ đồ và ý nghĩa các mốc thời gian, lấy theo định nghĩa của chính văn bản (ví dụ file 28: t1, t2, t3).
+   - Đã làm 12 sơ đồ: file 6 (3), file 7 (5; không có trục thời gian nên bỏ cột "Thời điểm", thời hạn xem bảng "Nội dung quy trình" ngay sau), file 19, 28, 29, 38 (mỗi file 1).
+   - Sơ đồ dạng làn mà Docling đã ra đúng thành bảng (hàng là mốc thời gian, cột là đơn vị) thì giữ nguyên bảng: file 29 (phụ lục gia hạn), file 32 (mục IV, V).
 6. ✅ **File 27 (hướng dẫn ĐKHP):** đã làm trong `src/extract.py` (hàm `fix_plumber_lines`). Các ảnh chụp màn hình đã được xóa, chỉ cần trích xuất phần chữ. Dùng pdfplumber với `x_tolerance=1.5`, vì PyMuPDF đọc file này bị dính chữ (ví dụ "hệthống", "sẽtiến", "ởngay"). pdfplumber tách chữ đúng nhưng đẩy ký hiệu đầu dòng `o` xuống một dòng riêng, nên cần một bước hậu xử lý để đưa nó về đầu dòng. Trang 2 và 7 trống.
-7. **Biểu mẫu phụ lục (file 7, 17):** chỉ giữ tên biểu mẫu, mục đích và người nộp. Không chép các ô trống.
-8. **Soát tay theo checklist:**
-   - [ ] Dấu tiếng Việt đúng
-   - [ ] Con số đúng (điểm, tín chỉ, mức tiền, thời hạn, tỷ lệ %)
-   - [ ] Số Chương / Điều / Khoản đúng thứ tự
-   - [ ] Bảng đủ hàng, đủ cột
-   - [ ] Bỏ phần không cần (header lặp, chữ ký, con dấu, "Nơi nhận")
-   - [ ] Thứ tự đoạn đúng (file scan đôi khi bị đảo, ví dụ file 16: mục "1. Đối tượng áp dụng" nằm trước câu dẫn "Phòng Kế hoạch Tài chính thông báo…")
-   - [ ] Heading đúng: heading `####` do Docling đoán chưa đáng tin (ví dụ file 28 tên Chương II bị cắt đôi); file 19 có `### Điều 3.` nhận nhầm từ phần Quyết định
-9. **Thêm metadata YAML** vào đầu mỗi file: `doc_id`, `title`, `so_hieu`, `ngay_ban_hanh`, `doi_tuong`, `effective`, `thay_the` (nếu có). `extract.py` đã điền sẵn `doc_id`, `source`, `method`, `ocr`, `pages`, `extracted_at`; các trường còn lại điền tay.
+7. ✅ **Biểu mẫu phụ lục:** không giữ nguyên biểu mẫu (ô trống, OCR sai nhiều, dễ lọt vào top-k), cũng không xóa hẳn (vẫn cần đoạn văn để trả lời "cần nộp giấy tờ gì", "mẫu nào do ai lập"). Thay mỗi biểu mẫu bằng một **thẻ**:
+   ```
+   ### Phụ lục 1. Đề xuất mức hỗ trợ công bố khoa học
+   <!-- content_type: form -->
+
+   - Người lập: Khoa (Trưởng Khoa ký). Gửi: Ban Giám hiệu, Phòng ĐTSĐH&KHCN.
+   - Mục đích: ...
+   - Nội dung: các cột / mục chính.
+   - Bản gốc: trang 7.
+   ```
+   - Câu mang tính quy định trong biểu mẫu (hạn nộp, số bản, giấy tờ kèm theo, lưu ý) chép nguyên vào thẻ.
+   - Giữ dấu `<!-- page: N -->` để trích dẫn đúng trang. Khi có `source_url` thì thêm link tới văn bản gốc.
+   - ✅ File 17: Phụ lục 1–9 đã thay bằng thẻ, có đoạn tổng quan nêu mẫu nào do Khoa / Phòng lập và người học chỉ cần điền form trực tuyến.
+   - File 7: "Phụ lục các biểu mẫu" đã là bảng mã, tên và link biểu mẫu, giữ nguyên.
+   - **Không phải biểu mẫu, giữ đủ nội dung:** file 4 Phụ lục I (quy đổi thành tích) và Phụ lục II (danh sách cuộc thi); phụ lục quy trình của file 6, 28, 29 (viết lại theo bước 5).
+8. ✅ **Soát tay theo checklist:**
+   - [x] Dấu tiếng Việt đúng
+   - [x] Con số đúng (điểm, tín chỉ, mức tiền, thời hạn, tỷ lệ %)
+   - [x] Số Chương / Điều / Khoản đúng thứ tự
+   - [x] Khoản / điểm con đúng chỗ: Docling dàn phẳng các cấp thành `- ` nhưng giữ nhãn `1.`, `a)`, nên chỉ cần thứ tự dòng đúng. File scan có thể đảo thứ tự (ví dụ file 28 Điều 5 ra thứ tự Khoản 1, 3, 2, 4, 5 và các điều kiện của Khoản 3 bị rải sau Khoản 2, 4). Không tự thụt lề.
+   - [x] Bảng đủ hàng, đủ cột, đủ giá trị (ví dụ file 17 Bảng 1: cột Hạng mất số, hạng 6 mất mức 8 triệu). Bảng bị cắt qua hai trang thì gộp lại thành một bảng ở trang bắt đầu.
+   - [x] Script đã bỏ đúng phần không cần (header lặp, quốc hiệu, chữ ký, con dấu, "Nơi nhận", mục lục) và không bỏ nhầm nội dung
+   - [x] Thứ tự đoạn đúng (file scan đôi khi bị đảo, ví dụ file 16: mục "1. Đối tượng áp dụng" nằm trước câu dẫn "Phòng Kế hoạch Tài chính thông báo…")
+   - [x] Heading đúng: heading `####` do Docling đoán chưa đáng tin (ví dụ file 28 tên Chương II bị cắt đôi); file 19 có `### Điều 3.` nhận nhầm từ phần Quyết định
+
+   **Tiến độ soát tay:** xong cả 14 file (153/153 trang). Sau khi soát tay, chạy thêm một vòng kiểm tra tự động trên `data/processed/` và sửa các lỗi tìm được:
+   - **Cấu trúc:** dấu trang đủ 1..N; số Chương / Điều liên tục; Khoản, điểm không đảo hay lặp số; bảng không lệch cột, không bị cắt qua trang; không còn khối `> [Hình: ...]`.
+   - **Ký tự:** chuẩn NFC; không còn `&amp;`, `&lt;`, gạch mềm (U+00AD), ký tự vùng riêng (icon), dấu `−`.
+   - **Chính tả:** mọi âm tiết có dấu đều đúng cấu trúc tiếng Việt (phụ âm đầu + vần, dấu thanh hợp với âm cuối p/t/c/ch); so các cặp từ cùng bộ chữ khác dấu (ví dụ "đổi với" / "đối với") rồi xem ngữ cảnh. Các con số, ngày tháng viết tay (số hiệu văn bản, ngày ký) đã đối chiếu ảnh gốc.
+   - **Thứ tự dòng:** sửa 16 cặp dòng bị đảo ở file 28, 29, 32, 36, 38, đối chiếu ảnh gốc.
+
+   **Quy ước sau khi soát** (Giai đoạn 2 dựa vào):
+   - Điều 1, 2, 3 trong phần Quyết định ở đầu văn bản là dòng thường (`- Điều N.`), không phải `### Điều`.
+   - Văn bản quy trình: mỗi bước chính là `#### Bước N: ...` (file 6, 19, 28, 29, 32, 38). Bước con (4a, 4b, 5a…) là đoạn văn thường dưới bước chính. Riêng file 7, Bước 1–5 nằm trong Khoản 3 Điều 16 (sau đó còn Khoản 4–8) nên giữ là dòng thường, không làm heading.
+   - Công thức (`KQHT(i) = ...`, `Điểm KLTN = ...`) là dòng thường, không làm heading.
+   - Viết dấu kiểu mới, thống nhất với phần còn lại (`khóa`, `xóa`).
+   - **Lỗi có sẵn trong văn bản gốc, giữ nguyên:** file 5 dẫn "Bảng 6" (có lẽ là Bảng 5); file 7 "phải có có", "SV vi phạm vi phạm"; file 17 "chia đều có" (có lẽ là "cho"), "SCIMAGOR"; file 38 "VPCTTĐB" (nơi khác là VPCCTĐB).
+
+   **Còn lại của Giai đoạn 1:** bảng ghi chú lỗi OCR thường gặp.
+9. ✅ **Thêm metadata YAML** vào đầu mỗi file: `doc_id`, `title`, `so_hieu`, `ngay_ban_hanh`, `doi_tuong`, `effective`, `thay_the` (nếu có). `extract.py` đã điền sẵn `doc_id`, `source`, `method`, `ocr`, `pages`, `extracted_at`; các trường còn lại điền tay (đã điền cho cả 14 file, số hiệu và ngày đối chiếu ảnh gốc).
+   ```yaml
+   title: "Quy định Đồ án tốt nghiệp tại doanh nghiệp"
+   so_hieu: "697/QĐ-ĐHCNTT"
+   ngay_ban_hanh: "2024-07-12"
+   effective: "2024-07-12"
+   doi_tuong: "Sinh viên học chương trình đào tạo có học phần Đồ án tốt nghiệp tại doanh nghiệp (ĐATNDN); ..."
+   thay_the:
+     - "244/QĐ-ĐHCNTT ngày 22/03/2024: Quy định Thực tập tốt nghiệp tại doanh nghiệp"
+   ghi_chu: "Phụ lục quy trình gia hạn ghi áp dụng từ HK1 2024-2025; ..."
+   ```
+   - `title`: tên văn bản được ban hành (tên Quy định / Quy trình, không phải "Quyết định về việc ban hành…"), bỏ đuôi "của Trường Đại học Công nghệ Thông tin". Dùng làm đầu đường dẫn ngữ cảnh ở Giai đoạn 2.
+   - `so_hieu`: số hiệu của văn bản ban hành, bỏ khoảng trắng (`1032 /QĐ-ĐHCNTT` thành `1032/QĐ-ĐHCNTT`). File 27 không có số hiệu: `null`.
+   - `ngay_ban_hanh`: ngày ký, dạng `YYYY-MM-DD` (file 27 chỉ có tháng: `2023-08`).
+   - `effective`: bằng ngày ký nếu văn bản ghi "có hiệu lực kể từ ngày ký"; ghi theo học kỳ nếu văn bản ghi như vậy (file 4: `HK1 2026-2027`, file 20: `HK2 2025-2026`).
+   - `doi_tuong`: tóm tắt mục đối tượng / phạm vi áp dụng, kèm khóa tuyển nếu văn bản giới hạn (file 5: từ khóa 2026; file 20: từ khóa 2023; file 36: từ khóa 2024).
+   - `thay_the`: danh sách văn bản bị thay thế, ghi số hiệu, ngày và tên; `[]` nếu không có. Hiện chỉ file 17 (thay 561/QĐ-ĐHCNTT) và file 29 (thay 244/QĐ-ĐHCNTT, quy định Thực tập tốt nghiệp tại doanh nghiệp). Các câu chung chung như "các quy định trước đây trái với quy định này đều bãi bỏ" không ghi vào đây.
+   - `ghi_chu` (tùy chọn): điều cần biết khi trích dẫn, ví dụ ngày áp dụng của phụ lục khác ngày hiệu lực (file 19, 29), văn bản ghi năm không thống nhất (file 28), không có trang Quyết định (file 6).
+   - Chưa có `source_url` (link văn bản gốc trên daa.uit.edu.vn); thêm khi có link.
 
 **Đầu ra:** `data/raw_md/*.md` (bản thô), `data/processed/*.md` (14 file đã soát) và bảng ghi chú lỗi OCR thường gặp (dùng trong báo cáo).
 
@@ -152,11 +221,16 @@ Bản chuẩn được chép tay từ ảnh, không tính phần chữ viết ta
 
 **Công việc**
 1. Viết `src/chunk.py` đọc `data/processed/`, cắt theo tiêu đề `Chương`, `Điều N.`. Điều nào dài quá khoảng 400–500 từ thì cắt tiếp theo Khoản.
-2. Thêm **đường dẫn ngữ cảnh** vào đầu mỗi chunk:
+   - Các cấp dưới Điều không có thụt lề (Docling dàn phẳng), nên nhận ra theo nhãn: Khoản `^(- )?\d+\.`, điểm `^(- )?[a-zđ][).]`; dòng gạch `- ` thuộc điểm / Khoản gần nhất phía trên.
+   - Mỗi thẻ biểu mẫu (`### Phụ lục N.` có `<!-- content_type: form -->`) là một chunk, `content_type: form`.
+   - Lấy số trang cho trích dẫn từ dấu `<!-- page: N -->` gần nhất phía trên. Bảng gộp qua hai trang mang số trang bắt đầu bảng.
+   - Dòng `- Điều N.` trong phần Quyết định ở đầu văn bản không phải Điều của quy định, không cắt theo đó.
+2. Thêm **đường dẫn ngữ cảnh** vào đầu mỗi chunk, bắt đầu bằng `title` trong front matter:
    `Quy định về Khóa luận tốt nghiệp > Chương II > Điều 5. ...`
+   - Chép `so_hieu`, `ngay_ban_hanh`, `effective`, `thay_the` vào metadata của chunk để trích dẫn ("theo Quyết định 159/QĐ-ĐHCNTT") và để biết văn bản nào đã bị thay thế.
 3. Giữ nguyên bảng trong một chunk. Bảng quá dài thì cắt theo hàng và lặp lại dòng tiêu đề.
-4. Mỗi phần mô tả sơ đồ là một chunk riêng, `content_type: diagram`.
-5. Văn bản không chia theo Điều (file 16, 27) thì cắt theo mục hoặc theo bước.
+4. Mỗi sơ đồ (dấu `<!-- content_type: diagram -->`, dòng tên in đậm và bảng các bước ngay sau) là một chunk riêng, `content_type: diagram`. Đường dẫn ngữ cảnh lấy theo mục chứa lưu đồ, không theo heading `Bước` gần nhất: ở file 28, bảng lưu đồ (trang 9) nằm giữa Bước 3 và Bước 4 vì giữ thứ tự trang của bản gốc.
+5. Văn bản không chia theo Điều (file 16, 19, 27, 32, 38) thì cắt theo mục (`####`) hoặc theo bước (`#### Bước N`); bước con (4a, 5b…) đi cùng bước chính. Phụ lục quy trình của file 6, 28, 29 cắt theo bước tương tự.
 6. Gán `chunk_id` ổn định, ví dụ `<doc_id>_d<dieu>_k<khoan>`.
 7. Thống kê số chunk và độ dài trung bình, xem lại các chunk quá ngắn hoặc quá dài.
 

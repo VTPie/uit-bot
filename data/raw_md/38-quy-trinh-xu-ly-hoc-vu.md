@@ -9,11 +9,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯƠNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 8 01 /QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 TP. Hồ Chí Minh, ngày 11 tháng 7 năm 2025
 
@@ -40,30 +36,7 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học.
 
 Quyết định có hiệu lực kế từ ngày ký./. //
 
-#### Nơi nhận:
-
-- Như Điêu 2;
-- Lưu VT, ĐTĐH (Ti).
-
-Nguyễn Lưu Thùy Ngân
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KT. HIỆU TRƯỞNG PHỔ HÊU TRƯỞNG
-> TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN 2
-> IVO
-> Nguyễn Lưu Thùy Ngân
-
 <!-- page: 2 -->
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> ĐẠI HỌC QUỐC GA TP.HCM
-> TRƯƠNG ĐẠI HỌC
-> CÔNG NGHỆ THÔNG TIN
-> GONG NGHE
-> THONG TIN
-> PEG
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 #### QUY TRÌNH
 

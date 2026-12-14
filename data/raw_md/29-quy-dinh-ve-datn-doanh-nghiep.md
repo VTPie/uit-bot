@@ -9,13 +9,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯƠNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 697/QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHÚ NGHĨA VIỆT NAM
-
-Độc lập -Tự do - Hạnh phúc
 
 TP. Hồ Chí Minh, ngày 12 tháng 1 năm 2024
 
@@ -44,42 +38,11 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học.
 
 Các Ông/Bà Trưởng các Phòng, Ban, Khoa, VPCCTĐB, Bộ môn có liên quan chịu trách nhiệm thi hành Quyết định này.
 
-#### Nơi nhận:
-
-- Như Điều 2;
-- Lưu: VT, ĐTĐH (Ta).
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KHIỆU TRƯỞNG
-> TRƯỞNG
-> ĐẠI HỌC
-> DÒH | CÔNG NGHỆ
-> THÔNG TIN
-> Kguy čh ưu Thùy Ngân
-
 <!-- page: 2 -->
-
-Độc lập - Tự do - Hạnh phúc
 
 #### QUY ĐỊNH ĐỒ ÁN TỐT NGHIỆP TẠI DOANH NGHIỆP CỦA TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 
 (Ban hành theo Quyết định số 697 /QĐ-ĐHCNTT ngày 12 tháng 7 năm 2024 của Hiệu trưởng Trường Đại học Công nghệ Thông tin)
-
-#### NỘI DUNG
-
-| Điều 1:   | Mục đích, đối tượng, phạm vi áp dụng.. 2              |
-|-----------|-------------------------------------------------------|
-| Điều 2:   | Giải thích từ ngữ, chữ viết tắt 2                     |
-| Điều 3:   | Yêu cầu đối với đề tài ĐATNDN 2                       |
-| Điều 4:   | Thời lượng của ĐATNDN .... 3                          |
-| Điều 5:   | Yêu cầu đối với sinh viên ĐATNDN 3                    |
-| Điều 6:   | Đăng ký thực hiện đề tài ĐATNDN. 3                    |
-| Điều 7:   | Giảng viên hướng dẫn và người đồng hướng dẫn ĐATNDN 4 |
-| Điêu 8:   | Đánh giá kết quả ĐATNDN... 4                          |
-| Điều 9:   | Chế độ lưu trữ                                        |
-| Điều 10:  | Thù lao hướng dẫn và các hội đồng 5                   |
-| Điều 11:  | Tổ chức thực hiện........... 5                        |
-|           | Điều 12: Điều khoản thi hành .......... 6             |
 
 <!-- page: 3 -->
 
@@ -189,12 +152,6 @@ Thù lao cho GVHD, NĐHD và các hội đồng đánh giá ĐATNDN được chi
 ### Điều 12. Điều khoản thi hành
 
 Trong quá trình thực hiện, những vướng mắc phát sinh được phản ánh kịp thời về Phòng Đào tạo Đại học. Việc điều chỉnh, bổ sung các điều khoản quy định do Hiệu trưởng quyết định.
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KT. HIỆU TRƯỞNG GA THƠ HIỆU TRƯỞNG
-> TRƯỜNG ĐẠI HỌC CÔNG NGHỆ CÓH THÔNG TIN
-> gan
-> VaNguyền Vưu Thùy Ngân
 
 <!-- page: 8 -->
 

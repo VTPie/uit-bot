@@ -1,5 +1,11 @@
 ---
 doc_id: 4-quy-dinh-ve-he-tai-nang
+title: "Quy định đào tạo Chương trình Tài năng"
+so_hieu: "1032/QĐ-ĐHCNTT"
+ngay_ban_hanh: "2025-09-03"
+effective: "HK1 2026-2027"
+doi_tuong: "Sinh viên Chương trình Tài năng (CTTN); giảng viên, Ban điều hành và các Khoa có đào tạo CTTN"
+thay_the: []
 source: knowledge/4-quy-dinh-ve-he-tai-nang.pdf
 method: docling
 ocr: ocrmac (Apple Vision), chỉ vùng ảnh, macOS 27.2.1
@@ -9,11 +15,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 1032 /QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập -Tự do - Hạnh phúc
 
 Thành phố Hồ Chí Minh, ngày 03 tháng 9 năm 2025
 
@@ -41,60 +43,13 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học.
 - Điều 2. Quyết định này có hiệu lực thi hành từ học kỳ 1 năm học 2026-2027.
 - Điều 3. Các Ông/Bà Trưởng các Phòng, Ban, Khoa/Bộ môn có liên quan, Văn phòng các chương trình đặc biệt, Ban Điều hành cấp Trường, giảng viên và sinh viên chương trình Tài năng của Trường Đại học Công nghệ Thông tin chịu trách nhiệm thi hành Quyết định này.
 
-#### Nơi nhận:
-
-- Như điều 3;
-- Lưu: VT, ĐTĐH, VPĐB.
-
-KT. HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG
-
-(Đã ký)
-
-Nguyễn Lưu Thùy Ngân
-
 <!-- page: 2 -->
 
 #### QUY ĐỊNH ĐÀO TẠO CHƯƠNG TRÌNH TÀI NĂNG
 
 (Ban hành theo Quyết định số 1032 /QĐ-ĐHCNTT ngày 03 tháng 09 năm 2025 của Hiệu trưởng Trường Đại học Công nghệ Thông tin)
 
-| Chương 1.                                                                                                     | NHỮNG QUY ĐỊNH CHUNG .....................................................................                     | 2                                                                                                                                |
-|---------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| Điều 1.                                                                                                       | Phạm vi điều chỉnh và đối tượng áp dụng .....................................................                  | 2                                                                                                                                |
-| Điều 2.                                                                                                       | Giải thích từ ngữ ............................................................................................ | 2                                                                                                                                |
-| Điều 3.                                                                                                       | Mục tiêu đào tạo ............................................................................................. | 3                                                                                                                                |
-| Chương 2.                                                                                                     | CƠ CẤU TỔ CHỨC QUẢN LÝ ...................................................................                     | 4                                                                                                                                |
-| Điều 4. Cơ                                                                                                    | cấu tổ chức................................................................................................    | 4                                                                                                                                |
-| Điều 5.                                                                                                       | Trách nhiệm của Ban Điều hành CTTN cấp Trường.....................................                             | 4                                                                                                                                |
-| Điều 6.                                                                                                       | Trách nhiệm của Khoa có đào tạo chương trình tài năng ..............................                           | 4                                                                                                                                |
-| Chương 3.                                                                                                     | QUẢN LÝ HỌC VỤ VÀ QUẢN LÝ GIẢNG DẠY ....................................                                       | 5                                                                                                                                |
-| Điều 7.                                                                                                       | Quy trình mở chương trình tài năng và chỉ tiêu tuyển sinh ...........................                          | 5                                                                                                                                |
-| Điều 8.                                                                                                       | Phương thức xét tuyển đầu vào ......................................................................           | 5                                                                                                                                |
-| Điều 9.                                                                                                       | Tuyển bổ sung và loại ra khỏi chương trình, xét chính thức và dự bị ...........                                | 7                                                                                                                                |
-| Điều 10.                                                                                                      | Giảng dạy CTTN ........................................................................................        | 9                                                                                                                                |
-| Điều 11.                                                                                                      | Hỗ trợ sinh viên nghiên cứu khoa học .....................................................                     | 10                                                                                                                               |
-| Điều 12.                                                                                                      | Tốt nghiệp Chương trình Tài năng ..........................................................                    | 10                                                                                                                               |
-| Điều 13.                                                                                                      | Quy định về tài chính ...............................................................................          | 11                                                                                                                               |
-| Chương 4. ĐIỀU                                                                                                | KHOẢN THI HÀNH ........................................................................                        | 12                                                                                                                               |
-| Phụ lục I                                                                                                     |                                                                                                                | ............................................................................................................................. 13 |
-| 1. Nguyên tắc chung ......................................................................................... | 1. Nguyên tắc chung .........................................................................................  | 13                                                                                                                               |
-| 2. Công thức tính điểm trung bình thành tích quy đổi (ĐTBTT) ....................                             | 2. Công thức tính điểm trung bình thành tích quy đổi (ĐTBTT) ....................                              | 13                                                                                                                               |
-| 3. Cách tính điểm quy đổi từng thành phần .....................................................               | 3. Cách tính điểm quy đổi từng thành phần .....................................................                | 14                                                                                                                               |
-| a.                                                                                                            | Thành phần điểm kết quả học tập (KQHT) ..........................................                              | 14                                                                                                                               |
-| b.                                                                                                            | Thành phần điểm ngoại ngữ (NN) .......................................................                         | 14                                                                                                                               |
-| c.                                                                                                            | Thành phần điểm đề tài nghiên cứu khoa học sinh viên (NCKH-SV).                                                | 15                                                                                                                               |
-
 <!-- page: 3 -->
-
-| d. e. sinh f.                                                                                                                              | Thành phần điểm công bố bài báo khoa học (BBKH) ......................... 15 Thành phần điểm giải thưởng cuộc thi Eureka, nghiên cứu khoa học viên cấp Bộ (NCKH-TT) ...................................................................... 16 Thành phần điểm các cuộc thi học thuật (CTHT) ................................ 16 g. Thành phần điểm thành tích cuộc thi khởi nghiệp - đổi mới sáng tạo (KN-ĐMST) ................................................................................................. 17   |
-|--------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| h. Thành                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Phụ lục II ............................................................................................................................ 18 | Phụ lục II ............................................................................................................................ 18                                                                                                                                                                                                                                                                                                                                                                             |
-| 1.                                                                                                                                         | phần điểm tham gia hoạt động phục vụ cộng đồng (PVCĐ) .... 17 Nguyên tắc chung ......................................................................................... 18                                                                                                                                                                                                                                                                                                                                            |
-| 2.                                                                                                                                         | Danh sách cuộc thi ....................................................................................... 18 A .................................................................................................. 18                                                                                                                                                                                                                                                                                                  |
-| a. Rank                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| b.                                                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Rank                                                                                                                                       | Rank B .................................................................................................. 19 c. C .................................................................................................. 20                                                                                                                                                                                                                                                                                                |
 
 <!-- page: 4 -->
 
@@ -120,7 +75,7 @@ Nguyễn Lưu Thùy Ngân
 
 ### Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng
 
-Văn bản này quy định về tổ chức thực hiện, triển khai đào tạo chương trình tuyển chọn và phát triển sinh viên tài năng trình độ đại học của Trường ĐHCNTT thuộc ĐHQGHCM, sau đây gọi tắt là chương trình tài năng (CTTN) và nằm trong khuôn khổ quy chế đào tạo theo học chế tín chỉ cho hệ đại học chính quy của Trường ĐHCNTT.
+Văn bản này quy định về tổ chức thực hiện, triển khai đào tạo chương trình tuyển chọn và phát triển sinh viên tài năng trình độ đại học của Trường ĐHCNTT thuộc ĐHQG-HCM, sau đây gọi tắt là chương trình tài năng (CTTN) và nằm trong khuôn khổ quy chế đào tạo theo học chế tín chỉ cho hệ đại học chính quy của Trường ĐHCNTT.
 
 Quy định này áp dụng đối với thành viên BĐH, các Khoa có đào tạo CTTN, giảng viên và sinh viên CTTN của Trường ĐHCNTT.
 
@@ -217,14 +172,14 @@ Chỉ tiêu tuyển sinh CTTN nằm trong tổng chỉ tiêu tuyển sinh đại
 
 - Tự nguyện tham gia vào CTTN.
 - Đã trúng tuyển vào chương trình chính quy của Trường ĐHCNTT. BĐH quyết định danh sách trúng tuyển dựa trên các tiêu chí:
-- o Diện trúng tuyển: diện tuyển thẳng; diện ưu tiên xét tuyển thẳng theo tiêu chuẩn của Bộ GD&amp;ĐT, ĐHQG HCM, của Trường ĐHCNTT; đạt điểm số cao trong các tổ hợp môn xét tuyển vào trường theo phương thức sử dụng điểm kỳ thi THPT hoặc kỳ thi Đánh giá năng lực của ĐHQG HCM.
+- o Diện trúng tuyển: diện tuyển thẳng; diện ưu tiên xét tuyển thẳng theo tiêu chuẩn của Bộ GD&ĐT, ĐHQG HCM, của Trường ĐHCNTT; đạt điểm số cao trong các tổ hợp môn xét tuyển vào trường theo phương thức sử dụng điểm kỳ thi THPT hoặc kỳ thi Đánh giá năng lực của ĐHQG HCM.
 - o Điểm xét tuyển vào chương trình có thể có thêm hình thức phỏng vấn hoặc các hình thức khác phù hợp theo đề xuất của BĐH.
 
 #### 2. Tuyển sinh viên năm trên
 
 Tuyển đầu vào lớp CTTN sau học kỳ thứ nhất nhưng không muộn hơn học kỳ thứ ba. Nếu khoa có tiến hành phân ngành/chuyên ngành (ngành liên quan đến CTTN) thì bắt buộc phải tổ chức tuyển vào lớp CTTN không muộn hơn thời điểm phân ngành này.
 
-#### Việc xét tuyển do BĐH CTTN cấp trường quyết định căn cứ vào các tiêu chí sau:
+Việc xét tuyển do BĐH CTTN cấp trường quyết định căn cứ vào các tiêu chí sau:
 
 - Sinh viên không thuộc diện chậm tiến độ theo Chương trình đào tạo.
 - Điểm trung bình chung tích lũy (ĐTBTL) tính tới thời điểm xét và điểm trung bình chung học kỳ (ĐTBHK) gần nhất không dưới 7,5.
@@ -252,7 +207,7 @@ Tại thời điểm xem xét, sinh viên thuộc một trong các trường h�
 - Không đăng ký học đầy đủ các môn học CTTN bắt buộc trong học kỳ.
 - Kết thúc học kỳ chính thứ 5 nhưng chưa đạt chứng chỉ ngoại ngữ tương đương bậc 3 theo khung năng lực ngoại ngữ 6 bậc của Việt Nam.
 - Đã là sinh viên dự bị 02 học kỳ liên tiếp và vẫn tiếp tục không đủ tiêu chuẩn để đạt chính thức ở lần xét kế tiếp.
-- Điểm quy đổi kết quả học tập (KQHT) tại Khoản 5 Điều này &lt; 7.5; hoặc &lt; 6.0 nếu sinh viên có các thành tích tích lũy NCKH, khởi nghiệp - đổi mới sáng tạo, phục vụ cộng đồng.
+- Điểm quy đổi kết quả học tập (KQHT) tại Khoản 5 Điều này < 7.5; hoặc < 6.0 nếu sinh viên có các thành tích tích lũy NCKH, khởi nghiệp - đổi mới sáng tạo, phục vụ cộng đồng.
 - Điểm rèn luyện dưới mức KHÁ - theo qui định hiện hành.
 - Thứ hạng sinh viên xếp theo Điểm trung bình thành tích quy đổi (ĐTBTT) nằm ngoài chỉ tiêu của lớp/chương trình (xét theo danh sách lớp/chương trình tương ứng đã bao gồm các sinh viên đăng ký xét tuyển bổ sung).
 
@@ -274,7 +229,7 @@ Việc tuyển bổ sung được thực hiện lần cuối cho học kỳ th�
 
 #### Điều kiện để sinh viên được tham gia dự tuyển bổ sung:
 
-- Sinh viên chương trình chuẩn đang theo học cùng khóa, cùng ngành với lớp CTTN tương ứng. Trường hợp cần thiết Khoa có thể thông báo tuyển các sinh viên một số ngành/chuyên ngành khác - cùng khóa nếu ngành này chưa có sự khác biệt đáng kể về chương trình đào tạo so với ngành đang đào tạo CTTN (số tín chỉ khác biệt &lt; 10%).
+- Sinh viên chương trình chuẩn đang theo học cùng khóa, cùng ngành với lớp CTTN tương ứng. Trường hợp cần thiết Khoa có thể thông báo tuyển các sinh viên một số ngành/chuyên ngành khác - cùng khóa nếu ngành này chưa có sự khác biệt đáng kể về chương trình đào tạo so với ngành đang đào tạo CTTN (số tín chỉ khác biệt < 10%).
 - Có điểm rèn luyện đạt từ loại Khá trở lên, có nguyện vọng theo học lớp CTTN.
 - Có thứ hạng của Điểm trung bình thành tích quy đổi (ĐTBTT) theo khoản 5 Điều này nằm trong chỉ tiêu của lớp/chương trình đang xét tuyển bổ sung.
 
@@ -332,11 +287,10 @@ Khoa tổ chức các hoạt động khuyến khích sinh viên từ năm thứ 
 Sinh viên được cấp bằng "Cử nhân Tài năng" (Honors Program) của Trường ĐHCNTT - ĐHQG HCM khi đạt các điều kiện được xét tốt nghiệp như sau:
 
 - Đang là sinh viên chính thức của CTTN.
-- Hoàn tất chương trình đúng hạn - đủ điều kiện để được cấp bằng theo đúng ngành học tương ứng. Nếu sinh viên đã bảo vệ KLTN đúng hạn nhưng chưa đạt chuẩn
+- Hoàn tất chương trình đúng hạn - đủ điều kiện để được cấp bằng theo đúng ngành học tương ứng. Nếu sinh viên đã bảo vệ KLTN đúng hạn nhưng chưa đạt chuẩn đầu ra ngoại ngữ, Khoa có thể xem xét hoàn cảnh cụ thể để đề nghị BĐH và trình BGH phê duyệt cho phép gia hạn tối đa 1 học kỳ để hoàn tất CTĐT và được cấp bằng CTTN.
 
 <!-- page: 14 -->
 
-đầu ra ngoại ngữ, Khoa có thể xem xét hoàn cảnh cụ thể để đề nghị BĐH và trình BGH phê duyệt cho phép gia hạn tối đa 1 học kỳ để hoàn tất CTĐT và được cấp bằng CTTN.
 
 - Có điểm KLTN ≥ 7.5, ĐTBTL ≥ 7.5 và điểm rèn luyện từ loại Khá trở lên.
 - Có trình độ Anh văn đạt chuẩn đầu ra của CTTN do Trường quy định.
@@ -368,12 +322,6 @@ Ngoài các khoản chi thường xuyên kể trên, đề án CTTN khuyến kh�
 
 Quy định này có hiệu lực thi hành từ học kỳ 1 năm học 2026-2027. Các quy định trước đây trái với quy định này không còn hiệu lực. Việc điều chỉnh, bổ sung các điều khoản của quy định do Hiệu trưởng quyết định.
 
-KT. HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG
-
-(Đã ký)
-
-Nguyễn Lưu Thùy Ngân
-
 <!-- page: 16 -->
 
 #### Phụ lục I V/V QUY ĐỔI THÀNH TÍCH TÍCH LŨY
@@ -402,7 +350,7 @@ Nguyễn Lưu Thùy Ngân
 - Thành phần điểm KQHT được tính dựa trên điểm tích lũy các học phần đã đạt (ĐTL) đến học kỳ đang xét.
 - Công thức quy đổi:
 
-#### KQHT(i) = ĐTL/max [(TCTLTBHK x i), TCTL]
+KQHT(i) = ĐTL/max [(TCTLTBHK x i), TCTL]
 
 Trong đó:
 
@@ -418,19 +366,16 @@ Các chứng chỉ được sử dụng và điểm quy đổi như sau:
 |   TOEFL iBT | TOEIC - Nghe - Đọc   |   TOEIC - Nói - Viết |   IELTS | Cambridge English        |   VNU - EPT | VSTEP   |   Điểm quy đổi |
 |-------------|----------------------|----------------------|---------|--------------------------|-------------|---------|----------------|
 |         115 | >= 950               |                  380 |     8.5 | C2 Proficiency (> 204)   |             | Bậc 6   |           10.0 |
-|         108 | >= 950               |                  360 |     8.0 | C2 Proficiency (199-204) |         375 | Bậc5    |           10.0 |
+|         108 | >= 950               |                  360 |     8.0 | C2 Proficiency (199-204) |         375 | Bậc 5    |           10.0 |
 |         100 | >= 900               |                  340 |     7.5 | C1 Advanced (191-198)    |         350 | Bậc 5   |           10.0 |
 |          91 | >= 850               |                  310 |     7.0 | C1 Advanced (185 -190)   |         325 | Bậc 5   |            9.5 |
 |          81 | >= 750               |                  250 |     6.5 | B2 First (175- 184)      |         300 | Bậc 5   |            9.0 |
 |          79 | 675                  |                  225 |     6.0 | B2 First (168- 174)      |         281 | Bậc 4   |            8.5 |
-
-<!-- page: 18 -->
-
-|   TOEFL iBT |   TOEIC - Nghe - Đọc |   TOEIC - Nói - Viết |   IELTS | Cambridge English        |   VNU - EPT | VSTEP   |   Điểm quy đổi |
-|-------------|----------------------|----------------------|---------|--------------------------|-------------|---------|----------------|
 |          60 |                  555 |                  205 |     5.5 | B2 First (161- 167)      |         251 | Bậc 4   |            8.0 |
 |          50 |                  500 |                  195 |     5.0 | B1 Preliminary (153-160) |         201 | Bậc 3   |            7.5 |
 |          45 |                  450 |                  185 |     4.5 | B1 Preliminary (145-152) |         176 | Bậc 3   |            7.0 |
+
+<!-- page: 18 -->
 
 #### c. Thành phần điểm đề tài nghiên cứu khoa học sinh viên (NCKH-SV)
 
@@ -448,18 +393,15 @@ Các chứng chỉ được sử dụng và điểm quy đổi như sau:
 - Chỉ tính bài báo đã được chấp nhận đăng hoặc đã công bố (có thông báo chấp nhận - acceptance notification)
 - Điểm quy đổi:
 
-| Xếp hạng hội nghị/tạp chí               |   Tác giả đứng đầu (First Author) |   Đồng tác giả đứng đầu (Co- First Authors) |   Đồng tác giả (Co-Authors) |
+| Xếp hạng hội nghị/tạp chí               |   Tác giả đứng đầu (First Author) |   Đồng tác giả đứng đầu (Co-First Authors)  |   Đồng tác giả (Co-Authors) |
 |-----------------------------------------|-----------------------------------|---------------------------------------------|-----------------------------|
 | Hội nghị Rank A* hoặc tạp chí Scopus Q1 |                                10 |                                         9.5 |                         9.0 |
-
-<!-- page: 19 -->
-
-| Xếp hạng hội nghị/tạp chí              |   Tác giả đứng đầu (First Author) |   Đồng tác giả đứng đầu (Co- First Authors) |   Đồng tác giả (Co-Authors) |
-|----------------------------------------|-----------------------------------|---------------------------------------------|-----------------------------|
 | Hội nghị Rank A hoặc tạp chí Scopus Q2 |                               9.5 |                                         9.0 |                         8.5 |
 | Hội nghị Rank B hoặc tạp chí Scopus Q3 |                               9.0 |                                         8.5 |                         8.0 |
 | Hội nghị Rank C hoặc tạp chí Scopus Q4 |                               8.5 |                                         8.0 |                         7.5 |
 | Hội nghị Scopus hoặc tạp chí ESCI      |                               8.0 |                                         7.5 |                         7.0 |
+
+<!-- page: 19 -->
 
 - Xếp hạng hội nghị theo danh mục CORE Ranking: https://portal.core.edu.au/confranks
 
@@ -482,11 +424,10 @@ Xếp hạng tạp chí theo danh mục SCIMAGOJR: https://www.scimagojr.com
 #### f. Thành phần điểm các cuộc thi học thuật (CTHT)
 
 - Chỉ tính thành tích cao nhất trong các cuộc thi đã tham gia.
-- Các cuộc thi học thuật được phân thành Rank A, Rank B, Rank C dựa vào các tiêu chí như: uy tín và phạm vi ảnh hưởng của cuộc thi, độ khó của cuộc thi, uy tín của
+- Các cuộc thi học thuật được phân thành Rank A, Rank B, Rank C dựa vào các tiêu chí như: uy tín và phạm vi ảnh hưởng của cuộc thi, độ khó của cuộc thi, uy tín của đơn vị tổ chức, quy mô, mức độ cạnh tranh (tham khảo danh sách cuộc thi tại Phụ lục II của quy định này)
 
 <!-- page: 20 -->
 
-đơn vị tổ chức, quy mô, mức độ cạnh tranh (tham khảo danh sách cuộc thi tại Phụ lục II của quy định này)
 
 - Điểm quy đổi:
 
@@ -525,7 +466,7 @@ Xếp hạng tạp chí theo danh mục SCIMAGOJR: https://www.scimagojr.com
 
 #### Phụ lục II DANH SÁCH CÁC CUỘC THI HỌC THUẬT
 
-(Kèm theo Quyết định số 1032 /QĐ-ĐHCNTT, ngày 03 tháng 9 năm 2025 của Trường ĐHCNTT
+(Kèm theo Quyết định số 1032 /QĐ-ĐHCNTT, ngày 03 tháng 9 năm 2025 của Trường ĐHCNTT)
 
 #### 1. Nguyên tắc chung
 
@@ -575,7 +516,7 @@ Xếp hạng tạp chí theo danh mục SCIMAGOJR: https://www.scimagojr.com
 - Cuộc thi an ninh mạng sinh viên toàn quốc: https://nca.org.vn/home
 - ICPC Asia Pacific Championship: https://apac.icpc.global
 - Cuộc thi IEEEXtreme: https://ieeextreme.org
-- Cuộc thi Thử thách TTNT (AI Challenges) do TPHCM tổ chức: http://ai.ictihcm.gov.vn
+- Cuộc thi Thử thách TTNT (AI Challenges) do TPHCM tổ chức: http://ai.icti-hcm.gov.vn
 - [Danh sách lỗi bảo mật CVE: https://cve.mitre.org/cve/search\_cve\_list.html](https://cve.mitre.org/cve/search_cve_list.html)
 - Cuộc thi Olympic Vi điện tử Quốc tế (Annual International Microelectronics Olympiad - AMO)
 - Cuộc thi VLSI Design Contest được tổ chức bởi VLSI Society, hoặc IEEE CAS Society
@@ -594,7 +535,10 @@ Xếp hạng tạp chí theo danh mục SCIMAGOJR: https://www.scimagojr.com
 <!-- page: 23 -->
 
 - Các Challenges tại các hội nghị Quốc tế ERA-RankA như CVPR, ICCV, ECCV, ACCV, ACMMM, ICME, TRECVID, MediaEval
-- Cuộc thi Thiết kế vi mạch được tổ chức bởi Khu Công nghệ cao TP. HCM c. Rank C
+- Cuộc thi Thiết kế vi mạch được tổ chức bởi Khu Công nghệ cao TP. HCM
+
+#### c. Rank C
+
 - Các cuộc thi CTF có Rating weight từ 24,5 đến 80 trên CTFtimes.
 - Các Challenges tại các hội nghị Quốc tế ERA-Rank B
 - ICPC Vietnam National - vòng thi miền Bắc, Trung, Nam: https://www.olp.vn

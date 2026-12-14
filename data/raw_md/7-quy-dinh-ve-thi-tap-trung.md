@@ -9,11 +9,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 1139/QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 Tp. HCM, ngày 20 tháng 12 năm 2022
 
@@ -39,17 +35,6 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học.
 - Điều 2. Các Ông/Bà Trưởng các Phòng, Ban, các đơn vị có liên quan và sinh viên chính quy của Trường Đại học Công nghệ Thông tin chịu trách nhiệm thi hành Quyết định này.
 
 Quyết định có hiệu lực kể từ ngày ký./.
-
-#### Nơi nhận:
-
-- Như Điều 2;
-- Lưu: VT, ĐTĐH (Pt).
-
-KT. HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG
-
-(Đã ký)
-
-Nguyễn Lưu Thùy Ngân
 
 <!-- page: 2 -->
 
@@ -556,14 +541,6 @@ Hỗ trợ công tác nhân đề thi tại Thư viện.
 ### Điều 27. Trách nhiệm của Phòng Thanh tra Pháp chế và Đảm bảo Chất lượng
 
 Tổ chức thanh tra, kiểm tra và giám sát công tác tổ chức thi.
-
-#### KT.HIỆU TRƯỞNG
-
-#### PHÓ HIỆU TRƯỞNG
-
-(Đã ký)
-
-Nguyễn Lưu Thùy Ngân
 
 <!-- page: 23 -->
 

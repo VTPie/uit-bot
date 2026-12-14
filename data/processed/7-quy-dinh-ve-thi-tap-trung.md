@@ -1,5 +1,11 @@
 ---
 doc_id: 7-quy-dinh-ve-thi-tap-trung
+title: "Quy định tổ chức thi các môn học hệ đại học chính quy"
+so_hieu: "1139/QĐ-ĐHCNTT"
+ngay_ban_hanh: "2022-12-20"
+effective: "2022-12-20"
+doi_tuong: "Sinh viên đại học hệ chính quy dự thi; cán bộ coi thi, chấm thi và các đơn vị tổ chức thi"
+thay_the: []
 source: knowledge/7-quy-dinh-ve-thi-tap-trung.pdf
 method: docling
 ocr: ocrmac (Apple Vision), chỉ vùng ảnh, macOS 27.2.1
@@ -9,11 +15,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 1139/QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 Tp. HCM, ngày 20 tháng 12 năm 2022
 
@@ -39,17 +41,6 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học.
 - Điều 2. Các Ông/Bà Trưởng các Phòng, Ban, các đơn vị có liên quan và sinh viên chính quy của Trường Đại học Công nghệ Thông tin chịu trách nhiệm thi hành Quyết định này.
 
 Quyết định có hiệu lực kể từ ngày ký./.
-
-#### Nơi nhận:
-
-- Như Điều 2;
-- Lưu: VT, ĐTĐH (Pt).
-
-KT. HIỆU TRƯỞNG PHÓ HIỆU TRƯỞNG
-
-(Đã ký)
-
-Nguyễn Lưu Thùy Ngân
 
 <!-- page: 2 -->
 
@@ -148,25 +139,23 @@ Thời gian: Quy trình được tính bằng ngày (gồm cả ngày nghỉ), d
 
 #### 2. Sơ đồ tóm tắt
 
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> P. | 1a. Xây dựng kế
-> Đ | hoạch thi
-> T | 3a. Phân công | 4a. Lập DS thi, | 5a. Lập Sổ theo
-> 1b. Xếp lịch thi, | bàn giao DS | →
-> Đ | đưa lịch thi lên hệ | CBCT | dõi bàn giao
-> H | thi và vật tư
-> thống
-> /
-> V
-> P | 2a. Lập danh sách
-> Đ | miễn giảm coi thi
-> B | 2b. Thông báo CB,
-> SV đăng ký coi thi
-> K
-> H | 3b. Nhân đề thi | 4b. Nhận DS | 5b. Lập Sổ
-> O | 2c. Ra đề thi | → | → | theo dõi bàn
-> Nhận vật tư thi | thi | giao
-> A
+<!-- content_type: diagram -->
+
+**Sơ đồ tóm tắt quy trình chuẩn bị cho kỳ thi** (Thời hạn từng bước xem bảng "Nội dung quy trình" ngay sau.)
+
+| Bước | Đơn vị thực hiện | Công việc | Bước tiếp theo |
+|---|---|---|---|
+| 1a | P.ĐTĐH / VPĐB | Xây dựng kế hoạch thi | Bước 1b |
+| 1b | P.ĐTĐH / VPĐB | Xếp lịch thi, đưa lịch thi lên hệ thống | Bước 2a, 2b |
+| 2a | P.ĐTĐH / VPĐB | Lập danh sách miễn giảm coi thi | Bước 3a; Bước 2c |
+| 2b | P.ĐTĐH / VPĐB | Thông báo cán bộ, SV đăng ký coi thi | Bước 3a; Bước 2c |
+| 2c | Khoa | Ra đề thi | Bước 3b |
+| 3a | P.ĐTĐH / VPĐB | Phân công cán bộ coi thi (CBCT) | Bước 4a |
+| 3b | Khoa | Nhân đề thi, nhận vật tư thi | Bước 4b |
+| 4a | P.ĐTĐH / VPĐB | Lập danh sách thi, bàn giao danh sách thi và vật tư | Bước 5a |
+| 4b | Khoa | Nhận danh sách thi | Bước 5b |
+| 5a | P.ĐTĐH / VPĐB | Lập sổ theo dõi bàn giao | Kết thúc |
+| 5b | Khoa | Lập sổ theo dõi bàn giao | Kết thúc |
 
 <!-- page: 6 -->
 
@@ -174,18 +163,16 @@ Thời gian: Quy trình được tính bằng ngày (gồm cả ngày nghỉ), d
 
 | Bước   | Quy trình                                          | Mô tả chi tiết công việc                                                                                                                                                                                                                    | Thời hạn hoàn thành (ngày)   | Đơn vị thực hiện   | Đơn vị phối hợp   | Biểu mẫu                                       |
 |--------|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------|--------------------|-------------------|------------------------------------------------|
-| 1      | Xây dựng kế hoạch thi                              | - Xếp lịch thi - Tách lớp, tạo phòng thi - Nhập lịch thi vào hệ thống để phát hiện trùng lịch thi, phòng thi, … - Gửi lịch thi cho các đơn vị liên quan, nhận phản hồi (nếu có). - Thông báo lịch thi cho sinh viên và các đơn vị liên quan | t1-30                        | P.ĐTĐH/ VPĐB       | Khoa              | - Lịch thi (THI-M01) - Lịch coi thi (THI- M02) |
+| 1      | Xây dựng kế hoạch thi                              | - Xếp lịch thi - Tách lớp, tạo phòng thi - Nhập lịch thi vào hệ thống để phát hiện trùng lịch thi, phòng thi, … - Gửi lịch thi cho các đơn vị liên quan, nhận phản hồi (nếu có). - Thông báo lịch thi cho sinh viên và các đơn vị liên quan | t1-30                        | P.ĐTĐH/ VPĐB       | Khoa              | - Lịch thi (THI-M01) - Lịch coi thi (THI-M02)  |
 | 2a     | Lập DS CBGD miễn giảm và thông báo đăng ký coi thi | - P.ĐTĐH gửi danh sách CBGD miễn giảm coi thi gửi về Khoa, nhận phản hồi (nếu có). - Thông báo CB, SV đăng ký coi thi                                                                                                                       | t1-10                        | P.ĐTĐH             |                   | - Danh sách miễn giảm coi thi                  |
-| 2b     | Ra đề thi                                          | - Khoa tổ chức ra đề thi.                                                                                                                                                                                                                   | t2-7                         | Khoa               |                   | - Mẫu đề thi (THI- M11)                        |
+| 2b     | Ra đề thi                                          | - Khoa tổ chức ra đề thi.                                                                                                                                                                                                                   | t2-7                         | Khoa               |                   | - Mẫu đề thi (THI-M11)                         |
 | 3a     | Phân công CBCT                                     | - Sau thời gian Khoa phản hồi danh sách miễn giảm coi thi, P.ĐTĐH phối hợp P.DL&CNTT phân công CBCT                                                                                                                                         | t1-7                         | P.ĐTĐH             |                   | - Lịch coi thi                                 |
 | 3b     | Nhân đề thi Nhận vật tư thi                        | - Đơn vị tổ chức thi nhân đề thi. - Khoa nhận vật tư thi - Thư viện hỗ trợ kỹ thuật cho việc nhân đề thi.                                                                                                                                   | t2-3                         | Khoa/ P.ĐTĐH/ VPĐB | Thư viện          | - Mẫu nhãn túi đề (THI-M05)                    |
 | 4a     | Lập danh sách thi                                  | - P.ĐTĐH lập danh sách SV dự thi. - P.ĐTĐH bàn giao danh sách SV dự thi và vật tư thi cho các đơn vị tổ chức thi.                                                                                                                           | t1-7                         | P.ĐTĐH/ VPĐB       |                   | - Danh sách thi (THI-M03)                      |
+|   4b | Nhận DS và vật tư                             | - Nhận bàn giao danh sách SV dự thi.                                     | t1-3   | Khoa               | | - Danh sách thi (THI-M03)                             |
+|    5 | Lập Sổ theo dõi bàn giao bài thi và bảng điểm | - Đơn vị tổ chức thi/Khoa lập Sổ theo dõi bàn giao bài thi và bảng điểm. | t2-7   | P.ĐTĐH/ VPĐB/ Khoa | | - Sổ theo dõi bàn giao bài thi và bảng điểm (THI-M08) |
 
 <!-- page: 7 -->
-
-|   4b | Nhận DS và vật tư                             | - Nhận bàn giao danh sách SV dự thi.                                     | t1-3   | Khoa               | - Danh sách thi (THI-M03)                             |
-|------|-----------------------------------------------|--------------------------------------------------------------------------|--------|--------------------|-------------------------------------------------------|
-|    5 | Lập Sổ theo dõi bàn giao bài thi và bảng điểm | - Đơn vị tổ chức thi/Khoa lập Sổ theo dõi bàn giao bài thi và bảng điểm. | t2-7   | P.ĐTĐH/ VPĐB/ Khoa | - Sổ theo dõi bàn giao bài thi và bảng điểm (THI-M08) |
 
 ### Điều 12. Trách nhiệm của cán bộ coi thi
 
@@ -257,25 +244,25 @@ Thời gian: Quy trình được tính bằng ngày (gồm cả ngày nghỉ), d
 Thời gian: Quy trình diễn ra trong ngày thi.
 
 2. Sơ đồ tóm tắt
-1. Đầu vào, đầu ra
+
+<!-- content_type: diagram -->
+
+**Sơ đồ tóm tắt quy trình tổ chức thi tự luận, trắc nghiệm** (quy trình diễn ra trong ngày thi)
+
+| Bước | Đơn vị thực hiện | Công việc | Bước tiếp theo |
+|---|---|---|---|
+| 1a | Khoa / P.ĐTĐH / VPĐB | Giao túi đề thi cho CBCT | Bước 1b |
+| 1b | CBCT | Nhận túi đề thi | Bước 2 |
+| 2 | CBCT | Đánh số chỗ ngồi, đọc tên thí sinh vào phòng thi | Bước 3 |
+| 3 | CBCT | Kiểm tra giấy tờ tùy thân và nhận diện SV dự thi | Bước 4a |
+| 4a | CBCT | Phát đề thi, bao quát phòng thi, báo cáo sự cố | Bước 5; khi có sự cố: Bước 4b |
+| 4b | Khoa / P.ĐTĐH / VPĐB | Xử lý sự cố phát sinh | |
+| 5 | CBCT | Thu bài thi và cho SV ký tên, ghi thông tin vào danh sách thi | Bước 6 |
+| 6 | Khoa / P.ĐTĐH / VPĐB | Nhận, kiểm tra túi bài thi và các giấy tờ | Kết thúc |
 
 ### Điều 15. Quy trình tổ chức thi (đối với hình thức vấn đáp, đồ án)
 
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KH
-> OA/
-> P.Đ | 1a. Giao | 6. Nhận,
-> TĐ | túi đề thi | 4b. Xử lý | kiểm tra
-> H/V | cho | sự cố phát | túi bài thi
-> PĐB | CBCT | sinh | và | các
-> giấy tờ
-> 2. Đánh | 3. Kiểm | 4a. Phát | 5. Thu bài
-> C | số chỗ | tra giấy tờ | đề thi, bao | thi và cho
-> B | 1b. Nhận | ngồi, đọc | tùy thân | quát | SV ký tên,
-> C | túi đề thi | tên thí | và nhận | phòng thi, | ghi thông
-> T | sinh vào | diện SV | báo cáo sự | tin vào
-> phòng thi | dự thi | cố | DS
-> Điều 15. Quy trình tổ chức thi (đối với hình thức vấn đáp, đồ án)
+1. Đầu vào, đầu ra
 
 Đầu vào: Thời khóa biểu của học kỳ, thông tin môn học ghi trong đề cương môn học.
 
@@ -287,32 +274,29 @@ Thời gian: Quy trình được tính bằng ngày (gồm cả ngày nghỉ), d
 
 #### 2. Sơ đồ tóm tắt
 
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> P.ĐTĐH/ | VPĐB | 3. Kiểm tra,
-> 1. Xuất | import lịch | 4. Phân | 5. Thông
-> danh sách | thi vào hệ | danh sách | báo lịch
-> môn thi | thống | SV vào | thi
-> phòng thi
-> Đ | 2. Điền thông
-> V | tin thời gian
-> Q | thi, phòng thi,
-> L | giảng viên
-> M | chấm thi
-> H
+<!-- content_type: diagram -->
+
+**Sơ đồ tóm tắt quy trình tổ chức thi vấn đáp, đồ án** (Thời hạn từng bước xem bảng "Nội dung quy trình" ngay sau.)
+
+| Bước | Đơn vị thực hiện | Công việc | Bước tiếp theo |
+|---|---|---|---|
+| 1 | P.ĐTĐH / VPĐB | Xuất danh sách môn thi | Bước 2 |
+| 2 | Đơn vị quản lý môn học (ĐVQLMH) | Điền thông tin thời gian thi, phòng thi, giảng viên chấm thi | Bước 3 |
+| 3 | P.ĐTĐH / VPĐB | Kiểm tra, import lịch thi vào hệ thống | Bước 4 |
+| 4 | P.ĐTĐH / VPĐB | Phân danh sách SV vào phòng thi | Bước 5 |
+| 5 | P.ĐTĐH / VPĐB | Thông báo lịch thi | Kết thúc |
 
 #### 3. Nội dung quy trình
 
 |   Bước | Quy trình                                                | Mô tả chi tiết công việc                                                                                                                                                                                                                                                                              | Thời hạn hoàn thành (ngày)   | Đơn vị thực hiện   | Đơn vị phối hợp   | Biểu mẫu                |
 |--------|----------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------|--------------------|-------------------|-------------------------|
-|      1 | Xuất lịch thi                                            | Căn cứ vào kế hoạch thi, cùng thời điểm xuất danh sách môn thi Lý thuyết dự kiến, hệ thống xuất lịch thi Đồ án, Vấn đáp dựa trên thông tin môn học . Lịch thi dự kiến theo lịch thi mẫu, bao gồm tất cả các môn thi có hình thức cuối kỳ là Đồ án, Vấn đáp (ngoại trừ KLTN, TTDN, Đồ án chuyên ngành) | t1-30                        | P.ĐTĐH/ VPĐB       | ĐVQL MH           | Mẫu lịch thi (THI- M09) |
-|      2 | Điền thông tin thời gian thi, phòng thi, giảng viên chấm | - Khoa điền thông tin phòng thi, thời gian thi (ưu tiên phòng theo TKB, không trong thời gian thi tập trung), giảng viên chấm thi                                                                                                                                                                     | t1-10                        | ĐVQLM H            |                   | Mẫu lịch thi (THI- M09) |
+|      1 | Xuất lịch thi                                            | Căn cứ vào kế hoạch thi, cùng thời điểm xuất danh sách môn thi Lý thuyết dự kiến, hệ thống xuất lịch thi Đồ án, Vấn đáp dựa trên thông tin môn học . Lịch thi dự kiến theo lịch thi mẫu, bao gồm tất cả các môn thi có hình thức cuối kỳ là Đồ án, Vấn đáp (ngoại trừ KLTN, TTDN, Đồ án chuyên ngành) | t1-30                        | P.ĐTĐH/ VPĐB       | ĐVQLMH            | Mẫu lịch thi (THI-M09)  |
+|      2 | Điền thông tin thời gian thi, phòng thi, giảng viên chấm | - Khoa điền thông tin phòng thi, thời gian thi (ưu tiên phòng theo TKB, không trong thời gian thi tập trung), giảng viên chấm thi                                                                                                                                                                     | t1-10                        | ĐVQLMH             |                   | Mẫu lịch thi (THI-M09)  |
+|   3 | Kiểm tra, import lịch thi vào hệ thống   | - P.ĐTĐH, VPĐB kiểm tra và import lịch thi                           | t2-7   | P.ĐTĐH, VPĐB   | | Mẫu lịch thi (THI-M09)    |
+|   4 | Đổ danh sách thí sinh vào phòng thi      | - P.ĐTĐH, VPĐB thực hiện đổ danh sách SV vào các phòng thi           | t2-7   | P.ĐTĐH, VPĐB   | |                           |
+|   5 | Thông báo lịch thi                       | - P.ĐTĐH, VPĐB thông báo thông tin đến SV thông qua các kênh hiện có | t2-7   | P.ĐTĐH, VPĐB   | |                           |
 
 <!-- page: 12 -->
-
-|   3 | Kiểm tra, import lịch thi vào hệ thống   | - P.ĐTĐH, VPĐB kiểm tra và import lịch thi                           | t2-7   | P.ĐTĐH, VPĐB   | Mẫu lịch thi (THI- M09)   |
-|-----|------------------------------------------|----------------------------------------------------------------------|--------|----------------|---------------------------|
-|   4 | Đổ danh sách thí sinh vào phòng thi      | - P.ĐTĐH, VPĐB thực hiện đổ danh sách SV vào các phòng thi           | t2-7   | P.ĐTĐH, VPĐB   |                           |
-|   5 | Thông báo lịch thi                       | - P.ĐTĐH, VPĐB thông báo thông tin đến SV thông qua các kênh hiện có | t2-7   | P.ĐTĐH, VPĐB   |                           |
 
 ## Chương III. CHẤM THI VÀ CÔNG BỐ ĐIỂM
 
@@ -324,8 +308,11 @@ Thời gian: Quy trình được tính bằng ngày (gồm cả ngày nghỉ), d
 
 Bước 1: Nhận bài thi/dữ liệu về bài thi
 
-- Sau ngày thi, cán bộ chấm thi nhận túi bài thi/dữ liệu về bài thi tại đơn vị tổ chức thi. Bước 2: Cập nhật phân công chấm thi
-- Đơn vị quản lý môn học gửi danh sách phân công cán bộ chấm thi về P.ĐTĐH/VPĐB (Sử dụng theo mẫu quy định, cập nhật đầy đủ các thông tin liên quan và ký xác nhận lưu trữ bản giấy) ngay sau khi kết thúc môn thi để cập nhập bảng phân công chấm thi lên hệ thống quản lý đào tạo.
+- Sau ngày thi, cán bộ chấm thi nhận túi bài thi/dữ liệu về bài thi tại đơn vị tổ chức thi.
+
+Bước 2: Cập nhật phân công chấm thi
+
+- Đơn vị quản lý môn học gửi danh sách phân công cán bộ chấm thi về P.ĐTĐH/VPĐB (Sử dụng theo mẫu quy định, cập nhật đầy đủ các thông tin liên quan và ký xác nhận lưu trữ bản giấy) ngay sau khi kết thúc môn thi để cập nhật bảng phân công chấm thi lên hệ thống quản lý đào tạo.
 
 Bước 3: Nhập điểm
 
@@ -341,7 +328,10 @@ Bước 3: Nhập điểm
 Bước 4: Xử lý các phát sinh
 
 - Khi không nhập được điểm lên hệ thống, cán bộ chấm thi thông báo và gửi kèm hình ảnh lỗi cho nhân sự phụ trách giáo vụ của Khoa/Bộ môn để hỗ trợ một cách nhanh chóng. Nếu không thể hỗ trợ, nhân sự phụ trách giáo vụ của Khoa/Bộ môn liên hệ ngay với P.ĐTĐH/VPĐB để chủ trì phối hợp các đơn vị liên quan hỗ trợ, xử lý.
-- Cán bộ chấm thi nhập điểm quá thời hạn bị xử lý theo các quy định của Trường. Bước 5: Nộp bảng điểm
+- Cán bộ chấm thi nhập điểm quá thời hạn bị xử lý theo các quy định của Trường.
+
+Bước 5: Nộp bảng điểm
+
 - Cán bộ chấm thi nộp lại bài thi và bảng điểm gốc về đơn vị quản lý môn học.
 - Thư ký Khoa/Bộ môn/TTNN quản lý môn học tập hợp toàn bộ bảng điểm (điểm quá trình, giữa kỳ, thực hành, cuối kỳ) và túi bài thi gửi về P.ĐTĐH/VPĐB trong vòng 02 tháng sau khi kết thúc đợt thi.
 - Trường hợp bảng điểm sai, cán bộ chấm thi gạch điểm sai, ghi lại điểm đúng kế bên và ký tên xác nhận, ghi thời gian đã chỉnh sửa điểm vào cột ghi chú. Đồng thời nhờ P.ĐTĐH/VPĐB cập nhật lại điểm đúng nếu cán bộ chấm thi đã quá hạn điều chỉnh điểm.
@@ -364,7 +354,8 @@ Bước 4: Xử lý các phát sinh
 ### Điều 18. Quy trình chấm thi
 
 1. Đầu vào, đầu ra, thời gian:
-2. Đầu vào: túi bài thi/dữ liệu về bài thi
+
+Đầu vào: túi bài thi/dữ liệu về bài thi
 
 Đầu ra: túi bài thi/dữ liệu về bài thi (có điểm trên bài thi/dữ liệu về bài thi), bảng điểm
 
@@ -372,20 +363,22 @@ Thời gian: Quy trình được tính bằng ngày (tính cả ngày nghỉ), d
 
 2. Sơ đồ tóm tắt:
 
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> P.ĐTĐH/ | 2b. Quét | 2c.Chuyển | 7. Lưu trữ
-> VPĐB | file kết
-> phiếu trả | quả chấm | 6. Kiểm tra | bảng điểm
-> lời TN | về Khoa | và hồ sơ thi
-> 1.Phân | 2a. | 4a.Cán bộ | 4b. Cán bộ | 5.Khoa
-> công cán | Chuyển | chấm thi | chấm thi | tập hợp
-> bộ chấm | bài thi | qui đổi | nhập điểm, | → | và nộp
-> thi | TN cho | điểm | in và nộp | điểm, hồ
-> P.ĐTĐH | bảng điểm | sơ thi
-> KHOA
-> 3.Chấm
-> thi tự
-> luận
+<!-- content_type: diagram -->
+
+**Sơ đồ tóm tắt quy trình chấm thi** (Thời hạn từng bước xem bảng "Nội dung quy trình" ngay sau.)
+
+| Bước | Đơn vị thực hiện | Công việc | Bước tiếp theo |
+|---|---|---|---|
+| 1 | Khoa | Phân công cán bộ chấm thi | Bài trắc nghiệm: Bước 2a. Bài tự luận: Bước 3 |
+| 2a | Khoa | Chuyển bài thi trắc nghiệm (phiếu trả lời) cho P.ĐTĐH | Bước 2b |
+| 2b | P.ĐTĐH / VPĐB | Quét phiếu trả lời trắc nghiệm | Bước 2c |
+| 2c | P.ĐTĐH / VPĐB | Chuyển file kết quả chấm về Khoa | Bước 4a |
+| 3 | Khoa (cán bộ chấm thi) | Chấm thi tự luận | Bước 4b |
+| 4a | Khoa (cán bộ chấm thi) | Quy đổi điểm trắc nghiệm | Bước 4b |
+| 4b | Khoa (cán bộ chấm thi) | Nhập điểm, in và nộp bảng điểm | Bước 5 |
+| 5 | Khoa | Tập hợp và nộp điểm, hồ sơ thi | Bước 6 |
+| 6 | P.ĐTĐH / VPĐB | Kiểm tra (điểm trên bài thi so với điểm trên hệ thống) | Bước 7 |
+| 7 | P.ĐTĐH / VPĐB | Lưu trữ bảng điểm và hồ sơ thi | Kết thúc |
 
 <!-- page: 15 -->
 
@@ -394,16 +387,14 @@ Nội dung quy trình: t là ngày thi của môn học
 |   Bước | Quy trình                           | Mô tả chi tiết công việc                                                                                                                                                                                                                  | Thời hạn hoàn thành (ngày)   | Đơn vị thực hiện                        | Đơn vị phối hợp   | Biểu mẫu                                                                                                 |
 |--------|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------|-----------------------------------------|-------------------|----------------------------------------------------------------------------------------------------------|
 |      1 | Phân công cán bộ chấm thi           | - Khoa phân công cán bộ chấm thi cho từng túi bài thi/phòng thi.                                                                                                                                                                          | t+4                          | Khoa                                    |                   | - Bảng phân công chấm thi (THI-M10)                                                                      |
-|      2 | Chấm thi trắc nghiệm                | - Khoa nộp phiếu trả lời trắc nghiệm cho P.ĐTĐH/VPĐB để quét. - P.ĐTĐH/VPĐB sử dụng phần mềm chấm thi trắc nghiệm để quét phiếu trả lời trắc nghiệm. - Chuyển file kết quả chấm về Khoa. - Cán bộ chấm thi qui đổi thành điểm chính thức. | t+20                         | P.ĐTĐH/ VPĐB, Khoa, cán bộ chấm thi     |                   | - Phiếu trả lời trắc nghiệm - Bảng điểm (THI- M03) - Sổ theo dõi bàn giao bài thi và bảng điểm (THI-M08) |
-|      3 | Chấm thi tự luận                    | - Cán bộ chấm thi tiến hành chấm thi                                                                                                                                                                                                      | t+20                         | Cán bộ chấm thi                         |                   | - Bảng điểm (THI- M03)                                                                                   |
-|      4 | Nhập điểm, công bố điểm và nộp điểm | - Cán bộ chấm thi nhập điểm vào Hệ thống quản lý điểm, xuất bảng điểm từ hệ thống, ký tên và nộp bảng điểm cho khoa/P.ĐTĐH. Điểm được nhập vào hệ thống sẽ được công bố tự động cho SV.                                                   | t+20                         | Khoa, Cán bộ chấm thi, Cán bộ giảng dạy | Khoa              | - Bảng điểm (THI- M03) - Sổ theo dõi bàn giao bài thi và bảng ghi điểm (THI- M08)                        |
-
-<!-- page: 16 -->
-
-|   5 | Tập hợp điểm, nộp điểm và hồ sơ thi   | - Khoa photo 01 bản của bảng điểm để lưu tại Khoa, chuyển bản chính bảng điểm cùng bản chính danh sách thi, các giấy phép dự thi cho P.ĐTĐH.   | t+25   | Khoa         | P.ĐT ĐH/ VPĐB   | - Bảng điểm (THI- M03) Sổ theo dõi bàn giao bài thi và bảng ghi điểm (THI-M08)   |
-|-----|---------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|--------|--------------|-----------------|----------------------------------------------------------------------------------|
+|      2 | Chấm thi trắc nghiệm                | - Khoa nộp phiếu trả lời trắc nghiệm cho P.ĐTĐH/VPĐB để quét. - P.ĐTĐH/VPĐB sử dụng phần mềm chấm thi trắc nghiệm để quét phiếu trả lời trắc nghiệm. - Chuyển file kết quả chấm về Khoa. - Cán bộ chấm thi qui đổi thành điểm chính thức. | t+20                         | P.ĐTĐH/ VPĐB, Khoa, cán bộ chấm thi     |                   | - Phiếu trả lời trắc nghiệm - Bảng điểm (THI-M03) - Sổ theo dõi bàn giao bài thi và bảng điểm (THI-M08)  |
+|      3 | Chấm thi tự luận                    | - Cán bộ chấm thi tiến hành chấm thi                                                                                                                                                                                                      | t+20                         | Cán bộ chấm thi                         |                   | - Bảng điểm (THI-M03)                                                                                    |
+|      4 | Nhập điểm, công bố điểm và nộp điểm | - Cán bộ chấm thi nhập điểm vào Hệ thống quản lý điểm, xuất bảng điểm từ hệ thống, ký tên và nộp bảng điểm cho khoa/P.ĐTĐH. Điểm được nhập vào hệ thống sẽ được công bố tự động cho SV.                                                   | t+20                         | Khoa, Cán bộ chấm thi, Cán bộ giảng dạy | Khoa              | - Bảng điểm (THI-M03) - Sổ theo dõi bàn giao bài thi và bảng ghi điểm (THI-M08)                          |
+|   5 | Tập hợp điểm, nộp điểm và hồ sơ thi   | - Khoa photo 01 bản của bảng điểm để lưu tại Khoa, chuyển bản chính bảng điểm cùng bản chính danh sách thi, các giấy phép dự thi cho P.ĐTĐH.   | t+25   | Khoa         | P.ĐTĐH/ VPĐB    | - Bảng điểm (THI-M03) Sổ theo dõi bàn giao bài thi và bảng ghi điểm (THI-M08)    |
 |   6 | Kiểm tra điểm                         | - Kiểm tra điểm trên bài thi với điểm được nhập vào hệ thống.                                                                                  | t+60   | P.ĐTĐH/ VPĐB |                 |                                                                                  |
 |   7 | Lưu trữ                               | - Lưu trữ bản chính bảng điểm thi và các hồ sơ liên quan.                                                                                      | t+60   | P.ĐTĐH/ VPĐB |                 |                                                                                  |
+
+<!-- page: 16 -->
 
 ## Chương IV. PHÚC KHẢO
 
@@ -428,17 +419,17 @@ Nội dung quy trình: t là ngày thi của môn học
 
 #### 2. Sơ đồ tóm tắt
 
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> 1. Thông | 2. Gửi danh | 4. Cập
-> P.ĐTĐH/ | VPĐB | báo cho | sách yêu cầu | nhật điểm
-> sinh viên | phúc khảo | lên hệ | 5. Lưu
-> đăng ký | cho đơn vị tổ | thống và | trữ
-> phúc khảo | chức thi | công bố
-> kết quả
-> K
-> H | 3. Tổ chức
-> O | chấm phúc
-> A | khảo
+<!-- content_type: diagram -->
+
+**Sơ đồ tóm tắt quy trình phúc khảo** (Thời hạn từng bước xem bảng "Nội dung quy trình" ngay sau.)
+
+| Bước | Đơn vị thực hiện | Công việc | Bước tiếp theo |
+|---|---|---|---|
+| 1 | P.ĐTĐH / VPĐB | Thông báo cho sinh viên đăng ký phúc khảo | Bước 2 |
+| 2 | P.ĐTĐH / VPĐB | Gửi danh sách yêu cầu phúc khảo cho đơn vị tổ chức thi | Bước 3 |
+| 3 | Khoa | Tổ chức chấm phúc khảo | Bước 4 |
+| 4 | P.ĐTĐH / VPĐB | Cập nhật điểm lên hệ thống và công bố kết quả | Bước 5 |
+| 5 | P.ĐTĐH / VPĐB | Lưu trữ | Kết thúc |
 
 #### 3. Nội dung quy trình
 
@@ -446,15 +437,13 @@ t là ngày công bố điểm
 
 |   Bước | Quy trình                       | Mô tả chi tiết công việc                                                                                                                 | Thời hạn hoàn thành (ngày)   | Đơn vị thực hiện   | Đơn vị phối hợp   | Biểu mẫu                                                               |
 |--------|---------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|------------------------------|--------------------|-------------------|------------------------------------------------------------------------|
-|      1 | Thông báo phúc khảo             | - SV đăng ký phúc khảo trên hệ thống sau ngày công bố điểm. - Chỉ phúc khảo đối với các bài thi theo hình thức tự luận hoặc trắc nghiệm. | t+5                          | P.ĐTĐH / VPĐB      |                   | - Link đăng ký phúc khảo https://daa. uit.edu.vn/ sinhvien/d kphuckhao |
+|      1 | Thông báo phúc khảo             | - SV đăng ký phúc khảo trên hệ thống sau ngày công bố điểm. - Chỉ phúc khảo đối với các bài thi theo hình thức tự luận hoặc trắc nghiệm. | t+5                          | P.ĐTĐH / VPĐB      |                   | - Link đăng ký phúc khảo https://daa.uit.edu.vn/sinhvien/dkphuckhao    |
 |      2 | Gửi danh sách yêu cầu phúc khảo | - P.ĐTĐH/ VPĐB xuất danh sách yêu cầu phúc khảo trên hệ thống và gửi cho đơn vị tổ chức thi.                                             | t+7                          | P.ĐTĐH / VPĐB      | Khoa              | - Danh sách phúc khảo điểm                                             |
-
-<!-- page: 18 -->
-
-|   3 | Chấm phúc khảo            | - Khoa phân công cán bộ xem xét bài thi. - Danh sách phúc khảo phải có đầy đủ chữ ký cán bộ chấm và Khoa duyệt, ghi rõ lý do nếu có sự khác biệt điểm trước và sau khi phúc khảo. - Khoa chuyển phiếu phúc khảo sau khi chấm cho P.ĐTĐH/ VPĐB.   | t+17   | Khoa, Cán bộ chấm phúc khảo   | P.ĐTĐ H/ VPĐB   | - Danh sách phúc khảo điểm   |
-|-----|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|-------------------------------|-----------------|------------------------------|
+|   3 | Chấm phúc khảo            | - Khoa phân công cán bộ xem xét bài thi. - Danh sách phúc khảo phải có đầy đủ chữ ký cán bộ chấm và Khoa duyệt, ghi rõ lý do nếu có sự khác biệt điểm trước và sau khi phúc khảo. - Khoa chuyển phiếu phúc khảo sau khi chấm cho P.ĐTĐH/ VPĐB.   | t+17   | Khoa, Cán bộ chấm phúc khảo   | P.ĐTĐH/ VPĐB    | - Danh sách phúc khảo điểm   |
 |   4 | Công bố kết quả phúc khảo | P.ĐTĐH/VPĐB cập nhật điểm vào hệ thống quản lý điểm và công bố kết quả cho SV. SV sẽ nhận được email thông báo kết quả phúc khảo.                                                                                                                | t+20   | P.ĐTĐH / VPĐB                 |                 |                              |
 |   5 | Lưu trữ hồ sơ phúc khảo   | - Lưu trữ hồ sơ phúc khảo vào bộ hồ sơ thi của đợt thi.                                                                                                                                                                                          | t+30   | P.ĐTĐH / VPĐB                 |                 |                              |
+
+<!-- page: 18 -->
 
 ## Chương V. CHẾ ĐỘ LƯU TRỮ
 
@@ -467,11 +456,7 @@ Khoa và các đơn vị liên quan có trách nhiệm bàn giao cho P.ĐTĐH h�
 | Đề thi và đáp án (kèm thang điểm)                                 | Bản giấy            | Khoa             | 9 năm              |
 | Bảng điểm (bảng photo)                                            | Bản giấy            | Khoa             | Vĩnh viễn          |
 | Sổ bàn giao bài thi và bảng điểm giữa Khoa với các cá nhân/đơn vị | Bản giấy            | Khoa             | 9 năm              |
-
-<!-- page: 19 -->
-
 | Thông báo kế hoạch thi                                              | Bản giấy                                                               | P.ĐTĐH                                                                             | 9 năm     |
-|---------------------------------------------------------------------|------------------------------------------------------------------------|------------------------------------------------------------------------------------|-----------|
 | Lịch thi                                                            | Bản giấy                                                               | P.ĐTĐH                                                                             | 9 năm     |
 | Phân công cán bộ ra đề thi                                          | Bản giấy                                                               | P.ĐTĐH                                                                             | 9 năm     |
 | Phân công cán bộ nhân đề thi                                        | Bản giấy                                                               | P.ĐTĐH                                                                             | 9 năm     |
@@ -483,6 +468,8 @@ Khoa và các đơn vị liên quan có trách nhiệm bàn giao cho P.ĐTĐH h�
 | Bảng điểm (bản chính)                                               | Bản giấy                                                               | P.ĐTĐH                                                                             | Vĩnh viễn |
 | Danh sách phúc khảo của SV kèm kết quả phúc khảo                    | Bản giấy                                                               | P.ĐTĐH                                                                             | Vĩnh viễn |
 | Sổ bàn giao bài thi và bảng điểm giữa P.ĐTĐH với các cá nhân/đơn vị | Bản giấy                                                               | P.ĐTĐH                                                                             | 9 năm     |
+
+<!-- page: 19 -->
 
 <!-- page: 20 -->
 
@@ -507,11 +494,11 @@ Trong thời gian thi, nếu các cán bộ thanh tra thi phát hiện thấy c�
 - c) Cố tình làm sai lệch điểm trên bài thi hoặc trong bảng điểm.
 - d) Đánh tráo bài thi của SV.
 5. Cán bộ làm mất bài thi của SV khi thu bài thi, vận chuyển, bảo quản, chấm thi hoặc có những sai phạm khác trong công tác tổ chức thi, tùy theo tính chất, mức độ vi phạm sẽ bị xử lý vi phạm theo một trong các hình thức quy định tại Điều này.
-6. Những cán bộ, SV tuy không tham gia công tác thi nhưng nếu có các hành động tiêu cực như: thi hộ, tổ chức lấy đề thi ra và đưa bài giải vào cho SV, gây rối làm mất trất tự tại khu vực thi sẽ bị buộc thôi việc (nếu là cán bộ) hoặc buộc thôi học (nếu là học sinh, SV).
+6. Những cán bộ, SV tuy không tham gia công tác thi nhưng nếu có các hành động tiêu cực như: thi hộ, tổ chức lấy đề thi ra và đưa bài giải vào cho SV, gây rối làm mất trật tự tại khu vực thi sẽ bị buộc thôi việc (nếu là cán bộ) hoặc buộc thôi học (nếu là học sinh, SV).
 
 ### Điều 23. Xử lý sinh viên dự thi vi phạm quy định
 
-Hình thức xử lý vi phạm do các CBCT thống nhất quyết định và ghi rõ trong biên bản. Biên bản xử lý vi phạm được bàn giao cho cán bộ trực thi cùng với túi bài thi kèm các tang vật.Việc xử lý vi phạm SV phải được công bố cho SV biết. Nếu SV không chịu ký tên vào biên bản thì hai CBCT ký vào biên bản. Đối với những SV vi phạm vi phạm đều phải lập biên bản và tùy mức độ nặng nhẹ sẽ xử lý vi phạm theo các hình thức sau đây.
+Hình thức xử lý vi phạm do các CBCT thống nhất quyết định và ghi rõ trong biên bản. Biên bản xử lý vi phạm được bàn giao cho cán bộ trực thi cùng với túi bài thi kèm các tang vật. Việc xử lý vi phạm SV phải được công bố cho SV biết. Nếu SV không chịu ký tên vào biên bản thì hai CBCT ký vào biên bản. Đối với những SV vi phạm vi phạm đều phải lập biên bản và tùy mức độ nặng nhẹ sẽ xử lý vi phạm theo các hình thức sau đây.
 
 <!-- page: 21 -->
 
@@ -536,7 +523,7 @@ Hình thức xử lý vi phạm do các CBCT thống nhất quyết định và 
 1. Lập kế hoạch và điều hành công tác tổ chức thi.
 2. Xếp lịch thi; lập các danh sách SV dự thi;
 3. Chuẩn bị thi, tổ chức thi, tổ chức chấm thi và chấm phúc khảo cho những môn học do P.ĐTĐH quản lý;
-4. Lập danh sách miễn giảm coi thi và gửi danh sách miễn giảm coi thi cho Phòng DL&amp;CNTT hỗ trợ phân công cán bộ coi thi;
+4. Lập danh sách miễn giảm coi thi và gửi danh sách miễn giảm coi thi cho Phòng DL&CNTT hỗ trợ phân công cán bộ coi thi;
 5. Kiểm tra điểm sau khi được nhập vào Hệ thống quản lý điểm;
 6. Lưu trữ bài thi và hồ sơ thi.
 
@@ -544,8 +531,7 @@ Hình thức xử lý vi phạm do các CBCT thống nhất quyết định và 
 
 ### Điều 25. Trách nhiệm của Đơn vị quản lý môn học
 
-1. Chuẩn bị thi, tổ chức thi, tổ chức chấm thi và chấm phúc khảo cho những môn học do
-2. đơn vị đó quản lý;
+1. Chuẩn bị thi, tổ chức thi, tổ chức chấm thi và chấm phúc khảo cho những môn học do đơn vị đó quản lý;
 2. Bàn giao bài thi và hồ sơ thi cho P.ĐTĐH sau khi hoàn tất công tác chấm phúc khảo;
 3. Lưu trữ hồ sơ thi.
 
@@ -556,14 +542,6 @@ Hỗ trợ công tác nhân đề thi tại Thư viện.
 ### Điều 27. Trách nhiệm của Phòng Thanh tra Pháp chế và Đảm bảo Chất lượng
 
 Tổ chức thanh tra, kiểm tra và giám sát công tác tổ chức thi.
-
-#### KT.HIỆU TRƯỞNG
-
-#### PHÓ HIỆU TRƯỞNG
-
-(Đã ký)
-
-Nguyễn Lưu Thùy Ngân
 
 <!-- page: 23 -->
 
@@ -578,7 +556,7 @@ Nguyễn Lưu Thùy Ngân
 | THI-M05          | Nhãn túi đề thi/bài thi                                            |                                             |
 | THI-M06          | Biên bản xử lý sinh viên                                           |                                             |
 | THI-M07          | Sổ theo dõi bàn giao với cán bộ chấm thi                           |                                             |
-| THI-M08          | Sổ theo dõi bàn giao với bán bộ coi thi (bài thi và danh sách thi) |                                             |
+| THI-M08          | Sổ theo dõi bàn giao với cán bộ coi thi (bài thi và danh sách thi) |                                             |
 | THI-M09          | Danh sách phúc khảo điểm                                           |                                             |
 | THI-M10          | Bảng phân công chấm thi                                            |                                             |
-| THI-M11          | Đề thi                                                             | https://daa.uit.edu.vn/thongbao /mau-de-thi |
+| THI-M11          | Đề thi                                                             | https://daa.uit.edu.vn/thongbao/mau-de-thi  |

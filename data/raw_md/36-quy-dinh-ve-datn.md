@@ -9,11 +9,7 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-#### ĐẠI HỌC QUỐC GIA TP.HCM TRƯƠNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
-
 Số: 2H1/QĐ-ĐHCNTT
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 Tp. Hồ Chí Minh, ngày 11 tháng 3 năm 2025
 
@@ -42,30 +38,7 @@ Theo đề nghị của Trưởng phòng Đào tạo Đại học.
 
 Quyết định có hiệu lực kế từ ngày ký . nươm/
 
-#### Nơi nhận:
-
-- Như Điều 2;
-- Lưu: VT, ĐTĐH (Nh).
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KT. HIỆU TRƯỞNG
-> PHO HIỆU TRƯỞNG
-> TRƯỜNG ĐẠI HẶC CONG NGHỆ THÔNG TIN
-> CÓH
-> Hg uyển tưu Thuy Ngân
-
 <!-- page: 2 -->
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> ĐẠI HỌC QUỐC GIA TP.HCM
-> TRƯỜNG ĐẠI HỌC
-> NG NGHỆ THÔNG TIN
-> CONG NGHỆ
-> THÔNG TIM
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-
-Độc lập - Tự do - Hạnh phúc
 
 #### QUY ĐỊNH
 
@@ -73,31 +46,7 @@ Quyết định có hiệu lực kế từ ngày ký . nươm/
 
 (Ban hành theo Quyết định số 217/QĐ-ĐHCNTT ngày21 tháng 3 năm 2025 của Hiệu trưởng Trường Đại học Công nghệ Thông tin)
 
-#### MỌC LỤC
-
-| Điều 1. Mô tả học phần, mục đích, đổi tượng, phạm vi áp dụng. 1   |
-|-------------------------------------------------------------------|
-| Điều 2. Giải thích từ ngữ, chữ viết tắt.. 1                       |
-| Điều 3. Yêu cầu đối với đề tài ĐATN... 1                          |
-| Điều 4. Thời lượng của ĐATN ..                                    |
-| Điều 5. Yêu cầu đối với sinh viên thực hiện ĐATN 2                |
-| Điều 6. Đăng ký thực hiện ĐATN ..                                 |
-| Điều 7. Giảng viên hướng dẫn và người đồng hướng dẫn ĐATN 2       |
-| Điều 8. Đánh giá kết quả ĐATN. 2                                  |
-| Điều 9. Chế độ lưu trữ. 3                                         |
-| Điều 10. Thù lao hướng dẫn và các hội đồng                        |
-| Điều 11. Tổ chức thực hiện. 3                                     |
-| Điều 12. Điều khoản thi hành 4                                    |
-
 <!-- page: 3 -->
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> ĐẠI HỌC QƯỐC GIA TP.HCM
-> PRƯỜNG ĐẶI HỌC
-> NG NC HẾ THÔNG TIN
-> THÔNG TIN
-
-#### CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc
 
 #### QUY ĐỊNH
 
@@ -209,8 +158,3 @@ Thù lao cho CBHD và các hội đồng đánh giá ĐATN được chi trả th
 ### Điều 12. Điêu khoản thi hành
 
 Trong quá trình thực hiện, những vướng mắc phát sinh được phản ánh kịp thời về Phòng Đào tạo Đại học. Việc điều chỉnh, bổ sung các điều khoản quy định do Hiệu trưởng quyết định . .m
-
-> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]
-> KT. HIỆU TRƯỞNG G PHO HIỆU TRƯỞNG
-> TRƯỜNG ĐẠI HỌC CÔNG NGHẸ THÔNG TIN
-> VòNguyễn Lưu Thùy Ngân

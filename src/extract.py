@@ -5,13 +5,14 @@ Output: data/raw_md/<tên file>.md (ghi đè mỗi lần chạy)
         data/processed/<tên file>.md (chỉ chép sang khi chưa có, để soát tay)
 
 Cách trích xuất của từng file khai báo trong configs/extract.yaml:
-- docling     : file có lớp text; Docling dựng bảng và bố cục, không OCR.
+- docling     : file có lớp text; Docling dựng bảng và bố cục, chỉ OCR vùng ảnh.
 - docling_ocr : file scan; xoay trang (cờ /Rotate của PDF + Tesseract OSD),
                 rồi Docling OCR toàn trang bằng Apple Vision (hoặc Tesseract).
 - pdfplumber  : file 27; pdfplumber với x_tolerance=1.5 để không dính chữ.
 
 Làm sạch tự động: chuẩn hóa Unicode NFC, bỏ số trang và header/footer lặp,
-bỏ chỗ đánh dấu ảnh, chuẩn hóa heading:
+bỏ quốc hiệu / tiêu ngữ / tên cơ quan ở đầu văn bản, bỏ khối "Nơi nhận" + chữ ký
+và chữ OCR từ con dấu, bỏ bảng mục lục, chuẩn hóa heading:
 - "Chương ..." thành "## Chương ...", "Điều N. <tên điều>" thành "### Điều N. ...";
 - các heading khác Docling nhận ra thành "#### ...";
 - Khoản ("1.", "a)") giữ nguyên dạng dòng, chunking sẽ tách sau.
@@ -21,6 +22,7 @@ Chạy:
     python -m src.extract configs/extract.yaml
     python -m src.extract configs/extract.yaml --only 16 27   # chỉ chạy vài file
     python -m src.extract configs/extract.yaml --no-copy      # chạy thử, không chép sang processed/
+    python -m src.extract configs/extract.yaml --overwrite-processed   # ghi đè processed/ (mất phần sửa tay)
 """
 
 from __future__ import annotations
@@ -126,14 +128,20 @@ def make_converter(cfg: dict[str, Any], full_page_ocr: bool):
 
 
 PICTURE_NOTE = "> [Hình: chữ OCR thô từ ảnh, cần viết lại thành các bước]"
-MIN_PICTURE_CHARS = 15  # ảnh có ít chữ hơn (logo, chữ ký) thì bỏ
+# Khối chữ trong ảnh ngắn hơn ngưỡng này là con dấu / chữ ký / logo, không phải sơ đồ.
+# Khảo sát 14 file: con dấu và chữ ký dài 16–100 ký tự, sơ đồ ngắn nhất 156 ký tự.
+MIN_PICTURE_CHARS = 120
+# Khối có chữ kiểu chữ ký thì bỏ nếu chưa dài tới mức một sơ đồ thật.
+RE_SIGNATURE_WORDS = re.compile(r"HI[ỆẸÊEỂ]U\s*TR|TRƯỞNG PHÒNG|Đã ký", re.IGNORECASE)
+MAX_SIGNATURE_CHARS = 250
 
 
-def picture_text(doc, pic) -> str:
+def picture_text(doc, pic) -> tuple[str, bool]:
     """Chữ OCR nằm trong một ảnh, xếp từ trên xuống, trái sang phải.
 
     Docling giữ chữ trong ảnh làm phần tử con của ảnh nhưng không đưa vào Markdown,
-    nên phải lấy riêng. Trả về chuỗi rỗng nếu ảnh gần như không có chữ.
+    nên phải lấy riêng. Trả về (khối chữ, đã_bỏ): khối rỗng nếu ảnh không có chữ
+    hoặc là con dấu / chữ ký (đã_bỏ=True khi có chữ nhưng bị bỏ).
     """
     from docling_core.types.doc import TextItem
 
@@ -142,8 +150,14 @@ def picture_text(doc, pic) -> str:
         if isinstance(item, TextItem) and item.text.strip() and item.prov:
             b = item.prov[0].bbox.to_top_left_origin(doc.pages[item.prov[0].page_no].size.height)
             items.append((b.t, b.l, item.text.strip()))
-    if sum(len(t) for *_, t in items) < MIN_PICTURE_CHARS:
-        return ""
+    n_chars = sum(len(t) for *_, t in items)
+    if n_chars == 0:
+        return "", False
+    all_text = " ".join(t for *_, t in items)
+    if n_chars < MIN_PICTURE_CHARS or (
+        RE_SIGNATURE_WORDS.search(all_text) and n_chars < MAX_SIGNATURE_CHARS
+    ):
+        return "", True
     # Gom thành hàng: các ô có cạnh trên chênh nhau dưới 8pt coi là cùng hàng.
     items.sort()
     rows: list[list[tuple[float, float, str]]] = []
@@ -153,15 +167,16 @@ def picture_text(doc, pic) -> str:
         else:
             rows.append([it])
     lines = [" | ".join(t for _, _, t in sorted(r, key=lambda x: x[1])) for r in rows]
-    return "\n".join([PICTURE_NOTE] + [f"> {l}" for l in lines])
+    return "\n".join([PICTURE_NOTE] + [f"> {l}" for l in lines]), False
 
 
-def docling_pages(converter, pdf: Path) -> list[str]:
+def docling_pages(converter, pdf: Path) -> tuple[list[str], int]:
+    """Markdown từng trang và số khối chữ trong ảnh đã bỏ (con dấu, chữ ký)."""
     from docling_core.types.doc import PictureItem
 
     doc = converter.convert(str(pdf)).document
     n = pymupdf.open(pdf).page_count
-    pages = []
+    pages, dropped = [], 0
     for i in range(1, n + 1):
         md = doc.export_to_markdown(page_no=i)
         # Thay lần lượt từng chỗ đánh dấu ảnh bằng chữ OCR trong ảnh đó (nếu có).
@@ -169,9 +184,11 @@ def docling_pages(converter, pdf: Path) -> list[str]:
         for pic in pics:
             if "<!-- image -->" not in md:
                 break
-            md = md.replace("<!-- image -->", picture_text(doc, pic) or "", 1)
+            block, was_dropped = picture_text(doc, pic)
+            dropped += was_dropped
+            md = md.replace("<!-- image -->", block, 1)
         pages.append(md)
-    return pages
+    return pages, dropped
 
 
 # ---------------------------------------------------------------------------
@@ -257,6 +274,140 @@ def clean_page(md: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+# Quốc hiệu và tên cơ quan ở đầu văn bản (có cả biến thể do OCR sai dấu): so khớp trên
+# chữ đã bỏ dấu, viết hoa. Chỉ bỏ dòng khớp TRỌN VẸN, dòng có thêm chữ khác thì giữ.
+LETTERHEAD_PATTERNS = [
+    r"DAI HOC QUOC GIA (TP\.? ?HCM|THANH PHO HO CHI MINH)( TRUONG DAI HOC CONG NGHE THONG TIN)?",
+    r"CONG HOA XA HOI CHU NGHIA VIET NAM( DOC LAP ?- ?TU DO ?- ?HANH PHUC)?",
+    r"DOC LAP ?- ?TU DO ?- ?HANH PHUC",
+    r"TRUONG (DAI HOC|DH) CONG NGHE THONG TIN",
+]
+RE_LETTERHEAD = re.compile("|".join(f"(?:{p})" for p in LETTERHEAD_PATTERNS))
+
+
+def ascii_upper(text: str) -> str:
+    """Bỏ dấu tiếng Việt, viết hoa, gộp khoảng trắng: "Độc lập -Tự do" -> "DOC LAP -TU DO"."""
+    text = unicodedata.normalize("NFD", text.replace("Đ", "D").replace("đ", "d"))
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", text).strip().upper()
+
+
+def strip_letterhead(page: str) -> tuple[str, int]:
+    """Bỏ các dòng quốc hiệu, tiêu ngữ, tên cơ quan ("ĐẠI HỌC QUỐC GIA TP.HCM TRƯỜNG ĐẠI HỌC
+    CÔNG NGHỆ THÔNG TIN", "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", "Độc lập - Tự do - Hạnh phúc").
+    Giữ dòng "HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC ..." (thẩm quyền ban hành). Trả về (trang, số dòng đã bỏ)."""
+    out, removed = [], 0
+    for line in page.splitlines():
+        bare = RE_HEADING.sub("", line)
+        if not line.startswith(">") and RE_LETTERHEAD.fullmatch(ascii_upper(bare)):
+            removed += 1
+            continue
+        out.append(line)
+    if not removed:
+        return page, 0
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip(), removed
+
+
+RE_SIGNATURE_START = re.compile(
+    r"Nơi nhận|^(?:#+\s*)?(?:KT|TL|TM|Q)\.\s*HI[ỆẸ]U TRƯỞNG|^(?:#+\s*)?HI[ỆẸ]U TRƯỞNG\s*$"
+)
+RE_CONTENT_HEADING = re.compile(r"^#{2,3} (Chương|Điều)\b")
+MAX_SIGNATURE_LINES = 20
+
+
+def strip_signature(page: str) -> tuple[str, int]:
+    """Cắt khối "Nơi nhận" + chữ ký (chức vụ, "(Đã ký)", tên người ký) ở cuối trang.
+
+    Cắt từ dòng đầu tiên khớp RE_SIGNATURE_START đến hết trang, kể cả khi khối này bị
+    Docling dựng thành bảng. Chỉ cắt khi phần bị cắt ngắn và không chứa heading Chương/Điều,
+    để không xóa nhầm nội dung. Trả về (trang đã cắt, số dòng có chữ đã bỏ).
+    """
+    lines = page.splitlines()
+    removed = 0
+    for j, line in enumerate(lines):
+        if line.startswith(">") or not RE_SIGNATURE_START.search(line):
+            continue
+        rest = [l for l in lines[j:] if l.strip()]
+        if len(rest) <= MAX_SIGNATURE_LINES and not any(RE_CONTENT_HEADING.match(l) for l in rest):
+            lines, removed = lines[:j], len(rest)
+        break
+    # Tên người ký có khi đứng riêng ở cuối trang (chức vụ nằm trong ảnh con dấu đã bỏ,
+    # hoặc tên đứng trước dòng "Nơi nhận"): bỏ dòng cuối nếu trông như họ tên người.
+    while lines and not lines[-1].strip():
+        lines.pop()
+    if lines and is_person_name(lines[-1]):
+        lines.pop()
+        removed += 1
+    return ("\n".join(lines).rstrip(), removed) if removed else (page, 0)
+
+
+def is_person_name(line: str) -> bool:
+    """Dòng chỉ gồm 3–5 từ viết hoa chữ cái đầu, không số, không dấu câu: ví dụ "Nguyễn Lưu Thùy Ngân"."""
+    words = line.strip().split()
+    return 3 <= len(words) <= 5 and all(w.isalpha() and w[0].isupper() and w[1:].islower() for w in words)
+
+
+# Bảng mục lục: phần lớn dòng là tên Chương/Điều/Phụ lục kèm dấu chấm dẫn hoặc số trang.
+# Mục lục không có nội dung riêng, lại dễ được truy xuất thay cho Điều thật nên bỏ hẳn.
+RE_TOC_ENTRY = re.compile(r"^(chương|điều|điêu|phụ lục)\b", re.IGNORECASE)
+RE_TOC_LEADER = re.compile(r"\.{5,}|…{3,}")
+RE_TOC_PAGE_CELL = re.compile(r"\|\s*[.,‚]*\s*\d{1,3}\s*\|$")  # số trang nằm ô riêng
+RE_TOC_PAGE_END = re.compile(r"[^\d\s|]\s+\d{1,3}\s*\|$")  # số trang dính cuối ô: "... ĐATN 2 |"
+RE_TOC_TITLE = re.compile(r"M[UO]C LUC|NOI DUNG")  # so trên chữ bỏ dấu; OCR có khi đọc "MỌC LỤC"
+MIN_TOC_ENTRIES = 3
+
+
+def table_rows(block: str) -> list[str] | None:
+    """Các dòng dữ liệu của một khối bảng Markdown (bỏ dòng ngăn |---|), None nếu không phải bảng."""
+    lines = [l.strip() for l in block.splitlines() if l.strip()]
+    if not lines or not all(l.startswith("|") for l in lines):
+        return None
+    return [l for l in lines if not re.fullmatch(r"\|[\s|:-]*\|", l)]
+
+
+def first_cell(row: str) -> str:
+    return next((c.strip() for c in row.strip("|").split("|") if c.strip()), "")
+
+
+def is_toc_table(rows: list[str], continuation: bool) -> bool:
+    entries = sum(bool(RE_TOC_ENTRY.match(first_cell(r))) for r in rows)
+    has_page_ref = any(RE_TOC_LEADER.search(r) or RE_TOC_PAGE_CELL.search(r) or RE_TOC_PAGE_END.search(r) for r in rows)
+    if continuation:  # phần mục lục tràn sang đầu trang sau
+        return has_page_ref or entries > 0
+    return has_page_ref and entries >= MIN_TOC_ENTRIES and entries * 2 >= len(rows)
+
+
+def is_toc_title(block: str) -> bool:
+    block = block.strip()
+    return block.startswith("#") and "\n" not in block and bool(RE_TOC_TITLE.fullmatch(ascii_upper(RE_HEADING.sub("", block))))
+
+
+def strip_toc(pages: list[str]) -> tuple[list[str], list[int]]:
+    """Bỏ bảng mục lục (và tiêu đề MỤC LỤC / NỘI DUNG ngay trước nó). Trả về các trang đã bỏ."""
+    result, removed = [], []
+    prev_ended_with_toc = False
+    for no, page in enumerate(pages, 1):
+        blocks = re.split(r"\n\s*\n", page)
+        keep: list[str] = []
+        ended_with_toc = False
+        for bi, block in enumerate(blocks):
+            rows = table_rows(block)
+            continuation = prev_ended_with_toc and bi == 0
+            if rows and is_toc_table(rows, continuation):
+                if keep and is_toc_title(keep[-1]):
+                    keep.pop()
+                if no not in removed:
+                    removed.append(no)
+                ended_with_toc = True
+                continue
+            if block.strip():
+                ended_with_toc = False
+            keep.append(block)
+        prev_ended_with_toc = ended_with_toc
+        result.append("\n\n".join(keep).strip())
+    return result, removed
+
+
 def drop_repeated_edges(pages: list[str]) -> list[str]:
     """Bỏ header/footer lặp: dòng đầu hoặc cuối xuất hiện ở ít nhất 3 trang và một nửa số trang."""
     if len(pages) < 3:
@@ -321,11 +472,30 @@ def extract_file(pdf: Path, method: str, cfg: dict[str, Any], converters: dict[s
                     print(f"  xoay thêm trang {rotated}")
             if method not in converters:
                 converters[method] = make_converter(cfg, full_page_ocr=full_ocr)
-            pages = docling_pages(converters[method], src)
+            pages, dropped = docling_pages(converters[method], src)
+            if dropped:
+                print(f"  bỏ {dropped} khối chữ trong ảnh (con dấu, chữ ký)")
         else:
             raise ValueError(f"{pdf.name}: cách trích xuất không hợp lệ '{method}'")
 
-    pages = drop_repeated_edges([clean_page(p) for p in pages])
+    pages = [clean_page(p) for p in pages]
+    n_letterhead = 0
+    for i, p in enumerate(pages):
+        pages[i], n = strip_letterhead(p)
+        n_letterhead += n
+    if n_letterhead:
+        print(f"  bỏ {n_letterhead} dòng quốc hiệu / tên cơ quan")
+    signed = []
+    for i, p in enumerate(pages):
+        pages[i], n = strip_signature(p)
+        if n:
+            signed.append(f"{i + 1} ({n} dòng)")
+    if signed:
+        print(f"  bỏ khối Nơi nhận / chữ ký ở trang {', '.join(signed)}")
+    pages, toc_pages = strip_toc(pages)
+    if toc_pages:
+        print(f"  bỏ bảng mục lục ở trang {', '.join(map(str, toc_pages))}")
+    pages = drop_repeated_edges(pages)
     body = "\n\n".join(f"{PAGE_MARK.format(i)}\n\n{p}".rstrip() for i, p in enumerate(pages, 1))
     return front_matter(pdf, method, cfg, len(pages), rotated) + "\n" + body + "\n"
 
@@ -335,6 +505,11 @@ def main() -> None:
     ap.add_argument("config", help="file config, ví dụ configs/extract.yaml")
     ap.add_argument("--only", nargs="+", help="chỉ chạy các file có số đầu tên này, ví dụ: --only 16 27")
     ap.add_argument("--no-copy", action="store_true", help="không chép sang processed/ (dùng khi chạy thử)")
+    ap.add_argument(
+        "--overwrite-processed",
+        action="store_true",
+        help="ghi đè cả file đã có trong processed/ (MẤT phần đã sửa tay; chỉ dùng trước khi soát)",
+    )
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -359,9 +534,9 @@ def main() -> None:
         (out_dir / f"{stem}.md").write_text(md, encoding="utf-8")
         note = ""
         proc = proc_dir / f"{stem}.md"
-        if not args.no_copy and not proc.exists():
+        if not args.no_copy and (args.overwrite_processed or not proc.exists()):
+            note = ", đã ghi đè processed/" if proc.exists() else ", đã chép sang processed/"
             shutil.copyfile(out_dir / f"{stem}.md", proc)
-            note = ", đã chép sang processed/"
         print(f"  xong trong {time.time() - t:.1f}s{note}")
 
 

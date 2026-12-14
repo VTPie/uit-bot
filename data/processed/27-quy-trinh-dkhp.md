@@ -1,5 +1,12 @@
 ---
 doc_id: 27-quy-trinh-dkhp
+title: "Hướng dẫn đăng ký học phần (phiên bản mới)"
+so_hieu: null
+ngay_ban_hanh: "2023-08"
+effective: "2023-08"
+doi_tuong: "Sinh viên đăng ký học phần trên https://dkhp.uit.edu.vn"
+thay_the: []
+ghi_chu: "Không có số hiệu; văn bản chỉ ghi tháng 08/2023."
 source: knowledge/27-quy-trinh-dkhp.pdf
 method: pdfplumber
 ocr: none
@@ -9,11 +16,9 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH
-TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 HƯỚNG DẪN
 ĐĂNG KÝ HỌC PHẦN – PHIÊN BẢN MỚI
- Tp. Hồ Chí Minh, 08/2023 
+Tp. Hồ Chí Minh, 08/2023
 
 <!-- page: 2 -->
 
@@ -49,13 +54,13 @@ Các bước đăng ký học phần:
 <!-- page: 6 -->
 
 4. Xóa đăng ký học phần
-Các bước xoá các lớp đã đăng ký học phần:
+Các bước xóa các lớp đã đăng ký học phần:
 - Bước 1: Chuyển sang menu Danh sách Lớp đã đăng ký.
-- Bước 2: Chọn các lớp cần xoá đăng ký.
+- Bước 2: Chọn các lớp cần xóa đăng ký.
 - Bước 3: Bấm xóa sau khi xem xong danh sách các lớp đã chọn ở ngay bên dưới.
 - Bước 4 gồm 2 bước nhỏ:
   - Nếu các lớp chọn không vấn đề gì, hệ thống sẽ tiến hành ghi nhận.
   - Nếu có vấn đề lỗi thì sẽ thông báo lỗi màu đỏ như sau
-- Bước 5: Kiểm tra kết quả xoá đăng ký học phần trả về.
+- Bước 5: Kiểm tra kết quả xóa đăng ký học phần trả về.
 
 <!-- page: 7 -->

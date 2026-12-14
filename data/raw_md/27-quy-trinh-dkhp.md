@@ -9,8 +9,6 @@ extracted_at: 2026-12-14
 
 <!-- page: 1 -->
 
-ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH
-TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
 HƯỚNG DẪN
 ĐĂNG KÝ HỌC PHẦN – PHIÊN BẢN MỚI
  Tp. Hồ Chí Minh, 08/2023 
