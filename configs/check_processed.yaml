@@ -1,0 +1,30 @@
+# Giai đoạn 1: kiểm tra tự động data/processed/ sau khi soát tay.
+# Chạy: python -m src.check_processed configs/check_processed.yaml
+name: check_processed
+processed_dir: data/processed
+
+# Khóa bắt buộc trong YAML đầu file (bước 9, IMPLEMENTATION.md mục 1.2).
+required_metadata: [doc_id, title, so_hieu, ngay_ban_hanh, effective, doi_tuong, thay_the, source, method, pages]
+
+# Trang không còn nội dung riêng, đã biết lý do (không báo lỗi).
+empty_pages_ok:
+  4-quy-dinh-ve-he-tai-nang: [3]          # mục lục, đã bỏ
+  5-quy-dinh-ve-ngoai-ngu: [13]           # mục lục ở cuối văn bản, đã bỏ
+  6-quy-dinh-ve-kltn: [13]                # nửa câu cuối, Docling gộp lên trang 12
+  7-quy-dinh-ve-thi-tap-trung: [19]       # dời dấu trang xuống sau bảng gộp (Điều 21)
+  27-quy-trinh-dkhp: [2, 7]               # trang trống trong bản gốc
+  29-quy-dinh-ve-datn-doanh-nghiep: [9, 13]  # 9: dời dấu trang sau bảng gộp; 13: nửa câu cuối gộp lên trang 12
+
+# Cụm chữ bị script báo nhưng đúng (chữ lặp đúng nghĩa) hoặc là lỗi có sẵn trong bản gốc, giữ nguyên.
+ignore_phrases:
+  - thành tích tích lũy
+  - THÀNH TÍCH TÍCH LŨY
+  - hành vi vi phạm
+  - bằng chứng chứng minh
+  - song song
+  - phải có có            # lỗi gốc, file 7
+  - SV vi phạm vi phạm    # lỗi gốc, file 7
+
+# Chế độ --review: liệt kê thêm các chỗ nghi nhầm dấu để xem tay (nhiều báo nhầm).
+review:
+  bigram_min_common: 3    # cặp từ "chuẩn" phải xuất hiện ít nhất chừng này lần

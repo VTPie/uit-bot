@@ -89,6 +89,7 @@ uit-bot/
 ├── src/
 │   ├── config.py                 Đọc file config + .env
 │   ├── extract.py                PDF → data/raw_md/
+│   ├── check_processed.py        Kiểm tra tự động data/processed/ sau khi soát tay
 │   ├── chunk.py                  data/processed/ → data/chunks.jsonl
 │   ├── build_index.py            chunks.jsonl → artifacts/index/<base|finetuned>/
 │   ├── retriever.py              Vector / BM25 / hybrid (dùng chung cho app và evaluate)
@@ -99,6 +100,8 @@ uit-bot/
 ├── notebooks/
 │   └── finetune_embedding.ipynb  Fine-tune trên Colab / Kaggle
 ├── configs/                      Mỗi cấu hình thí nghiệm là một file YAML
+│   ├── extract.yaml              Trích xuất PDF (cách xử lý từng file, OCR)
+│   ├── check_processed.yaml      Kiểm tra processed/ (trang trống đã biết, cụm chữ bỏ qua)
 │   ├── baseline_vector.yaml      A. Vector, model gốc
 │   ├── baseline_bm25.yaml        B. BM25
 │   ├── baseline_hybrid.yaml      C. Hybrid, model gốc

@@ -141,6 +141,17 @@ Tài liệu mô tả các giai đoạn xây dựng UIT Bot. Mỗi giai đoạn g
    - **Chính tả:** mọi âm tiết có dấu đều đúng cấu trúc tiếng Việt (phụ âm đầu + vần, dấu thanh hợp với âm cuối p/t/c/ch); so các cặp từ cùng bộ chữ khác dấu (ví dụ "đổi với" / "đối với") rồi xem ngữ cảnh. Các con số, ngày tháng viết tay (số hiệu văn bản, ngày ký) đã đối chiếu ảnh gốc.
    - **Thứ tự dòng:** sửa 16 cặp dòng bị đảo ở file 28, 29, 32, 36, 38, đối chiếu ảnh gốc.
 
+   Các kiểm tra trên gom trong `src/check_processed.py`. Chạy lại sau mỗi lần sửa tay `data/processed/`:
+   ```bash
+   python -m src.check_processed configs/check_processed.yaml            # cả 14 file; có LỖI thì thoát với mã 1
+   python -m src.check_processed configs/check_processed.yaml --only 28  # chỉ vài file
+   python -m src.check_processed configs/check_processed.yaml --review   # thêm danh sách cặp từ nghi nhầm dấu để xem tay
+   ```
+   - **LỖI** (chắc chắn sai): thiếu khóa YAML, dấu trang, trang trống, số Chương / Điều / Khoản / điểm, bảng lệch cột hoặc bị cắt qua trang, heading (rỗng, quá dài, giống câu hoặc công thức, thiếu dòng trống), ký tự lạ, âm tiết sai, hai dòng liền nhau đánh số ngược.
+   - **CẦN XEM** (nghi ngờ, không làm script thất bại): chữ lặp, ngoặc lệch, khoảng trắng thừa, khoảng trắng trước dấu câu.
+   - Trang trống đã biết lý do, chữ lặp đúng nghĩa và lỗi có sẵn trong bản gốc khai báo trong `configs/check_processed.yaml` (`empty_pages_ok`, `ignore_phrases`).
+   - Hiện tại: 14 file, 0 lỗi, 0 chỗ cần xem. Đã thử cài lỗi vào bản sao (mất dấu trang, sai âm tiết, nhảy số Điều, lệch cột, ký tự ẩn, đảo hai khoản…), script bắt được hết.
+
    **Quy ước sau khi soát** (Giai đoạn 2 dựa vào):
    - Điều 1, 2, 3 trong phần Quyết định ở đầu văn bản là dòng thường (`- Điều N.`), không phải `### Điều`.
    - Văn bản quy trình: mỗi bước chính là `#### Bước N: ...` (file 6, 19, 28, 29, 32, 38). Bước con (4a, 4b, 5a…) là đoạn văn thường dưới bước chính. Riêng file 7, Bước 1–5 nằm trong Khoản 3 Điều 16 (sau đó còn Khoản 4–8) nên giữ là dòng thường, không làm heading.
