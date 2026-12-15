@@ -172,8 +172,8 @@ Chỉ tiêu tuyển sinh CTTN nằm trong tổng chỉ tiêu tuyển sinh đại
 
 - Tự nguyện tham gia vào CTTN.
 - Đã trúng tuyển vào chương trình chính quy của Trường ĐHCNTT. BĐH quyết định danh sách trúng tuyển dựa trên các tiêu chí:
-- o Diện trúng tuyển: diện tuyển thẳng; diện ưu tiên xét tuyển thẳng theo tiêu chuẩn của Bộ GD&ĐT, ĐHQG HCM, của Trường ĐHCNTT; đạt điểm số cao trong các tổ hợp môn xét tuyển vào trường theo phương thức sử dụng điểm kỳ thi THPT hoặc kỳ thi Đánh giá năng lực của ĐHQG HCM.
-- o Điểm xét tuyển vào chương trình có thể có thêm hình thức phỏng vấn hoặc các hình thức khác phù hợp theo đề xuất của BĐH.
++ Diện trúng tuyển: diện tuyển thẳng; diện ưu tiên xét tuyển thẳng theo tiêu chuẩn của Bộ GD&ĐT, ĐHQG HCM, của Trường ĐHCNTT; đạt điểm số cao trong các tổ hợp môn xét tuyển vào trường theo phương thức sử dụng điểm kỳ thi THPT hoặc kỳ thi Đánh giá năng lực của ĐHQG HCM.
++ Điểm xét tuyển vào chương trình có thể có thêm hình thức phỏng vấn hoặc các hình thức khác phù hợp theo đề xuất của BĐH.
 
 #### 2. Tuyển sinh viên năm trên
 

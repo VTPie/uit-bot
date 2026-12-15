@@ -147,7 +147,7 @@ Tài liệu mô tả các giai đoạn xây dựng UIT Bot. Mỗi giai đoạn g
    python -m src.check_processed configs/check_processed.yaml --only 28  # chỉ vài file
    python -m src.check_processed configs/check_processed.yaml --review   # thêm danh sách cặp từ nghi nhầm dấu để xem tay
    ```
-   - **LỖI** (chắc chắn sai): thiếu khóa YAML, dấu trang, trang trống, số Chương / Điều / Khoản / điểm, bảng lệch cột hoặc bị cắt qua trang, heading (rỗng, quá dài, giống câu hoặc công thức, thiếu dòng trống), ký tự lạ, âm tiết sai, hai dòng liền nhau đánh số ngược, mục số lẫn kiểu (`#### 3.` là heading nhưng `4.` ngay sau là dòng thường: chunk.py sẽ gán mục 4 vào đường dẫn của mục 3).
+   - **LỖI** (chắc chắn sai): thiếu khóa YAML, dấu trang, trang trống, số Chương / Điều / Khoản / điểm, bảng lệch cột hoặc bị cắt qua trang, heading (rỗng, quá dài, giống câu hoặc công thức, thiếu dòng trống), ký tự lạ, âm tiết sai, hai dòng liền nhau đánh số ngược, mục số lẫn kiểu (`#### 3.` hoặc `#### 8.1.` là heading nhưng `4.` / `8.2.` ngay sau là dòng thường: chunk.py sẽ gán mục sau vào đường dẫn của mục trước), gạch đầu dòng cấp 2 bị OCR thành ký tự (`- o `).
    - **CẦN XEM** (nghi ngờ, không làm script thất bại): chữ lặp, ngoặc lệch, khoảng trắng thừa, khoảng trắng trước dấu câu.
    - Trang trống đã biết lý do, chữ lặp đúng nghĩa và lỗi có sẵn trong bản gốc khai báo trong `configs/check_processed.yaml` (`empty_pages_ok`, `ignore_phrases`).
    - Hiện tại: 14 file, 0 lỗi, 0 chỗ cần xem. Đã thử cài lỗi vào bản sao (mất dấu trang, sai âm tiết, nhảy số Điều, lệch cột, ký tự ẩn, đảo hai khoản…), script bắt được hết.
@@ -283,26 +283,57 @@ python -m src.chunk configs/chunk.yaml --only 28 --show   # in chunk của vài 
 
 ---
 
-## Giai đoạn 3: RAG baseline
+## Giai đoạn 3: RAG baseline ✅ (15/12/2026)
+
+**Chạy**
+```bash
+python -m src.build_index configs/baseline_hybrid.yaml        # → artifacts/index/base/ (khoảng 35 giây trên M1)
+python -m src.rag configs/baseline_hybrid.yaml "câu hỏi"       # hỏi từ dòng lệnh
+python -m src.rag configs/baseline_hybrid.yaml -f data/smoke_questions.txt --out <file>.jsonl
+python -m src.rag configs/baseline_bm25.yaml --no-llm "câu hỏi"  # chỉ xem truy xuất
+python app.py configs/baseline_hybrid.yaml                     # giao diện ở http://localhost:7860
+```
 
 **Công việc**
-1. `src/build_index.py`: embed chunk bằng model gốc (`AITeamVN/Vietnamese_Embedding`, bản fine-tune tiếng Việt của `BAAI/bge-m3`), lưu FAISS. Build BM25 (chữ thường, có thể tách từ bằng `pyvi` / `underthesea`). Ghi `index_info.json` (model, revision, số chunk, mã băm của `chunks.jsonl`, ngày build).
-   ```bash
-   python -m src.build_index configs/baseline_hybrid.yaml    # → artifacts/index/base/
-   ```
-2. `src/retriever.py`: vector, BM25 và hybrid (`EnsembleRetriever`), đọc tham số từ file config. Khi load index, kiểm tra `index_info.json` khớp với model trong config.
-3. `src/prompts.py`: prompt với các quy tắc:
-   - chỉ trả lời dựa trên tài liệu được cung cấp;
-   - luôn trích dẫn tên văn bản và Điều;
-   - nói rõ khi tài liệu không có thông tin, gợi ý phòng ban liên hệ;
-   - phân biệt đối tượng áp dụng (chương trình chuẩn, Tài năng, Tiên tiến, Song ngành…).
-4. `src/rag.py`: ghép chain bằng LCEL. Dựng prompt bằng chat template của tokenizer với `enable_thinking=False`, không dùng `ChatHuggingFace`.
-5. `app.py`: giao diện Gradio, hiển thị câu trả lời và nguồn. Chạy với `configs/baseline_hybrid.yaml`.
-6. Thử bằng tay khoảng 20 câu hỏi, ghi lại lỗi.
+1. ✅ `src/build_index.py`:
+   - **BM25** (`rank_bm25`, k1 = 1.5, b = 0.75). Token gồm: âm tiết viết thường; cặp âm tiết liền nhau (bắt từ ghép như `khóa_luận`, thay cho tách từ bằng `pyvi` / `underthesea`, không thêm thư viện); bản bỏ dấu của mọi token, để câu gõ không dấu vẫn khớp.
+   - **FAISS** `IndexFlatIP` trên vector đã chuẩn hóa (tích vô hướng = cosine): 223 vector 1024 chiều. Đo bằng tokenizer thật của model: trung bình 302 token / chunk, dài nhất 884 (giới hạn 8192).
+   - **`index_info.json`**: model, revision (commit trên HF), số chunk, sha256 của `chunks.jsonl`, tham số BM25, ngày build. Thư mục index có bản chép `chunks.jsonl` để tự đủ khi đưa lên Hub.
+   - Config không có `embedding` (`baseline_bm25`) chỉ build BM25 và giữ phần vector đã có nếu chunks không đổi.
+2. ✅ `src/retriever.py`: vector, BM25, hybrid (`EnsembleRetriever`: RRF có trọng số, gộp theo `chunk_id`). Khi load: kiểm tra sha256 chunks của index; model của index phải khớp config, lệch thì báo lỗi và yêu cầu build lại; cảnh báo nếu `data/chunks.jsonl` đã đổi sau lần build. `search(q, k)` lấy số chunk tùy ý (dùng cho evaluate).
+   - **Lỗi đã gặp:** segfault (mã 139) khi nạp Qwen3 sau khi đã dùng FAISS. Nguyên nhân: `faiss-cpu` và `torch` mỗi bên mang một bản `libomp.dylib`; faiss nạp trước thì torch hỏng. Cách xử lý: luôn import torch trước faiss (`import_faiss()` trong `retriever.py`).
+3. ✅ `src/prompts.py`: system prompt 5 quy tắc. Mỗi tài liệu đưa vào prompt có tên văn bản, số hiệu, ngày ban hành / hiệu lực, dòng `Áp dụng cho` (từ `doi_tuong`), `Vị trí`, và dòng `Trích dẫn` dựng sẵn (tên văn bản + Điều / Phụ lục / mục) để model chép lại thay vì tự đặt số Điều. Câu hỏi đặt cả trước và sau phần tài liệu.
+4. ✅ `src/rag.py`: chain LCEL `{docs: retriever, question} | assign(answer = prompt | llm | parser)`, trả về cả câu trả lời lẫn các chunk. Prompt dựng bằng chat template với `enable_thinking=False`. Tham số sinh đặt trong `generation_config` của model (`temperature` ≤ 0 thì sinh greedy). Có `invoke` và `stream`.
+5. ✅ `app.py`: Gradio. Câu trả lời hiện dần; danh sách nguồn (văn bản, số hiệu, Điều, khoản / bước, trang); câu hỏi gợi ý; dòng lưu ý. Mỗi câu hỏi được trả lời độc lập, chưa dùng lịch sử hội thoại.
+6. ✅ Thử 20 câu hỏi (`data/smoke_questions.txt`: 18 câu trong phạm vi, phủ 14 văn bản, và 2 câu ngoài phạm vi). Bộ câu này do Claude soạn để chạy thử, **không dùng làm bộ test** của Giai đoạn 4.
 
-**Đầu ra:** chatbot chạy được trên máy cá nhân.
+**Kết quả chạy thử** (`baseline_hybrid`, MacBook M1 Pro, `mps`): nạp 2 model khoảng 20 giây; mỗi câu 2–20 giây (câu đầu tiên khoảng 45 giây do khởi động). Chấm tay theo văn bản gốc:
 
-**Tiêu chí hoàn thành:** hỏi một câu và nhận được câu trả lời có trích dẫn đúng văn bản.
+| Lượt | Đúng nội dung (18 câu trong phạm vi) | Ngoài phạm vi (2 câu) | Lỗi chính |
+|---|---|---|---|
+| Prompt v1 | 9 | 2 từ chối đúng | 8 câu trả lời đúng vẫn bị chèn câu "Các văn bản hiện có không đề cập…"; chép lại câu hỏi; tự đặt số Điều cho các quy trình không chia Điều |
+| Prompt v2 (hiện tại) | 11 | 2 từ chối đúng | Hết chèn câu từ chối, trích dẫn đúng văn bản và Điều. Các lỗi còn lại ở bảng dưới |
+
+**Lỗi còn lại** (đầu vào cho Giai đoạn 4–6):
+
+| Loại | Câu hỏi | Mô tả |
+|---|---|---|
+| Lẫn đối tượng | điều kiện làm KLTN; nợ tiếng Anh có làm KLTN; bị cảnh báo 2 lần | Dùng quy định riêng của CTTT hoặc song ngành như quy định chung, không ghi "Đối với sinh viên …" dù prompt yêu cầu |
+| Đọc sai bảng | bài báo hội nghị được hỗ trợ bao nhiêu | Trả lời 6 triệu. Đúng: A* 25, A 20, B 6, C 4, Scopus 2 triệu (Điều 4, Bảng 1) |
+| Suy luận | dùng điện thoại khi thi | Đúng là đình chỉ thi, điểm 0 (Điều 23: "sử dụng phương tiện kỹ thuật thu, phát, truyền tin…"); bot kể cả 3 mức xử lý |
+| Nhầm vai trò | CVHT làm gì khi SV bị cảnh báo | Kể các bước của Khoa, P.CTSV thay vì Bước 2 của CVHT |
+| Truy xuất | "chuan dau ra ngoai ngu de xet tot nghiep la gi" (không dấu) | Vector trượt cả top-5, bot bịa nội dung. Riêng BM25 lấy đúng văn bản Ngoại ngữ |
+| Định dạng | buộc thôi học có báo phụ huynh không; khóa luận viết bằng tiếng Anh | Đôi khi vẫn chép lại câu hỏi |
+
+**Trọng số hybrid:** với `weights: [0.6, 0.4]` và RRF `c = 60`, chunk hạng 10 của vector được 0,6/70 ≈ 0,0086 điểm, cao hơn chunk hạng 1 của BM25 (0,4/61 ≈ 0,0066). Do đó top-5 hybrid luôn nằm trong top-10 của vector; BM25 chỉ đổi thứ tự. Đo trên 20 câu: 0/100 chunk trong top-5 đến riêng từ BM25; với `[0.5, 0.5]` là 8/100. Đã thêm `configs/baseline_hybrid_equal.yaml` (trọng số `[0.5, 0.5]`, dùng chung index `base`) để Giai đoạn 4 so sánh.
+
+**Sửa dữ liệu trong lúc chạy thử:** file 20 có mục `8.2.`, `13.2.` là dòng thường trong khi `8.1.`, `13.1.` là heading, nên đã đổi thành `####`; 10 dòng `- o ` (gạch đầu dòng cấp 2 bị OCR thành chữ "o", file 4 và 20) đổi thành `+ `. `check_processed.py` thêm 2 luật tương ứng (mục số dạng `8.1.` lẫn kiểu; ký hiệu gạch đầu dòng bị OCR thành ký tự).
+
+**Lưu ý**
+- `temperature: 0.1` có lấy mẫu, nên cùng một câu hỏi có thể ra câu trả lời khác nhau giữa các lần chạy. Khi chấm câu trả lời ở Giai đoạn 4 nên dùng `temperature: 0` (greedy) để kết quả lặp lại được.
+- Hướng có thể thử ở Giai đoạn 6: bật `enable_thinking` (chậm hơn, có thể đọc bảng và suy luận tốt hơn), model lớn hơn (Qwen3-4B), reranker.
+
+**Tiêu chí hoàn thành:** hỏi một câu và nhận được câu trả lời có trích dẫn đúng văn bản. ✅ Ví dụ: "Đi thi trễ bao nhiêu phút thì không được vào phòng thi?" → 15 phút (Quy định tổ chức thi các môn học hệ đại học chính quy, Điều 13).
 
 ---
 
@@ -328,17 +359,18 @@ python -m src.chunk configs/chunk.yaml --only 28 --show   # in chunk của vài 
    - Retrieval: Recall@1/3/5, MRR@10, tính chung và theo từng loại câu hỏi.
    - Câu trả lời: đúng/sai, trích dẫn đúng, từ chối đúng (chấm tay hoặc LLM-as-judge, có kiểm tra lại mẫu).
    - Ghi chỉ số vào `results/<tên config>.json`, các câu sai vào `results/errors/<tên config>.jsonl`.
-5. Chạy đánh giá cho 3 cấu hình baseline:
+5. Chạy đánh giá cho 4 cấu hình baseline:
    ```bash
    python -m src.evaluate configs/baseline_vector.yaml
    python -m src.evaluate configs/baseline_bm25.yaml
    python -m src.evaluate configs/baseline_hybrid.yaml
+   python -m src.evaluate configs/baseline_hybrid_equal.yaml   # trọng số [0.5, 0.5], xem Giai đoạn 3
    ```
 6. **Đóng băng bộ test**, không sửa trong suốt quá trình thí nghiệm.
 
-**Đầu ra:** `data/eval/test.jsonl`, `src/evaluate.py`, `results/baseline_vector.json`, `results/baseline_bm25.json`, `results/baseline_hybrid.json`.
+**Đầu ra:** `data/eval/test.jsonl`, `src/evaluate.py`, `results/baseline_vector.json`, `results/baseline_bm25.json`, `results/baseline_hybrid.json`, `results/baseline_hybrid_equal.json`.
 
-**Tiêu chí hoàn thành:** có bảng số liệu baseline cho cả 3 cấu hình.
+**Tiêu chí hoàn thành:** có bảng số liệu baseline cho cả 4 cấu hình. Chọn trọng số hybrid tốt hơn (`[0.6, 0.4]` hay `[0.5, 0.5]`) để dùng cho `finetuned_hybrid.yaml`.
 
 ---
 
@@ -386,6 +418,7 @@ python -m src.chunk configs/chunk.yaml --only 28 --show   # in chunk của vài 
    | A | Vector (model gốc) | `baseline_vector.yaml` |
    | B | BM25 | `baseline_bm25.yaml` |
    | C | Hybrid (model gốc) | `baseline_hybrid.yaml` |
+   | C2 | Hybrid (model gốc), trọng số `[0.5, 0.5]` | `baseline_hybrid_equal.yaml` |
    | D | Vector (model fine-tune) | `finetuned_vector.yaml` |
    | E | Hybrid (model fine-tune) | `finetuned_hybrid.yaml` |
    | F | *(tùy chọn)* E + reranker | tạo thêm file config |

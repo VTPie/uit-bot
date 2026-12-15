@@ -80,11 +80,12 @@ uit-bot/
 │   ├── raw_md/                   Markdown thô sau trích xuất / OCR (chưa soát)
 │   ├── processed/                Markdown đã soát tay, có YAML metadata
 │   ├── chunks.jsonl              Các đoạn văn bản + metadata
+│   ├── smoke_questions.txt       20 câu hỏi chạy thử bằng tay (không phải bộ test)
 │   ├── train/                    train.jsonl, val.jsonl (fine-tune embedding)
 │   └── eval/                     test.jsonl (bộ test, không commit)
 ├── artifacts/
 │   └── index/
-│       ├── base/                 Chỉ mục build bằng model gốc
+│       ├── base/                 Chỉ mục build bằng model gốc (faiss.index, bm25.pkl, chunks.jsonl, index_info.json)
 │       └── finetuned/            Chỉ mục build bằng model fine-tune
 ├── src/
 │   ├── config.py                 Đọc file config + .env
@@ -106,6 +107,7 @@ uit-bot/
 │   ├── baseline_vector.yaml      A. Vector, model gốc
 │   ├── baseline_bm25.yaml        B. BM25
 │   ├── baseline_hybrid.yaml      C. Hybrid, model gốc
+│   ├── baseline_hybrid_equal.yaml  C2. Hybrid, model gốc, trọng số [0.5, 0.5]
 │   ├── finetuned_vector.yaml     D. Vector, model fine-tune
 │   ├── finetuned_hybrid.yaml     E. Hybrid, model fine-tune
 │   └── production.yaml           Cấu hình chạy trên HF Space
@@ -116,7 +118,7 @@ uit-bot/
 ├── app.py                        Giao diện Gradio
 ├── requirements.txt
 ├── .env                          HF_TOKEN và biến môi trường bí mật (không commit)
-└── .gitignore                    Bỏ qua .venv/, .env, data/eval/, results/errors/, artifacts/, cache
+└── .gitignore                    Bỏ qua .venv/, .env, data/eval/, results/errors/, artifacts/, .claude/, cache
 ```
 
 ## 6. Các repo trên Hugging Face

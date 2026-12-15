@@ -1,0 +1,24 @@
+# Câu hỏi chạy thử bằng tay (Giai đoạn 3), mỗi dòng một câu.
+# Do Claude soạn để kiểm tra nhanh hệ thống chạy đúng. KHÔNG dùng làm bộ test của Giai đoạn 4
+# (bộ test phải tự viết và lấy từ sinh viên, xem IMPLEMENTATION.md).
+# Chạy: python -m src.rag configs/baseline_hybrid.yaml -f data/smoke_questions.txt --out <file>.jsonl
+Điều kiện để được làm khóa luận tốt nghiệp là gì?
+nợ tiếng anh có làm KLTN được ko
+Đi thi trễ bao nhiêu phút thì không được vào phòng thi?
+thi mà bị bắt gặp dùng điện thoại thì bị xử lý sao
+sv chương trình tài năng bị loại khỏi chương trình khi nào
+Sinh viên Chương trình Tiên tiến phải đạt môn tiếng Anh nào sau 2 học kỳ?
+chuan dau ra ngoai ngu de xet tot nghiep la gi
+học quá thời gian thiết kế thì đóng học phí thế nào
+bài báo hội nghị được hỗ trợ bao nhiêu tiền
+nộp báo cáo khóa luận ở đâu, hạn chót khi nào
+muốn học song ngành cần điều kiện gì
+làm đồ án tốt nghiệp ở doanh nghiệp mà không kịp thì có được gia hạn không
+em bị cảnh báo học vụ 2 lần rồi thì sao ạ
+cố vấn học tập phải làm gì khi sinh viên bị cảnh báo kết quả học tập
+bị buộc thôi học thì nhà trường có báo cho phụ huynh không
+dkhp xong muon huy lop thi lam sao
+đồ án tốt nghiệp được bao nhiêu tín chỉ
+khóa luận có được viết bằng tiếng Anh không
+thư viện mở cửa mấy giờ
+đăng ký ký túc xá ở đâu

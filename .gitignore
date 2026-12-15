@@ -18,5 +18,8 @@ artifacts/
 models/
 checkpoints/
 
+# Cấu hình của Claude Code (chạy thử app trong khung trình duyệt)
+.claude/
+
 # macOS
 .DS_Store

@@ -317,17 +317,31 @@ def check_numbering(doc: Doc) -> None:
                     doc.err(i, f"hai dòng đánh số ngược ({x} rồi {y}), có thể bị đảo thứ tự")
 
 
+RE_SECTION_NUM = r"(\d+(?:\.\d+)*)\.?\s"
+
+
 def check_mixed_numbering(doc: Doc) -> None:
-    """'#### 3. ...' là heading mà '4. ...' ngay sau lại là dòng thường: chunk.py sẽ gán mục 4 vào đường dẫn của mục 3."""
+    """'#### 3. ...' (hoặc '#### 8.1. ...') là heading mà mục kế tiếp '4. ...' ('8.2. ...') lại là dòng thường:
+    chunk.py sẽ gán mục sau vào đường dẫn của mục trước."""
     cur = None
     for i, l in body(doc):
-        if m := re.match(r"^####\s+(\d+)\.\s", l):
-            cur = (int(m.group(1)), i)
+        if m := re.match(r"^####\s+" + RE_SECTION_NUM, l):
+            cur = (m.group(1), i)
         elif l.startswith("#"):
             cur = None
-        elif cur and (k := RE_KHOAN.match(l)) and int(k.group(1)) == cur[0] + 1:
-            doc.err(i, f"mục {cur[0]} là heading (L{cur[1] + 1}) nhưng mục {cur[0] + 1} là dòng thường: thống nhất một kiểu")
-            cur = None
+        elif cur and (k := re.match(r"^(?:- )?" + RE_SECTION_NUM, l)):
+            *head, last = cur[0].split(".")
+            nxt = ".".join([*head, str(int(last) + 1)])
+            if k.group(1) == nxt:
+                doc.err(i, f"mục {cur[0]} là heading (L{cur[1] + 1}) nhưng mục {nxt} là dòng thường: thống nhất một kiểu")
+                cur = None
+
+
+def check_ocr_bullets(doc: Doc) -> None:
+    """'- o ...': ký hiệu gạch đầu dòng cấp 2 (◦) bị OCR đọc thành chữ o. Viết lại thành '+ ...'."""
+    for i, l in body(doc):
+        if re.match(r"^(?:- )?[o•◦▪]\s", l):
+            doc.err(i, "gạch đầu dòng cấp 2 bị OCR thành ký tự (o, •, ◦): viết lại thành '+ '")
 
 
 # ---------------------------------------------------------------- CẦN XEM
@@ -407,6 +421,7 @@ def run_checks(cfg: dict, only: list[str] | None = None, verbose: bool = True) -
         check_syllables(doc)
         check_numbering(doc)
         check_mixed_numbering(doc)
+        check_ocr_bullets(doc)
         check_format(doc, ignore)
 
     n_err = sum(len(d.errors) for d in docs)

@@ -117,9 +117,9 @@ Sinh viên tốt nghiệp đáp ứng các yêu cầu:
 ### Điều 6. Tổ chức lớp
 
 - Lớp học phần:
-- o Quy mô lớp học không quá 50 SV/lớp đối với môn học lý thuyết, không quá 30 sinh viên/nhóm đối với lớp thực hành và không quá 50 sinh viên/nhóm thảo luận và giải bài tập.
-- o Lớp học phần được mở nếu số lượng SV đăng ký tối thiểu 30 SV/ lớp đối với môn học thuộc khối kiến thức đại cương, tối thiểu 15 SV/ lớp đối với môn học thuộc khối kiến thức cơ sở ngành và chuyên ngành, tối thiểu 10 SV/ lớp đối với các môn học ngoại ngữ.
-- o Các trường hợp khác do Hiệu trưởng quyết định dựa trên tình hình thực tế triển khai.
++ Quy mô lớp học không quá 50 SV/lớp đối với môn học lý thuyết, không quá 30 sinh viên/nhóm đối với lớp thực hành và không quá 50 sinh viên/nhóm thảo luận và giải bài tập.
++ Lớp học phần được mở nếu số lượng SV đăng ký tối thiểu 30 SV/ lớp đối với môn học thuộc khối kiến thức đại cương, tối thiểu 15 SV/ lớp đối với môn học thuộc khối kiến thức cơ sở ngành và chuyên ngành, tối thiểu 10 SV/ lớp đối với các môn học ngoại ngữ.
++ Các trường hợp khác do Hiệu trưởng quyết định dựa trên tình hình thực tế triển khai.
 - Lớp sinh hoạt: Sinh viên một khóa tuyển được bố trí vào 01 lớp sinh hoạt do 01 cố vấn học tập quản lý.
 
 ### Điều 7. Đội ngũ quản lý và cố vấn học tập
@@ -140,7 +140,9 @@ Sinh viên trúng tuyển CTTT phải đạt các yêu cầu:
 
 - Đảm bảo điều kiện đầu vào đối với hệ đại học chính quy theo quy định của Bộ GD&ĐT và Trường ĐHCNTT.
 - Trường hợp thí sinh là người nước ngoài phải có văn bằng tốt nghiệp tối thiểu tương đương bằng tốt nghiệp trung học phổ thông của Việt Nam, văn bằng phải được công nhận theo quy định của Bộ Giáo dục và Đào tạo.
-- 8.2. Phương thức tuyển sinh
+
+#### 8.2. Phương thức tuyển sinh
+
 - Chỉ tiêu của CTTT nằm trong tổng chỉ tiêu tuyển sinh của toàn trường
 - Phương thức tuyển sinh được công bố trong thông tin tuyển sinh hàng năm của Trường.
 
@@ -158,10 +160,10 @@ Sinh viên trúng tuyển CTTT phải đạt các yêu cầu:
 - Trong thời gian học tập, nếu sinh viên muốn chuyển sang học các chương trình đào tạo khác của Trường vì lý do cá nhân phải được sự đồng ý của Hiệu trưởng. Sinh viên được chuyển điểm những môn học tương đương giữa hai chương trình đào tạo.
 - Sinh viên được phép chuyển vào hoặc ra khỏi chương trình trong vòng 03 học kỳ đầu tiên.
 - Ngoài việc phải thỏa các điều kiện về chuyển ngành/chương trình theo quy chế đào tạo hiện hành, sinh viên phải thỏa thêm các điều kiện:
-- o Sinh viên từ CTTT chuyển sang chương trình đào tạo khác:
++ Sinh viên từ CTTT chuyển sang chương trình đào tạo khác:
 - Điểm rèn luyện đạt từ loại Khá trở lên,
 - Có các giấy tờ xác nhận khác (của cơ quan y tế, của địa phương…) hợp lệ để Hiệu trưởng xem xét quyết định.
-- o Sinh viên từ các chương trình đào tạo khác có nguyện vọng chuyển vào CTTT:
++ Sinh viên từ các chương trình đào tạo khác có nguyện vọng chuyển vào CTTT:
 - Điểm trung bình học kỳ gần nhất không dưới 6.5.
 - Các môn ngoại ngữ trong CTĐT tương ứng với tiến độ của CTTT đạt điểm miễn hoặc điểm không dưới 7.0.
 - Thời gian sinh viên học bổ sung các môn học khác biệt giữa các chương trình đào tạo do chuyển chương trình được tính trong tổng thời gian đào tạo của khóa học.
@@ -211,16 +213,18 @@ Sinh viên trúng tuyển CTTT phải đạt các yêu cầu:
 
 - Giảng viên hướng dẫn sinh viên thực tập phải đáp ứng điều kiện của giảng viên giảng dạy lý thuyết cho CTTT.
 - Sau khi kết thúc thời gian thực tập tại doanh nghiệp, sinh viên viết báo cáo cá nhân theo biểu mẫu do đơn vị chuyên môn quy định và báo cáo trước Hội đồng bằng tiếng Anh.
-- 13.2. Làm khóa luận tốt nghiệp
+
+#### 13.2. Làm khóa luận tốt nghiệp
+
 - Giảng viên hướng dẫn sinh viên làm khóa luận tốt nghiệp phải đáp ứng điều kiện của giảng viên giảng dạy lý thuyết cho chương trình.
 - Sinh viên thực hiện khóa luận tốt nghiệp/đồ án để được tốt nghiệp theo quy định cụ thể của chương trình đào tạo.
 - Sinh viên đăng ký làm khóa luận tốt nghiệp vào đầu mỗi học kỳ và được xét duyệt khi thỏa các điều kiện sau:
 
 <!-- page: 11 -->
 
-- o Không được phép nợ quá 08 tín chỉ theo chương trình đào tạo.
-- o Đã hoàn thành chương trình đào tạo tiếng Anh của CTTT theo quy định đào tạo ngoại ngữ hiện hành của Trường.
-- o Đã đạt chứng chỉ tiếng Anh tại Điều 9 của quy định này.
++ Không được phép nợ quá 08 tín chỉ theo chương trình đào tạo.
++ Đã hoàn thành chương trình đào tạo tiếng Anh của CTTT theo quy định đào tạo ngoại ngữ hiện hành của Trường.
++ Đã đạt chứng chỉ tiếng Anh tại Điều 9 của quy định này.
 - Sinh viên viết báo cáo và bảo vệ khóa luận hoàn toàn bằng tiếng Anh.
 
 ### Điều 14. Tốt nghiệp
