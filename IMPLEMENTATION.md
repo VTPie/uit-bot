@@ -147,7 +147,7 @@ Tài liệu mô tả các giai đoạn xây dựng UIT Bot. Mỗi giai đoạn g
    python -m src.check_processed configs/check_processed.yaml --only 28  # chỉ vài file
    python -m src.check_processed configs/check_processed.yaml --review   # thêm danh sách cặp từ nghi nhầm dấu để xem tay
    ```
-   - **LỖI** (chắc chắn sai): thiếu khóa YAML, dấu trang, trang trống, số Chương / Điều / Khoản / điểm, bảng lệch cột hoặc bị cắt qua trang, heading (rỗng, quá dài, giống câu hoặc công thức, thiếu dòng trống), ký tự lạ, âm tiết sai, hai dòng liền nhau đánh số ngược.
+   - **LỖI** (chắc chắn sai): thiếu khóa YAML, dấu trang, trang trống, số Chương / Điều / Khoản / điểm, bảng lệch cột hoặc bị cắt qua trang, heading (rỗng, quá dài, giống câu hoặc công thức, thiếu dòng trống), ký tự lạ, âm tiết sai, hai dòng liền nhau đánh số ngược, mục số lẫn kiểu (`#### 3.` là heading nhưng `4.` ngay sau là dòng thường: chunk.py sẽ gán mục 4 vào đường dẫn của mục 3).
    - **CẦN XEM** (nghi ngờ, không làm script thất bại): chữ lặp, ngoặc lệch, khoảng trắng thừa, khoảng trắng trước dấu câu.
    - Trang trống đã biết lý do, chữ lặp đúng nghĩa và lỗi có sẵn trong bản gốc khai báo trong `configs/check_processed.yaml` (`empty_pages_ok`, `ignore_phrases`).
    - Hiện tại: 14 file, 0 lỗi, 0 chỗ cần xem. Đã thử cài lỗi vào bản sao (mất dấu trang, sai âm tiết, nhảy số Điều, lệch cột, ký tự ẩn, đảo hai khoản…), script bắt được hết.
@@ -230,24 +230,56 @@ Bản chuẩn được chép tay từ ảnh, không tính phần chữ viết ta
 
 ## Giai đoạn 2: Chunking
 
+**Trạng thái:** ✅ xong (15/12/2026). `src/chunk.py` + `configs/chunk.yaml`, kết quả 223 chunk trong `data/chunks.jsonl`.
+
+```bash
+python -m src.chunk configs/chunk.yaml                    # chạy check_processed trước, có LỖI thì dừng; ghi data/chunks.jsonl
+python -m src.chunk configs/chunk.yaml --only 28 --show   # in chunk của vài file để soát (không ghi file)
+```
+
 **Công việc**
-1. Viết `src/chunk.py` đọc `data/processed/`, cắt theo tiêu đề `Chương`, `Điều N.`. Điều nào dài quá khoảng 400–500 từ thì cắt tiếp theo Khoản.
-   - Các cấp dưới Điều không có thụt lề (Docling dàn phẳng), nên nhận ra theo nhãn: Khoản `^(- )?\d+\.`, điểm `^(- )?[a-zđ][).]`; dòng gạch `- ` thuộc điểm / Khoản gần nhất phía trên.
-   - Mỗi thẻ biểu mẫu (`### Phụ lục N.` có `<!-- content_type: form -->`) là một chunk, `content_type: form`.
-   - Lấy số trang cho trích dẫn từ dấu `<!-- page: N -->` gần nhất phía trên. Bảng gộp qua hai trang mang số trang bắt đầu bảng.
-   - Dòng `- Điều N.` trong phần Quyết định ở đầu văn bản không phải Điều của quy định, không cắt theo đó.
-2. Thêm **đường dẫn ngữ cảnh** vào đầu mỗi chunk, bắt đầu bằng `title` trong front matter:
-   `Quy định về Khóa luận tốt nghiệp > Chương II > Điều 5. ...`
-   - Chép `so_hieu`, `ngay_ban_hanh`, `effective`, `thay_the` vào metadata của chunk để trích dẫn ("theo Quyết định 159/QĐ-ĐHCNTT") và để biết văn bản nào đã bị thay thế.
-3. Giữ nguyên bảng trong một chunk. Bảng quá dài thì cắt theo hàng và lặp lại dòng tiêu đề.
-4. Mỗi sơ đồ (dấu `<!-- content_type: diagram -->`, dòng tên in đậm và bảng các bước ngay sau) là một chunk riêng, `content_type: diagram`. Đường dẫn ngữ cảnh lấy theo mục chứa lưu đồ, không theo heading `Bước` gần nhất: ở file 28, bảng lưu đồ (trang 9) nằm giữa Bước 3 và Bước 4 vì giữ thứ tự trang của bản gốc.
-5. Văn bản không chia theo Điều (file 16, 19, 27, 32, 38) thì cắt theo mục (`####`) hoặc theo bước (`#### Bước N`); bước con (4a, 5b…) đi cùng bước chính. Phụ lục quy trình của file 6, 28, 29 cắt theo bước tương tự.
-6. Gán `chunk_id` ổn định, ví dụ `<doc_id>_d<dieu>_k<khoan>`.
-7. Thống kê số chunk và độ dài trung bình, xem lại các chunk quá ngắn hoặc quá dài.
+1. ✅ `src/chunk.py` dựng **cây mục** từ heading rồi cắt theo cây:
+   - Cấp: Phần (Quyết định ban hành / Chương / Phụ lục / Danh mục từ viết tắt) > Điều (`### Điều N.`) hoặc biểu mẫu (`### Phụ lục N.`) > mục La Mã (`#### I.`) > mục số (`#### 1.`, `#### 8.1.`) > mục chữ (`#### a.`) > `#### Bước N`. Heading phụ đề nằm ngay dưới heading chính được gộp vào (`## Chương I` + `#### NHỮNG QUY ĐỊNH CHUNG`, `#### Phụ lục` + `#### QUY TRÌNH Gia hạn…`).
+   - **Không gộp** hai Điều, hai Chương, hai phụ lục, hai biểu mẫu vào một chunk; Điều ngắn (36 từ) vẫn là một chunk.
+   - Mục ngắn hơn `max_words` (450 từ, không tính đường dẫn ngữ cảnh) là một chunk. Dài hơn thì cắt theo mục con; các mục con ngắn liền nhau được gộp cho đều độ dài (ví dụ `I. Mục đích` + `II. Phạm vi` + `III. Giải thích từ ngữ`, hoặc `Bước 3` – `Bước 5`). Đoạn không có mục con thì cắt theo Khoản (`1.`) / Bước, rồi điểm (`a)`), rồi theo câu. Phần ngắn hơn `min_words` đứng trước một mục dài được gộp vào mục đó.
+   - Phần **Quyết định ban hành** (quốc hiệu, số hiệu, căn cứ, Điều 1–3) là một chunk `content_type: decision`: trả lời được "văn bản nào thay thế", "có hiệu lực từ khi nào".
+   - Bỏ dòng "(Ban hành kèm theo Quyết định số …)" ở đầu quy định / phụ lục (đã có trong metadata; file 28 còn ghi sai năm 2023). Quốc hiệu của văn bản không có trang Quyết định (file 6, 16) cũng bỏ.
+   - Kiểm tra trong script: mọi dòng nội dung nằm trong đúng một chunk (không mất, không lặp); `chunk_id` không trùng. Đã thử bỏ một chunk, script báo lỗi.
+2. ✅ **Đường dẫn ngữ cảnh** ở dòng đầu mỗi chunk, bắt đầu bằng `title`: `Quy định đào tạo ngoại ngữ … > Chương II. … > Điều 13. …`. Mỗi chunk mang `so_hieu`, `ngay_ban_hanh`, `effective`, `thay_the`, `doi_tuong`, `source`.
+3. ✅ **Bảng** nằm trọn trong một chunk (bảng dài hơn `max_words` sẽ cắt theo hàng và lặp dòng tiêu đề; hiện chưa bảng nào phải cắt). Khoảng trắng đệm trong bảng được bỏ khi ghi chunk để đỡ tốn token.
+4. ✅ **Sơ đồ**: 12 chunk `content_type: diagram` (marker + tên in đậm + bảng các bước). Đường dẫn lấy đến cấp Điều / mục La Mã / phụ lục rồi thêm tên sơ đồ, không theo heading `Bước` gần nhất (file 28: `PHỤ LỤC 1 > Lưu đồ quy trình đăng ký…`). Mục chỉ chứa sơ đồ (`#### 2. Sơ đồ tóm tắt`) không để lại heading trơ trọi trong chunk chữ; dòng thường kiểu `1. Lưu đồ quy trình`, `2. Sơ đồ tóm tắt:` nằm ngay trên sơ đồ cũng bỏ (sơ đồ đã có tên in đậm).
+5. ✅ **Văn bản không chia theo Điều** (16, 19, 27, 32, 38) và phụ lục quy trình (6, 28, 29): theo mục / bước như trên; bước con (4a, 5b…) đi cùng bước chính. File 27 ngắn (360 từ) nên là một chunk; file 16 hai chunk.
+6. ✅ **`chunk_id`** dựng từ đường dẫn: `<doc_id>_d4_k3-k6` (Điều 4, Khoản 3–6), `_pl1_s2_b3-b5` (Phụ lục 1, mục 2, Bước 3–5), `_miv_sodo1` (sơ đồ trong mục IV), `_qd` (Quyết định ban hành), `_phuluc1_pl3` (biểu mẫu Phụ lục 3 của file 17); `p1`, `p2` khi phần cắt ra không bắt đầu bằng Khoản / Bước. Id ổn định khi dữ liệu và `max_words` không đổi; **đổi `max_words` thì id các chunk bị cắt sẽ đổi**, nên bộ test (Giai đoạn 4) nên ghi nhãn theo `doc_id` + Điều / trang thay vì `chunk_id`.
+7. ✅ **Thống kê** (script in sau mỗi lần chạy):
+
+   | | |
+   |---|---|
+   | Số chunk | 223: 191 chữ, 11 Quyết định ban hành (file 6, 16, 27 không có), 12 sơ đồ, 9 biểu mẫu (file 17) |
+   | Số từ / chunk (kể cả đường dẫn) | min 36, p10 68, trung vị 208, TB 220, p90 382, max 485 |
+   | Chunk ngắn nhất | file 7 Điều 26 (36 từ), file 36 Điều 10 (38 từ): Điều chỉ có 1–2 câu, giữ nguyên |
+
+   485 từ tiếng Việt khoảng 700 token, thấp hơn nhiều so với giới hạn của bge-m3 (8192), nên không bị cắt khi embedding.
+
+**Định dạng một dòng trong `chunks.jsonl`:**
+```json
+{"chunk_id": "5-quy-dinh-ve-ngoai-ngu_d4_k3-k6", "doc_id": "5-quy-dinh-ve-ngoai-ngu",
+ "title": "Quy định đào tạo ngoại ngữ đối với hệ đại học chính quy", "so_hieu": "956/QĐ-ĐHCNTT",
+ "ngay_ban_hanh": "2026-08-10", "effective": "2026-08-10", "thay_the": [], "doi_tuong": "...", "source": "knowledge/5-quy-dinh-ve-ngoai-ngu.pdf",
+ "content_type": "text", "path": ["Quy định đào tạo ngoại ngữ …", "Chương II. …", "Điều 4. …"], "context": "Quy định … > Chương II. … > Điều 4. …",
+ "page_start": 4, "page_end": 4, "has_table": false, "n_words": 357,
+ "text": "<context>\n\n<nội dung>"}
+```
+`text` (đường dẫn + nội dung) là phần đưa vào embedding và BM25; `page_start` dùng để trích dẫn trang.
 
 **Đầu ra:** `data/chunks.jsonl`
 
-**Tiêu chí hoàn thành:** không có chunk nào cắt ngang câu, bảng hoặc sơ đồ; mọi chunk có đủ metadata.
+**Tiêu chí hoàn thành:** không có chunk nào cắt ngang câu, bảng hoặc sơ đồ; mọi chunk có đủ metadata. ✅ Đã kiểm: các chỗ cắt đều nằm ở ranh giới Khoản / Bước / mục; chunk nào kết thúc không có dấu câu đều là cuối mục (ví dụ dòng cuối danh mục viết tắt "- SV: Sinh viên").
+
+**Soát lại (15/12/2026).** Đối chiếu `chunks.jsonl` với `processed/` bằng một script độc lập với `chunk.py` (mỗi dòng của chunk tìm về dòng nguồn): không có dòng lạ, không mất dòng (ngoài các dòng bỏ có chủ ý: quốc hiệu file 16, tên Chương file 6 đã ghép vào tiêu đề, dòng tên sơ đồ), số trang khớp, Điều trong đường dẫn khớp Điều của nội dung, thứ tự dòng giữ nguyên, bảng đủ cột. Đọc lại 56 chunk bị cắt / gộp. Đã sửa:
+- `processed/` có 3 chỗ mục số lẫn kiểu làm sai đường dẫn: file 5 Điều 11 (Khoản 4 "Việt - Nhật" bị gán vào "3. Đối với sinh viên CTTT") và file 4 Phụ lục I ("2. Công thức tính ĐTBTT" bị gán vào "1. Nguyên tắc chung"): tách thành `#### 4.` / `#### 2.`; file 36 Điều 1: `#### 2. Mục đích` hạ thành dòng thường như các Khoản 1, 3, 4. Thêm luật kiểm tra tương ứng vào `check_processed.py`.
+- `chunk.py` bỏ dòng tên sơ đồ trơ trọi trong chunk chữ (file 7, 19, 29).
+- File 28 Phụ lục 1: bản gốc ghi "Xem hình ở trang 7." theo số trang in của văn bản; đã sửa thành "trang 9" (trang của file PDF, cũng là số trang chunk dùng để trích dẫn) để bot không dẫn nhầm.
+- Điều 12 của file 29 và 36 giống hệt nhau (hai văn bản cùng mẫu), không phải lỗi.
 
 ---
 

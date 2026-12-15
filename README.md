@@ -102,6 +102,7 @@ uit-bot/
 ├── configs/                      Mỗi cấu hình thí nghiệm là một file YAML
 │   ├── extract.yaml              Trích xuất PDF (cách xử lý từng file, OCR)
 │   ├── check_processed.yaml      Kiểm tra processed/ (trang trống đã biết, cụm chữ bỏ qua)
+│   ├── chunk.yaml                Chia chunk (max_words, min_words, dòng bỏ qua)
 │   ├── baseline_vector.yaml      A. Vector, model gốc
 │   ├── baseline_bm25.yaml        B. BM25
 │   ├── baseline_hybrid.yaml      C. Hybrid, model gốc

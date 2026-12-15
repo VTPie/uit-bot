@@ -317,6 +317,19 @@ def check_numbering(doc: Doc) -> None:
                     doc.err(i, f"hai dòng đánh số ngược ({x} rồi {y}), có thể bị đảo thứ tự")
 
 
+def check_mixed_numbering(doc: Doc) -> None:
+    """'#### 3. ...' là heading mà '4. ...' ngay sau lại là dòng thường: chunk.py sẽ gán mục 4 vào đường dẫn của mục 3."""
+    cur = None
+    for i, l in body(doc):
+        if m := re.match(r"^####\s+(\d+)\.\s", l):
+            cur = (int(m.group(1)), i)
+        elif l.startswith("#"):
+            cur = None
+        elif cur and (k := RE_KHOAN.match(l)) and int(k.group(1)) == cur[0] + 1:
+            doc.err(i, f"mục {cur[0]} là heading (L{cur[1] + 1}) nhưng mục {cur[0] + 1} là dòng thường: thống nhất một kiểu")
+            cur = None
+
+
 # ---------------------------------------------------------------- CẦN XEM
 
 
@@ -377,17 +390,11 @@ def review(docs: list[Doc], min_common: int) -> None:
 # ---------------------------------------------------------------- main
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("config")
-    ap.add_argument("--only", nargs="+", help="chỉ kiểm tra các file có số đầu tên này, ví dụ 28 32")
-    ap.add_argument("--review", action="store_true", help="in thêm các cặp từ nghi nhầm dấu để xem tay")
-    args = ap.parse_args()
-    cfg = load_config(args.config)
-
+def run_checks(cfg: dict, only: list[str] | None = None, verbose: bool = True) -> tuple[list[Doc], int]:
+    """Chạy mọi kiểm tra, in kết quả, trả về (các file, số LỖI). chunk.py gọi hàm này trước khi cắt."""
     paths = sorted(resolve(cfg["processed_dir"]).glob("*.md"), key=lambda p: int(p.name.split("-")[0]))
-    if args.only:
-        paths = [p for p in paths if p.name.split("-")[0] in args.only]
+    if only:
+        paths = [p for p in paths if p.name.split("-")[0] in only]
     docs = [load_doc(p) for p in paths]
     ignore = cfg.get("ignore_phrases", [])
     for doc in docs:
@@ -399,18 +406,30 @@ def main() -> None:
         check_chars(doc)
         check_syllables(doc)
         check_numbering(doc)
+        check_mixed_numbering(doc)
         check_format(doc, ignore)
 
     n_err = sum(len(d.errors) for d in docs)
     n_warn = sum(len(d.warnings) for d in docs)
     for doc in docs:
-        if doc.errors or doc.warnings:
+        if doc.errors or (verbose and doc.warnings):
             print(f"## {doc.path.name}")
             for e in doc.errors:
                 print(f"  LỖI     {e}")
-            for w in doc.warnings:
+            for w in doc.warnings if verbose else []:
                 print(f"  CẦN XEM {w}")
-    print(f"\n{len(docs)} file: {n_err} lỗi, {n_warn} chỗ cần xem.")
+    print(f"{len(docs)} file: {n_err} lỗi, {n_warn} chỗ cần xem.")
+    return docs, n_err
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("config")
+    ap.add_argument("--only", nargs="+", help="chỉ kiểm tra các file có số đầu tên này, ví dụ 28 32")
+    ap.add_argument("--review", action="store_true", help="in thêm các cặp từ nghi nhầm dấu để xem tay")
+    args = ap.parse_args()
+    cfg = load_config(args.config)
+    docs, n_err = run_checks(cfg, args.only)
     if args.review:
         review(docs, cfg.get("review", {}).get("bigram_min_common", 3))
     sys.exit(1 if n_err else 0)

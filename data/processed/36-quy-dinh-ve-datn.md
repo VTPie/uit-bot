@@ -68,7 +68,7 @@ Quyết định có hiệu lực kể từ ngày ký.
 - Số lượng tín chỉ của học phần: 6.
 - Học phần Đồ án tốt nghiệp thuộc khối kiến thức tốt nghiệp trong chương trình đào tạo trình độ đại học.
 
-#### 2. Mục đích
+2. Mục đích
 
 Nhằm tạo điều kiện cho sinh viên tiếp tục phát triển kỹ năng nghiên cứu, vận dụng tổng hợp những kiến thức đã học chuẩn bị năng lực để đáp ứng tốt thị trường lao động; Đồng thời, qua đó sinh viên có thể nâng cao kỹ năng mềm và có cơ hội việc làm ngay sau khi tốt nghiệp.
 

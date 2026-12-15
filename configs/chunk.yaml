@@ -1,0 +1,13 @@
+# Giai đoạn 2: chia data/processed/ thành chunk.
+# Chạy: python -m src.chunk configs/chunk.yaml
+name: chunk
+processed_dir: data/processed
+output: data/chunks.jsonl
+check_config: configs/check_processed.yaml   # chạy kiểm tra trước, có LỖI thì dừng (bỏ qua bằng --skip-check)
+
+max_words: 450       # phần dài hơn thì cắt tiếp (Điều -> mục con / Khoản -> điểm -> dòng); không cắt ngang bảng
+min_words: 25        # mảnh cắt ra ngắn hơn thì gộp vào mảnh bên cạnh (không áp dụng cho Điều, sơ đồ, biểu mẫu)
+
+# Dòng bỏ khỏi nội dung chunk (thông tin đã có trong metadata so_hieu / ngay_ban_hanh).
+drop_line_patterns:
+  - '(?i)^\(?(ban hành|kèm) (kèm )?theo quyết định'   # "(Ban hành kèm theo Quyết định số ...)", "Kèm theo Quyết định số ..." 

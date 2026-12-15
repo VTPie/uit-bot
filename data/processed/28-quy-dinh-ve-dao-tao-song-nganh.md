@@ -179,7 +179,7 @@ Trong quá trình triển khai thực hiện, nếu có gì chưa hợp lý, c�
 
 #### 1. Lưu đồ quy trình
 
-Xem hình ở trang 7.
+Xem hình ở trang 9.
 
 Ghi chú: Các mốc thời điểm trong lưu đồ như t1, t2, t3 được tính theo đơn vị ngày làm việc.
 

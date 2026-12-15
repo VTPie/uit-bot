@@ -182,7 +182,10 @@ Bảng 3. Trình độ để xét miễn môn học tiếng Nhật
 - b) Sau 3 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt môn học tiếng Anh trong CTĐT là môn học IEL04. Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
 - c) Sau 4 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt môn học tiếng Anh trong CTĐT là môn học IEL05. Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
 - d) Sau 5 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt chuẩn đầu ra để xét tốt nghiệp (theo Bảng 5 của Quy định này). Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
-4. Đối với sinh viên ngành Công nghệ Thông tin chương trình Việt - Nhật: Sau 4 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt môn Tiếng Nhật 2 (mã môn học JAN02) hoặc có chứng chỉ tương đương JLPT N5 hoặc NAT-TEST N5. Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
+
+#### 4. Đối với sinh viên ngành Công nghệ Thông tin chương trình Việt - Nhật:
+
+Sau 4 học kỳ chính kể từ thời điểm nhập học, sinh viên phải đạt môn Tiếng Nhật 2 (mã môn học JAN02) hoặc có chứng chỉ tương đương JLPT N5 hoặc NAT-TEST N5. Nếu chưa đạt thì sinh viên chỉ được đăng ký tối đa 16 tín chỉ ngoài các môn học ngoại ngữ (bao gồm cả đăng ký học lại hoặc cải thiện) cho đến khi đạt chuẩn.
 
 ### Điều 12. Điều kiện xét cho sinh viên CTTT làm khóa luận tốt nghiệp
 

@@ -335,7 +335,10 @@ Quy định này có hiệu lực thi hành từ học kỳ 1 năm học 2026-20
 - Điểm giải thưởng cuộc thi học thuật, giải thưởng NCKH-EUREKA, NCKH-Bộ sẽ được tính bằng nhau cho các thành viên thuộc cùng một đội, tương ứng với giải thưởng đạt được. Đồng thời, chỉ xét thành tích cho các đội có tối đa 07 thành viên.
 - Các thành tích tích lũy được tính từ thời điểm sau ngày thi học kỳ cuối cùng của học kỳ chính liền trước đến ngày thi kỳ cuối cùng của học kỳ chính đang xét.
 - Các trường hợp đặc biệt khác chưa được quy định trong phụ lục này sẽ do Hiệu trưởng quyết định.
-2. Công thức tính điểm trung bình thành tích quy đổi (ĐTBTT) ĐTBTT = [(KQHT x hs1) + (NN x hs2) + (NCKH-SV x hs3) + (BBKH x hs4) + (NCKH-TT x hs5) + (CTHT x hs6) + (KN-ĐMST x hs7) + (PVCĐ x hs8)]/10.0 Với:
+
+#### 2. Công thức tính điểm trung bình thành tích quy đổi (ĐTBTT)
+
+ĐTBTT = [(KQHT x hs1) + (NN x hs2) + (NCKH-SV x hs3) + (BBKH x hs4) + (NCKH-TT x hs5) + (CTHT x hs6) + (KN-ĐMST x hs7) + (PVCĐ x hs8)]/10.0 Với:
 
 |   hs1 |   hs2 |   hs3 |   hs4 |   hs5 |   hs6 |   hs7 |   hs8 |
 |-------|-------|-------|-------|-------|-------|-------|-------|
