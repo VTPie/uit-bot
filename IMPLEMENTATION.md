@@ -337,40 +337,62 @@ python app.py configs/baseline_hybrid.yaml                     # giao diện ở
 
 ---
 
-## Giai đoạn 4: Bộ đánh giá
+## Giai đoạn 4: Bộ đánh giá ✅ (15/12/2026)
+
+**Chạy**
+```bash
+python -m src.label "câu hỏi"                    # tra chunk ứng viên để gắn gold (--doc 6: mục lục; --show <chunk_id>)
+python -m src.testset                            # kiểm tra data/eval/test.csv → data/eval/test.jsonl
+python -m src.evaluate configs/baseline_hybrid.yaml            # chỉ số truy xuất
+python -m src.evaluate configs/baseline_hybrid.yaml --answers  # sinh câu trả lời (temperature 0) để chấm tay
+python -m src.evaluate --grade results/answers/baseline_hybrid.csv
+python -m src.evaluate --summary                 # bảng so sánh → results/summary.md
+```
 
 **Công việc**
-1. Soạn **100–150 câu hỏi**, phủ đủ 14 văn bản. Mỗi câu gồm:
-   ```json
-   {"id": "q001", "question": "...", "gold_chunk_ids": ["..."], "type": "van_noi", "doc_id": "..."}
-   ```
-2. Phân bổ theo loại câu hỏi:
+1. ✅ **Bộ test** `data/eval/test.csv` (nguồn để sửa, mở bằng Excel / Google Sheets) → `data/eval/test.jsonl` (do `src/testset.py` ghi). Cột: `id`, `question`, `type`, `gold_chunk_ids` (cách nhau bằng dấu cách, trống với câu ngoài phạm vi), `dap_an` (đáp án ngắn để chấm tay), `source` (`claude` | `tu_viet` | `sinh_vien`), `ghi_chu`.
+   - **120 câu do Claude soạn nháp** (theo yêu cầu của chủ dự án, `source = claude`), chủ dự án đã duyệt và giữ nguyên: 108 câu trong phạm vi phủ 14 văn bản, 12 câu ngoài phạm vi. Loại câu: trang_trong 23, van_noi 37, viet_tat_khong_dau 19, tinh_huong 29, ngoai_pham_vi 12. 16 câu cần từ 2 chunk trở lên. Người soạn chỉ đọc chunk (`--doc`, `--show`), không chạy retriever để chọn câu.
+   - `ghi_chu` (39 câu) ghi các điểm người soạn chưa chắc về nhãn, giữ lại để tham khảo khi phân tích lỗi.
+   - **Rủi ro:** câu do LLM soạn dễ "sạch" và gần chữ của văn bản hơn câu thật, nên điểm có thể cao hơn thực tế. Giai đoạn 5 cũng sinh câu hỏi bằng LLM: nếu bộ test vẫn chủ yếu là câu của Claude, mức tăng sau fine-tune có thể bị thổi phồng. `evaluate` báo Hit@5 theo `source` để so sánh.
+   - Văn bản 19 (QĐ 583, 2023) và Phụ lục văn bản 6 (QĐ 159, 2024) lệch nhau về mốc nộp KLTN sau bảo vệ (t+1 / t+7, hạn nhập điểm t+17 / t+20). Bản nháp tránh hỏi các mốc này; nếu muốn thử bot xử lý mâu thuẫn thì thêm câu riêng.
+   - Bộ test ghi nhãn bằng `chunk_id`. Nếu chunk lại (đổi `max_words`, sửa heading) thì chạy lại `python -m src.testset`: id không còn tồn tại sẽ báo lỗi để sửa nhãn.
+2. ✅ `src/label.py`: tra chunk ứng viên từ vector + BM25 (`[0.5, 0.5]`, mỗi nhánh 10), mục lục chunk của một văn bản, in đủ nội dung chunk. Chỉ là gợi ý: chunk đúng có thể không có trong danh sách.
+3. ✅ `src/testset.py`: kiểm tra id, câu trùng, `type`, `source`, chunk_id tồn tại, câu ngoài phạm vi không có gold; in phân bổ theo loại / nguồn / văn bản.
+4. ✅ `src/evaluate.py`:
+   - Truy xuất (câu trong phạm vi): Hit@1/3/5 (có ít nhất 1 gold trong top k), Recall@1/3/5 (tỷ lệ gold trong top k), MRR@10, thời gian / câu; chung, theo loại, theo nguồn. Hai chunk giống hệt nhau (`29_d12` = `36_d12`) tính là một.
+   - Ghi `results/<config>.json` (kèm sha256 bộ test và thông tin index) và `results/errors/<config>.jsonl` (câu trượt top 5: gold, top 5, hạng của gold trong top 10).
+   - `--answers`: sinh câu trả lời với `temperature = 0` → `results/answers/<config>.csv` (không commit), cột `tu_choi` tự điền; người chấm điền `dung` (1 / 0.5 / 0), `trich_dan` (1 / 0). `--grade` tính: độ đúng, trích dẫn đúng, từ chối nhầm, từ chối đúng (câu ngoài phạm vi), độ đúng khi gold có / không có trong top 5 (tách lỗi truy xuất và lỗi sinh).
+   - `--summary` ghi `results/summary.md`.
+5. ✅ Chạy 4 cấu hình baseline (trên bản nháp, chỉ số truy xuất).
+6. ✅ **Đóng băng bộ test:** sha256 của `test.jsonl` là `a3ee831bce2c…` (đã ghi trong mọi `results/*.json`; `--summary` cảnh báo nếu các cấu hình được chấm trên các phiên bản khác nhau). `test.csv` và `test.jsonl` để chỉ đọc (`chmod a-w`). Không sửa bộ test trong các thí nghiệm sau; nếu buộc phải sửa thì chạy lại mọi cấu hình đã chấm.
+7. ⏭ Sinh và chấm tay câu trả lời: để sang Giai đoạn 6, làm cho cấu hình baseline tốt nhất và cấu hình fine-tune tốt nhất.
 
-   | Loại | Tỷ lệ gợi ý | Ví dụ |
-   |---|---|---|
-   | Trang trọng | 20% | "Điều kiện để được làm khóa luận tốt nghiệp là gì?" |
-   | Văn nói | 30% | "nợ tiếng anh có làm KLTN được ko" |
-   | Viết tắt / không dấu | 15% | "dkhp xong muon huy lop thi lam sao" |
-   | Tình huống | 25% | "em bị cảnh báo 2 lần rồi thì sao ạ" |
-   | Ngoài phạm vi | 10% | "thư viện mở cửa mấy giờ" |
+**Kết quả truy xuất** (bộ test đã đóng băng: 120 câu, 108 trong phạm vi; M1 Pro, `mps`):
 
-3. **Nguồn câu hỏi:** tự viết và xin câu hỏi thật từ sinh viên. **Không dùng LLM sinh câu hỏi cho bộ test.**
-4. Viết `src/evaluate.py`:
-   - Retrieval: Recall@1/3/5, MRR@10, tính chung và theo từng loại câu hỏi.
-   - Câu trả lời: đúng/sai, trích dẫn đúng, từ chối đúng (chấm tay hoặc LLM-as-judge, có kiểm tra lại mẫu).
-   - Ghi chỉ số vào `results/<tên config>.json`, các câu sai vào `results/errors/<tên config>.jsonl`.
-5. Chạy đánh giá cho 4 cấu hình baseline:
-   ```bash
-   python -m src.evaluate configs/baseline_vector.yaml
-   python -m src.evaluate configs/baseline_bm25.yaml
-   python -m src.evaluate configs/baseline_hybrid.yaml
-   python -m src.evaluate configs/baseline_hybrid_equal.yaml   # trọng số [0.5, 0.5], xem Giai đoạn 3
-   ```
-6. **Đóng băng bộ test**, không sửa trong suốt quá trình thí nghiệm.
+| Cấu hình | Hit@1 | Hit@3 | Hit@5 | Recall@5 | MRR@10 | ms/câu |
+|---|---|---|---|---|---|---|
+| baseline_bm25 | 57,4 | 76,8 | 80,6 | 79,8 | 68,3 | 1,2 |
+| baseline_vector | 51,8 | 81,5 | 83,3 | 81,5 | 66,8 | 23,6 |
+| baseline_hybrid `[0.6, 0.4]` | 61,1 | 83,3 | 85,2 | 84,0 | 72,2 | 21,8 |
+| baseline_hybrid_equal `[0.5, 0.5]` | 61,1 | 84,3 | **89,8** | **88,6** | **73,1** | 21,4 |
 
-**Đầu ra:** `data/eval/test.jsonl`, `src/evaluate.py`, `results/baseline_vector.json`, `results/baseline_bm25.json`, `results/baseline_hybrid.json`, `results/baseline_hybrid_equal.json`.
+Hit@5 theo loại câu:
 
-**Tiêu chí hoàn thành:** có bảng số liệu baseline cho cả 4 cấu hình. Chọn trọng số hybrid tốt hơn (`[0.6, 0.4]` hay `[0.5, 0.5]`) để dùng cho `finetuned_hybrid.yaml`.
+| Cấu hình | tinh_huong (29) | trang_trong (23) | van_noi (37) | viet_tat_khong_dau (19) |
+|---|---|---|---|---|
+| baseline_bm25 | 93,1 | 73,9 | 78,4 | 73,7 |
+| baseline_vector | 100 | 100 | 86,5 | **31,6** |
+| baseline_hybrid | 96,5 | 95,7 | 86,5 | 52,6 |
+| baseline_hybrid_equal | 96,5 | 95,7 | 86,5 | **79,0** |
+
+**Nhận xét:**
+- Vector gần như hoàn hảo với câu có dấu nhưng trượt 2/3 câu không dấu; BM25 ngược lại. Hybrid `[0.5, 0.5]` giữ được cả hai: hơn `[0.6, 0.4]` 4,6 điểm Hit@5 (5 câu), chủ yếu nhờ câu không dấu (79,0 so với 52,6), đúng như phân tích trọng số ở Giai đoạn 3. → Chọn **`[0.5, 0.5]`**, đã cập nhật `configs/finetuned_hybrid.yaml`. (`production.yaml` cập nhật sau Giai đoạn 6.)
+- 11 câu `baseline_hybrid_equal` còn trượt: câu văn nói diễn đạt xa chữ văn bản (vd. "làm nhóm 3 người", "khen thưởng gì nữa"), câu không dấu có viết tắt ("datn o dn", "gv nhap diem"), và câu bị kéo sang văn bản có chủ đề gần (KLTN của CTTT so với KLTN chung). Đây là chỗ fine-tune embedding (Giai đoạn 5) có thể giúp.
+- 108 câu là mẫu nhỏ: chênh 1 câu = 0,9 điểm. Chênh dưới khoảng 3 điểm nên coi là ngang nhau.
+
+**Đầu ra:** `data/eval/test.csv`, `data/eval/test.jsonl` (không commit), `src/label.py`, `src/testset.py`, `src/evaluate.py`, `results/baseline_*.json`, `results/summary.md`.
+
+**Tiêu chí hoàn thành:** bộ test đã được duyệt và đóng băng; có bảng số liệu baseline cho cả 4 cấu hình trên bộ test đó; chọn trọng số hybrid cho `finetuned_hybrid.yaml`. ✅
 
 ---
 

@@ -9,6 +9,7 @@ __pycache__/
 # Bộ test (không công khai) và các câu sai chứa câu hỏi của bộ test
 data/eval/
 results/errors/
+results/answers/
 
 # Chỉ mục build ra được (đẩy lên HF dataset repo, không commit)
 artifacts/

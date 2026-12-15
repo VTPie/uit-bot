@@ -1,0 +1,91 @@
+{
+  "config": "baseline_hybrid",
+  "config_file": "configs/baseline_hybrid.yaml",
+  "evaluated_at": "2026-12-15T14:40:57",
+  "test_file": "data/eval/test.jsonl",
+  "test_sha256": "a3ee831bce2c7d28856c9c152bfb61961b3d656d9cd461a1e66aa31a99368332",
+  "n_questions": 120,
+  "index": {
+    "dir": "artifacts/index/base",
+    "built_at": "2026-12-15T09:51:42",
+    "chunks_sha256": "c5173de25ecaecd8a4aec65624979708b92696b8204e6433e0985b1efa77fa85",
+    "embedding": "AITeamVN/Vietnamese_Embedding"
+  },
+  "retriever": {
+    "mode": "hybrid",
+    "vector_k": 10,
+    "bm25_k": 10,
+    "weights": [
+      0.6,
+      0.4
+    ],
+    "final_k": 5
+  },
+  "retrieval": {
+    "all": {
+      "n": 108,
+      "hit@1": 0.6111,
+      "hit@3": 0.8333,
+      "hit@5": 0.8519,
+      "recall@1": 0.5586,
+      "recall@3": 0.8117,
+      "recall@5": 0.8395,
+      "mrr@10": 0.7223
+    },
+    "by_type": {
+      "tinh_huong": {
+        "n": 29,
+        "hit@1": 0.7586,
+        "hit@3": 0.9655,
+        "hit@5": 0.9655,
+        "recall@1": 0.6897,
+        "recall@3": 0.931,
+        "recall@5": 0.9483,
+        "mrr@10": 0.8563
+      },
+      "trang_trong": {
+        "n": 23,
+        "hit@1": 0.6087,
+        "hit@3": 0.913,
+        "hit@5": 0.9565,
+        "recall@1": 0.5145,
+        "recall@3": 0.8768,
+        "recall@5": 0.942,
+        "mrr@10": 0.7613
+      },
+      "van_noi": {
+        "n": 37,
+        "hit@1": 0.5946,
+        "hit@3": 0.8378,
+        "hit@5": 0.8649,
+        "recall@1": 0.5541,
+        "recall@3": 0.8378,
+        "recall@5": 0.8649,
+        "mrr@10": 0.7251
+      },
+      "viet_tat_khong_dau": {
+        "n": 19,
+        "hit@1": 0.4211,
+        "hit@3": 0.5263,
+        "hit@5": 0.5263,
+        "recall@1": 0.4211,
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "mrr@10": 0.4649
+      }
+    },
+    "by_source": {
+      "claude": {
+        "n": 108,
+        "hit@1": 0.6111,
+        "hit@3": 0.8333,
+        "hit@5": 0.8519,
+        "recall@1": 0.5586,
+        "recall@3": 0.8117,
+        "recall@5": 0.8395,
+        "mrr@10": 0.7223
+      }
+    },
+    "ms_per_query": 21.8
+  }
+}

@@ -82,7 +82,7 @@ uit-bot/
 │   ├── chunks.jsonl              Các đoạn văn bản + metadata
 │   ├── smoke_questions.txt       20 câu hỏi chạy thử bằng tay (không phải bộ test)
 │   ├── train/                    train.jsonl, val.jsonl (fine-tune embedding)
-│   └── eval/                     test.jsonl (bộ test, không commit)
+│   └── eval/                     test.csv (soạn / sửa) → test.jsonl (bộ test, không commit)
 ├── artifacts/
 │   └── index/
 │       ├── base/                 Chỉ mục build bằng model gốc (faiss.index, bm25.pkl, chunks.jsonl, index_info.json)
@@ -97,6 +97,8 @@ uit-bot/
 │   ├── prompts.py                Prompt cho LLM
 │   ├── rag.py                    Chain LangChain
 │   ├── gen_train.py              Sinh dữ liệu fine-tune → data/train/
+│   ├── label.py                  Tra chunk_id để gắn nhãn bộ test
+│   ├── testset.py                Kiểm tra data/eval/test.csv → test.jsonl
 │   └── evaluate.py               Đánh giá một config → results/
 ├── notebooks/
 │   └── finetune_embedding.ipynb  Fine-tune trên Colab / Kaggle
@@ -114,11 +116,12 @@ uit-bot/
 ├── results/
 │   ├── <tên config>.json         Chỉ số của từng cấu hình
 │   ├── summary.md                Bảng so sánh các cấu hình
-│   └── errors/                   Các câu trả lời sai (không commit)
+│   ├── errors/                   Các câu truy xuất trượt (không commit)
+│   └── answers/                  Câu trả lời để chấm tay (không commit)
 ├── app.py                        Giao diện Gradio
 ├── requirements.txt
 ├── .env                          HF_TOKEN và biến môi trường bí mật (không commit)
-└── .gitignore                    Bỏ qua .venv/, .env, data/eval/, results/errors/, artifacts/, .claude/, cache
+└── .gitignore                    Bỏ qua .venv/, .env, data/eval/, results/errors/, results/answers/, artifacts/, .claude/, cache
 ```
 
 ## 6. Các repo trên Hugging Face

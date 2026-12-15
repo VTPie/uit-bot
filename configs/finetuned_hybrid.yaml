@@ -9,7 +9,7 @@ retriever:
   mode: hybrid
   vector_k: 10
   bm25_k: 10
-  weights: [0.6, 0.4]
+  weights: [0.5, 0.5]         # vector, bm25 — chọn ở Giai đoạn 4 (Hit@5 89,8 so với 85,2 của [0.6, 0.4])
   final_k: 5
 llm:
   provider: local             # chạy bằng transformers trên máy / Space

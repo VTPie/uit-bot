@@ -1,0 +1,86 @@
+{
+  "config": "baseline_vector",
+  "config_file": "configs/baseline_vector.yaml",
+  "evaluated_at": "2026-12-15T14:40:48",
+  "test_file": "data/eval/test.jsonl",
+  "test_sha256": "a3ee831bce2c7d28856c9c152bfb61961b3d656d9cd461a1e66aa31a99368332",
+  "n_questions": 120,
+  "index": {
+    "dir": "artifacts/index/base",
+    "built_at": "2026-12-15T09:51:42",
+    "chunks_sha256": "c5173de25ecaecd8a4aec65624979708b92696b8204e6433e0985b1efa77fa85",
+    "embedding": "AITeamVN/Vietnamese_Embedding"
+  },
+  "retriever": {
+    "mode": "vector",
+    "vector_k": 10,
+    "final_k": 5
+  },
+  "retrieval": {
+    "all": {
+      "n": 108,
+      "hit@1": 0.5185,
+      "hit@3": 0.8148,
+      "hit@5": 0.8333,
+      "recall@1": 0.4753,
+      "recall@3": 0.7793,
+      "recall@5": 0.8148,
+      "mrr@10": 0.6679
+    },
+    "by_type": {
+      "tinh_huong": {
+        "n": 29,
+        "hit@1": 0.6552,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@1": 0.6034,
+        "recall@3": 0.9483,
+        "recall@5": 0.9655,
+        "mrr@10": 0.8161
+      },
+      "trang_trong": {
+        "n": 23,
+        "hit@1": 0.6522,
+        "hit@3": 0.9565,
+        "hit@5": 1.0,
+        "recall@1": 0.5797,
+        "recall@3": 0.9203,
+        "recall@5": 0.9783,
+        "mrr@10": 0.7986
+      },
+      "van_noi": {
+        "n": 37,
+        "hit@1": 0.5405,
+        "hit@3": 0.8649,
+        "hit@5": 0.8649,
+        "recall@1": 0.5,
+        "recall@3": 0.8378,
+        "recall@5": 0.8649,
+        "mrr@10": 0.7073
+      },
+      "viet_tat_khong_dau": {
+        "n": 19,
+        "hit@1": 0.1053,
+        "hit@3": 0.2632,
+        "hit@5": 0.3158,
+        "recall@1": 0.1053,
+        "recall@3": 0.2368,
+        "recall@5": 0.2895,
+        "mrr@10": 0.2069
+      }
+    },
+    "by_source": {
+      "claude": {
+        "n": 108,
+        "hit@1": 0.5185,
+        "hit@3": 0.8148,
+        "hit@5": 0.8333,
+        "recall@1": 0.4753,
+        "recall@3": 0.7793,
+        "recall@5": 0.8148,
+        "mrr@10": 0.6679
+      }
+    },
+    "ms_per_query": 23.6
+  }
+}
