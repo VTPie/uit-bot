@@ -1,7 +1,7 @@
 {
   "config": "finetuned_hybrid",
   "config_file": "configs/finetuned_hybrid.yaml",
-  "evaluated_at": "2026-12-16T11:45:12",
+  "evaluated_at": "2026-12-16T12:32:13",
   "test_file": "data/eval/test.jsonl",
   "test_sha256": "a3ee831bce2c7d28856c9c152bfb61961b3d656d9cd461a1e66aa31a99368332",
   "n_questions": 120,
@@ -86,6 +86,24 @@
         "mrr@10": 0.817
       }
     },
-    "ms_per_query": 22.5
+    "ms_per_query": 21.5
+  },
+  "answers": {
+    "file": "results/answers/finetuned_hybrid.csv",
+    "test_sha256": "a3ee831bce2c7d28856c9c152bfb61961b3d656d9cd461a1e66aa31a99368332",
+    "n_in_scope": 108,
+    "n_graded": 108,
+    "accuracy": 0.5694,
+    "citation": 0.5741,
+    "false_refusal": 0.0185,
+    "oos_refusal": 0.7917,
+    "accuracy_by_type": {
+      "tinh_huong": 0.4483,
+      "trang_trong": 0.7174,
+      "van_noi": 0.6216,
+      "viet_tat_khong_dau": 0.4737
+    },
+    "accuracy_gold_in_top5": 0.61,
+    "accuracy_gold_missed": 0.0625
   }
 }

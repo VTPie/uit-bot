@@ -1,0 +1,27 @@
+# E3. Như finetuned_hybrid_p2 (E2) nhưng LLM là Qwen3-4B lượng tử hóa 4-bit (GGUF) chạy bằng llama.cpp (Giai đoạn 6)
+name: finetuned_hybrid_q4b
+embedding:
+  model: phongvt/uit-embedding-ft
+  revision: 1ca88a6a3847be09c51f3c07146e8be466d63cce   # bản push từ Colab ngày 16/12/2026 (val MRR@10 0,727)
+  max_seq_length: 8192        # model lưu từ Colab mang max 512 (độ dài lúc train); index dùng 8192 như model gốc để chunk dài không bị cắt
+  query_prefix: ""
+  device: mps
+index_dir: artifacts/index/finetuned
+retriever:
+  mode: hybrid
+  vector_k: 10
+  bm25_k: 10
+  weights: [0.5, 0.5]         # vector, bm25
+  final_k: 5
+llm:
+  provider: llamacpp          # file GGUF chạy bằng llama.cpp (src/rag.py, load_llamacpp)
+  model: Qwen/Qwen3-4B-GGUF   # bản GGUF chính thức của Qwen, Apache-2.0
+  file: Qwen3-4B-Q4_K_M.gguf  # lượng tử 4-bit, 2,33 GB
+  revision: bc640142c66e1fdd12af0bd68f40445458f3869b
+  tokenizer: Qwen/Qwen3-4B    # chỉ dùng chat template (enable_thinking)
+  device: mps                 # mps: đẩy hết lớp lên GPU Metal; cpu: chỉ CPU (Space)
+  n_ctx: 8192
+  temperature: 0.1
+  max_new_tokens: 512
+  enable_thinking: false      # tắt chế độ "suy nghĩ" của Qwen3 để trả lời trực tiếp
+  prompt_version: 2           # prompt bản 2 (src/prompts.py)

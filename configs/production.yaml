@@ -1,8 +1,10 @@
-# Cấu hình chạy trên Hugging Face Space.
-# Cập nhật theo cấu hình tốt nhất sau Giai đoạn 6.
+# Cấu hình chạy trên Hugging Face Space = finetuned_hybrid_q4b (chọn ở Giai đoạn 6, xem IMPLEMENTATION).
+# Hybrid [0.5, 0.5] thay vì vector: bền hơn với câu không dấu / viết tắt (tập val Hit@5 96,6 so với 92,0;
+# câu trả lời loại viết tắt đúng 47 % so với 37 %) và từ chối câu ngoài phạm vi tốt hơn (79 % so với 58 %).
 name: production
 embedding:
   model: phongvt/uit-embedding-ft
+  revision: 1ca88a6a3847be09c51f3c07146e8be466d63cce   # cùng bản với index finetuned
   max_seq_length: 8192        # xem configs/finetuned_hybrid.yaml
   query_prefix: ""
   device: cpu                 # Space free chỉ có CPU
@@ -14,12 +16,18 @@ retriever:
   mode: hybrid
   vector_k: 10
   bm25_k: 10
-  weights: [0.6, 0.4]
+  weights: [0.5, 0.5]         # vector, bm25
   final_k: 5
 llm:
-  provider: local             # chạy bằng transformers trên máy / Space
-  model: Qwen/Qwen3-1.7B
-  device: cpu
+  provider: llamacpp          # Qwen3-4B lượng tử 4-bit qua llama.cpp (chọn ở Giai đoạn 6: đúng 76,9 so với 55,6 của Qwen3-1.7B)
+  model: Qwen/Qwen3-4B-GGUF
+  file: Qwen3-4B-Q4_K_M.gguf
+  revision: bc640142c66e1fdd12af0bd68f40445458f3869b
+  tokenizer: Qwen/Qwen3-4B
+  device: cpu                 # Space free chỉ có CPU (n_gpu_layers = 0)
+  n_threads: 2                # Space CPU basic: 2 vCPU
+  n_ctx: 8192
   temperature: 0.1
   max_new_tokens: 512
   enable_thinking: false      # tắt chế độ "suy nghĩ" của Qwen3 để trả lời trực tiếp
+  prompt_version: 2           # prompt bản 2, chọn ở Giai đoạn 6

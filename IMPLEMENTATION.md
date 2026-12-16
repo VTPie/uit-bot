@@ -365,7 +365,7 @@ python -m src.evaluate --summary                 # bảng so sánh → results/s
    - `--summary` ghi `results/summary.md`.
 5. ✅ Chạy 4 cấu hình baseline (trên bản nháp, chỉ số truy xuất).
 6. ✅ **Đóng băng bộ test:** sha256 của `test.jsonl` là `a3ee831bce2c…` (đã ghi trong mọi `results/*.json`; `--summary` cảnh báo nếu các cấu hình được chấm trên các phiên bản khác nhau). `test.csv` và `test.jsonl` để chỉ đọc (`chmod a-w`). Không sửa bộ test trong các thí nghiệm sau; nếu buộc phải sửa thì chạy lại mọi cấu hình đã chấm.
-7. ⏭ Sinh và chấm tay câu trả lời: để sang Giai đoạn 6, làm cho cấu hình baseline tốt nhất và cấu hình fine-tune tốt nhất.
+7. ⏭ Sinh và chấm tay câu trả lời: để sang Giai đoạn 6, làm cho cấu hình baseline tốt nhất và cấu hình fine-tune tốt nhất. (Đã làm ở Giai đoạn 6.)
 
 **Kết quả truy xuất** (bộ test đã đóng băng: 120 câu, 108 trong phạm vi; M1 Pro, `mps`):
 
@@ -457,37 +457,91 @@ zip -j data/train/uit_train_data.zip data/train/train.jsonl data/train/val.jsonl
 
 ---
 
-## Giai đoạn 6: Thí nghiệm và so sánh
+## Giai đoạn 6: Thí nghiệm và so sánh 🟡 (16/12/2026, chờ chủ dự án soát điểm chấm)
+
+**Chạy**
+```bash
+python -m src.evaluate configs/<config>.yaml             # truy xuất (A–E đã chạy ở Giai đoạn 4, 5)
+python -m src.evaluate configs/<config>.yaml --answers   # sinh câu trả lời → results/answers/<config>.csv
+python -m src.evaluate --grade results/answers/<config>.csv
+python -m src.evaluate --summary                          # → results/summary.md
+```
 
 **Công việc**
-1. Build index bằng model fine-tune:
-   ```bash
-   python -m src.build_index configs/finetuned_hybrid.yaml   # → artifacts/index/finetuned/
-   ```
-2. Chạy đánh giá cho các cấu hình:
+1. ✅ Build index fine-tune và đánh giá truy xuất A–E: xem Giai đoạn 4, 5. F (reranker), G: bỏ qua theo quyết định của chủ dự án (Recall@5 đã 92–93; reranker làm chậm trên CPU của Space).
+2. ✅ **Dò trọng số hybrid trên tập val của Giai đoạn 5** (88 câu, chunk model chưa thấy khi train), không dò trên bộ test:
 
-   | Cấu hình | Mô tả | File config |
-   |---|---|---|
-   | A | Vector (model gốc) | `baseline_vector.yaml` |
-   | B | BM25 | `baseline_bm25.yaml` |
-   | C | Hybrid (model gốc) | `baseline_hybrid.yaml` |
-   | C2 | Hybrid (model gốc), trọng số `[0.5, 0.5]` | `baseline_hybrid_equal.yaml` |
-   | D | Vector (model fine-tune) | `finetuned_vector.yaml` |
-   | E | Hybrid (model fine-tune) | `finetuned_hybrid.yaml` |
-   | F | *(tùy chọn)* E + reranker | tạo thêm file config |
-   | G | *(tùy chọn)* model nhỏ fine-tune so với model lớn chưa fine-tune | tạo thêm file config |
+   | Embedding | vector | [0.8, 0.2] | [0.7, 0.3] | [0.6, 0.4] | [0.5, 0.5] |
+   |---|---|---|---|---|---|
+   | gốc: Hit@5 / MRR@10 | 85,2 / 66,9 | 87,5 / 68,4 | 87,5 / 68,6 | 87,5 / 67,7 | **94,3 / 71,9** |
+   | fine-tune: Hit@5 / MRR@10 | 92,0 / 73,2 | 94,3 / 76,7 | 94,3 / 77,4 | 93,2 / 78,0 | **96,6 / 78,5** |
 
-3. Lập bảng kết quả trong `results/summary.md`: Recall@1/3/5, MRR@10, theo loại câu hỏi, thời gian truy xuất trên CPU.
-4. **Phân tích lỗi:** lấy các câu trả lời sai trong `results/errors/`, phân loại nguyên nhân:
-   - lỗi dữ liệu (OCR, chunking);
-   - lỗi truy xuất (không lấy đúng chunk);
-   - lỗi sinh câu trả lời (lấy đúng chunk nhưng LLM trả lời sai);
-   - nhầm văn bản (ví dụ trả lời theo quy định Tài năng cho câu hỏi về chương trình chuẩn).
-5. Chọn cấu hình tốt nhất, cập nhật `configs/production.yaml` theo cấu hình đó.
+   Trên val, `[0.5, 0.5]` vẫn tốt nhất với cả hai model (câu viết tắt Hit@5: 88,9 so với 66,7 của vector), ngược với bộ test (vector fine-tune nhỉnh hơn hybrid: MRR 85,1 so với 81,7). Không đổi trọng số.
+3. ✅ **Thời gian trên CPU** (M1, giới hạn 2 luồng như Space CPU basic; Space chậm hơn M1): truy xuất 43–45 ms/câu với vector và hybrid (BM25: 1 ms), Hit@5 giống hệt khi chạy mps. Qwen3-1.7B sinh câu trả lời trên CPU: 4–11 giây/câu (3 câu thử). Đo lại trên Space ở Giai đoạn 7.
+4. ✅ **Sinh câu trả lời** (Qwen3-1.7B, temperature 0, mps; 7–9 giây/câu) cho 3 cấu hình: `baseline_hybrid_equal` (baseline tốt nhất), `finetuned_vector`, `finetuned_hybrid`. 360 câu trả lời, 340 sau khi bỏ trùng.
+5. 🟡 **Chấm câu trả lời:** theo quyết định của chủ dự án, Claude chấm (6 agent, mỗi agent một lô, **chấm mù**: không biết câu trả lời của cấu hình nào; câu trả lời giống hệt nhau chỉ chấm một lần) theo thang trong `src/evaluate.py`, kèm loại lỗi. Điểm đã ghi vào `results/answers/*.csv`; bản gốc `cham_claude.jsonl` và `cham_key.json` (mã câu → cấu hình). **Chủ dự án soát** `results/answers/soat_cham.csv`: 188 câu chấm 0 / 0,5, 15 câu agent tự đánh dấu giáp ranh, 20 câu chấm 1 ngẫu nhiên; điền `sua_dung`, `sua_trich_dan` nếu không đồng ý.
 
-**Đầu ra:** `results/*.json`, `results/summary.md`, phân tích lỗi, `configs/production.yaml` đã cập nhật.
+   | Cấu hình | Đúng | Trích dẫn đúng | Từ chối nhầm | Từ chối đúng (ngoài phạm vi, 12 câu) | Đúng khi gold trong top 5 | Đúng khi trượt |
+   |---|---|---|---|---|---|---|
+   | baseline_hybrid_equal | 53,7 | 58,3 | 3,7 | 54,2 | 57,7 | 18,2 |
+   | finetuned_vector | **58,8** | 58,3 | 3,7 | 58,3 | 61,9 | 14,3 |
+   | finetuned_hybrid | 56,9 | 57,4 | **1,8** | **79,2** | 61,0 | 6,2 |
 
-**Tiêu chí hoàn thành:** có bảng so sánh đầy đủ và kết luận cấu hình dùng để triển khai.
+   Độ đúng theo loại câu (%):
+
+   | Cấu hình | trang_trong | van_noi | tinh_huong | viet_tat_khong_dau |
+   |---|---|---|---|---|
+   | baseline_hybrid_equal | 71,7 | 66,2 | 43,1 | 23,7 |
+   | finetuned_vector | **80,4** | **70,3** | 41,4 | 36,8 |
+   | finetuned_hybrid | 71,7 | 62,2 | **44,8** | **47,4** |
+
+   Chênh lệch giữa các cấu hình nhỏ so với độ dao động của 108 câu (finetuned_vector hơn baseline ở 25 câu, kém ở 19 câu; finetuned_hybrid hơn finetuned_vector ở 17 câu, kém ở 20 câu).
+6. ✅ **Phân tích lỗi** (điểm bị mất, câu trong phạm vi; loại lỗi do người chấm gán):
+
+   | Cấu hình | Sinh | Truy xuất | Nhầm văn bản | Tổng điểm mất / 108 |
+   |---|---|---|---|---|
+   | baseline_hybrid_equal | 35,0 | 11,5 | 3,5 | 50 |
+   | finetuned_vector | 32,0 | 12,0 | 0,5 | 44,5 |
+   | finetuned_hybrid | 33,0 | 10,0 | 3,5 | 46,5 |
+
+   - **Khâu sinh là nút thắt chính:** khoảng 85% điểm mất xảy ra khi chunk đúng đã nằm trong top 5, và lỗi sinh chiếm khoảng 70% điểm mất. Ngay cả khi có gold, Qwen3-1.7B chỉ đúng khoảng 60%. Fine-tune embedding tăng độ đúng 3–5 điểm; phần còn lại phải cải thiện ở LLM.
+   - Lỗi sinh thường gặp: kết luận ngược với quy định vừa trích (vd. "không phải hoàn trả học bổng", "vấn đáp vẫn được phúc khảo"), đọc lệch dòng bảng (IELTS 6.5 → 10 thay vì 9; mức hỗ trợ SCIE Q2), không áp quy định vào tình huống cụ thể (câu tình huống chỉ đúng 41–45%), bỏ sót ý ở điều thứ hai khi đáp án cần hai Điều, thêm chi tiết bịa ở ý phụ (giải nghĩa sai viết tắt NĐHD, ĐVCM).
+   - **Trích dẫn** chỉ đúng khoảng 58%: không ghi nguồn, ghi "[1]" thay vì tên văn bản (prompt đã cấm), hoặc đúng văn bản nhưng sai Điều.
+   - **Câu ngoài phạm vi:** Qwen3 hay bịa (wifi, thẻ sinh viên, câu lạc bộ lập trình, chuyển trường) hoặc từ chối nhưng vẫn kèm khẳng định ("không bắt buộc mặc đồng phục"); có lần lộ nguyên câu chỉ dẫn của prompt ("Đã trả lời được thì không thêm câu này"). Câu từ chối cũng hay bị gắn vào cuối câu trả lời đã có nội dung, gây mâu thuẫn.
+   - **Nhầm văn bản:** ĐATN với ĐATN doanh nghiệp (công thức điểm 40/10/50), KLTN chung với KLTN CTTT, điều kiện chuyển vào với chuyển ra CTTT. finetuned_vector ít lỗi này nhất (0,5 điểm).
+   - **Lỗi dữ liệu:** 12 câu sai ở cả 3 cấu hình (q038, q041, q058, q069, q072, q076, q078, q085, q094, q095, q102, q107). Câu q040 (CTTT chưa đạt Anh văn 3): đáp án theo Quy định CTTT (1451/QĐ, 11/2025: 12 tín chỉ, ENG03) nhưng Quy định đào tạo ngoại ngữ mới hơn (956/QĐ, 10/08/2026, Điều 11 khoản 3) ghi 16 tín chỉ, IEL03. Hai văn bản mâu thuẫn; văn bản mới hơn có thể thay thế. Bộ test đã đóng băng nên chưa sửa nhãn; ảnh hưởng khoảng 1 câu mỗi cấu hình.
+7. ✅ **Chọn cấu hình triển khai: `finetuned_hybrid`** (embedding fine-tune, hybrid `[0.5, 0.5]`), đã cập nhật `configs/production.yaml` (ghim revision model, trọng số `[0.5, 0.5]`; khác `finetuned_hybrid.yaml` ở `device: cpu` và `prompt_version`, xem bước 8). Lý do: độ đúng câu trả lời ngang finetuned_vector trong phạm vi dao động, nhưng bền hơn với câu không dấu / viết tắt (val Hit@5 96,6 so với 92,0; câu trả lời đúng 47 so với 37%) mà sinh viên thật hay viết, từ chối câu ngoài phạm vi tốt hơn (79 so với 58%) và ít từ chối nhầm hơn. Thời gian truy xuất như nhau.
+8. ✅ **Sửa prompt (bản 2, `src/prompts.py`)** theo các lỗi ở bước 6: quy tắc đọc bảng, đối chiếu tình huống rồi mới kết luận, ưu tiên văn bản của chương trình được nhắc, bắt buộc ghi nguồn, câu từ chối chỉ dùng khi không trả lời được (bỏ câu chỉ dẫn model từng chép nguyên văn), bảng viết tắt (lấy từ định nghĩa trong văn bản và cách viết của sinh viên), bỏ đánh số tài liệu [1], [2]. Chọn phiên bản bằng `llm.prompt_version` trong config: các config cũ ghi `1` (kết quả đã có tái lập được; đã kiểm tra bản 1 cho ra prompt giống hệt), `finetuned_hybrid_p2` và `production` ghi `2`. System prompt 464 → 866 token.
+   - **Thử trên bộ dev, không dùng bộ test:** 40 câu tập val Giai đoạn 5 (10 câu mỗi loại) + 10 câu ngoài phạm vi mới (khác chủ đề câu ngoài phạm vi của bộ test), chấm mù cả hai bản theo chunk gold. Bản 2: đúng 63,7 so với 62,5; trích dẫn đúng 75,0 so với 47,5; từ chối đúng ngoài phạm vi 50 so với 50. Không chỉnh thêm theo dev, chạy bộ test một lần.
+   - **Trên bộ test** (`finetuned_hybrid` bản 1 và `finetuned_hybrid_p2` bản 2, cùng truy xuất; 240 câu trả lời chấm mù chung một đợt, 4 agent):
+
+     | Prompt | Đúng | Trích dẫn đúng | Từ chối đúng (ngoài phạm vi) | trang_trong | van_noi | tinh_huong | viet_tat | Nhầm văn bản (số câu) | Giây/câu | Độ dài (ký tự) |
+     |---|---|---|---|---|---|---|---|---|---|---|
+     | Bản 1 | 58,8 | 57,4 | **79,2** | 69,6 | 64,9 | **48,3** | **50,0** | 8 | **7,2** | 492 |
+     | Bản 2 | 56,9 | **77,8** | 66,7 | **73,9** | **67,6** | 43,1 | 36,8 | **3** | 11,6 | 749 |
+
+     Bản 2 hơn bản 1 ở 16 câu, kém ở 17 câu: **độ đúng không đổi**. Bản 2 trích dẫn đúng hơn hẳn (+20 điểm) và ít nhầm văn bản hơn, nhưng câu trả lời dài hơn, chậm hơn khoảng 60%, từ chối câu ngoài phạm vi kém hơn (12 câu, chênh 1,5 câu), câu viết tắt kém hơn dù có bảng viết tắt.
+   - **Độ ổn định của việc chấm:** câu trả lời bản 1 được chấm hai lần bởi hai đợt agent khác nhau: trùng điểm 108/120 câu; độ đúng 56,9 (lần 1) và 58,8 (lần 2). Chênh lệch dưới khoảng 2 điểm giữa các cấu hình không có ý nghĩa.
+   - Bảng điểm chính (bước 5) giữ lần chấm 1 cho 3 cấu hình đầu; `finetuned_hybrid_p2` lấy từ lần chấm 2 (`cham2_claude.jsonl`, `cham2_key.json`).
+   - Kết luận: Qwen3-1.7B là giới hạn chính; sửa prompt cải thiện hình thức (trích dẫn) nhưng không cải thiện độ đúng. → thử model lớn hơn ở bước 9. Mọi thay đổi tiếp theo nên thử trên bộ dev trước, vì bộ test đã được xem kết quả nhiều lần.
+
+9. ✅ **Đổi LLM sang Qwen3-4B lượng tử 4-bit (GGUF) chạy bằng llama.cpp.** `Qwen/Qwen3-4B-GGUF`, file `Qwen3-4B-Q4_K_M.gguf` (bản GGUF chính thức của Qwen, Apache-2.0, 2,33 GB), tắt "suy nghĩ" như với 1.7B. Thêm `provider: llamacpp` vào `src/rag.py` (lớp `LlamaCppLLM`: prompt vẫn dựng bằng chat template của tokenizer Hugging Face, hỗ trợ invoke và stream), `llama-cpp-python` vào `requirements.txt`, config `finetuned_hybrid_q4b.yaml` (truy xuất như `finetuned_hybrid`, prompt bản 2).
+   - **Bộ dev** (chấm mù chung với 1.7B cùng prompt bản 2): đúng 78,8 so với 68,8; câu tình huống 75 so với 50; từ chối đúng ngoài phạm vi 75 so với 45.
+   - **Bộ test** (240 câu trả lời chấm mù chung một đợt với `finetuned_hybrid_p2`):
+
+     | LLM (prompt bản 2) | Đúng | Trích dẫn đúng | Từ chối đúng (ngoài phạm vi) | Đúng khi gold trong top 5 | trang_trong | van_noi | tinh_huong | viet_tat | Giây/câu (Metal) |
+     |---|---|---|---|---|---|---|---|---|---|
+     | Qwen3-1.7B (bf16, transformers) | 55,6 | 77,8 | **66,7** | 59,0 | 73,9 | 64,9 | 44,8 | 31,6 | 11,6 |
+     | **Qwen3-4B Q4_K_M (llama.cpp)** | **76,9** | **88,0** | 58,3 | **82,5** | **87,0** | **77,0** | **86,2** | **50,0** | **8,8** |
+
+     4B hơn 1.7B ở 45 câu, kém ở 8 câu. Lỗi sinh giảm từ 51 xuống 28 câu. Khi chunk đúng có trong top 5, độ đúng từ 59 lên 82,5: khâu sinh không còn là nút thắt duy nhất. Câu ngoài phạm vi vẫn còn bị bịa (5/12: wifi, chuyển trường, vay vốn, môn GDTC). Độ ổn định chấm: câu trả lời 1.7B bản 2 chấm hai đợt trùng 115/120.
+   - **Tốc độ chỉ dùng CPU** (M1, 2 luồng, không Metal, mô phỏng Space CPU basic): 31–66 giây/câu (5 câu). Space còn chậm hơn M1, nên **cần đo lại trên Space ở Giai đoạn 7**; nếu quá chậm: bật streaming trên giao diện, giảm `final_k` / `max_new_tokens`, hoặc nâng phần cứng Space.
+   - **Thử bật `enable_thinking` (chỉ trên bộ dev):** tham số Qwen khuyến nghị cho chế độ này (temperature 0.6, top_p 0.95, top_k 20), `max_new_tokens` 4096; phần `<think>` tách bỏ trước khi chấm. Chấm mù chung với bản tắt suy nghĩ: đúng 83,8 so với 81,2; trích dẫn 85,0 so với 77,5; từ chối đúng ngoài phạm vi 90 so với 75 (10 câu); bật hơn ở 7 câu, kém ở 3. Mức chênh độ đúng chỉ tương đương 1 câu, nằm trong độ dao động của việc chấm (cùng câu trả lời bản tắt, hai đợt chấm cho 78,8 và 81,2). Model suy nghĩ bằng tiếng Anh, trung bình 476 token (tối đa 1871), nên chậm gấp khoảng 3,5 lần: 25,7 giây/câu trên Metal, khoảng 95 giây/câu trên CPU 2 luồng. → **Giữ `enable_thinking: false`**; không chạy bộ test.
+   - **Chọn cho production:** Qwen3-4B Q4 (`configs/production.yaml`: `provider: llamacpp`, `device: cpu`, `n_threads: 2`, prompt bản 2). Truy xuất vẫn là `finetuned_hybrid`.
+
+**Đầu ra:** `results/*.json`, `results/summary.md`, `results/answers/*.csv` (gitignored), phân tích lỗi ở trên, `configs/production.yaml` đã cập nhật.
+
+**Tiêu chí hoàn thành:** có bảng so sánh đầy đủ và kết luận cấu hình dùng để triển khai. ✅ (chờ chủ dự án soát điểm chấm; nếu sửa nhiều, cập nhật bảng ở bước 5)
 
 ---
 

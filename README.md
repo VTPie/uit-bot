@@ -113,6 +113,8 @@ uit-bot/
 │   ├── baseline_hybrid_equal.yaml  C2. Hybrid, model gốc, trọng số [0.5, 0.5]
 │   ├── finetuned_vector.yaml     D. Vector, model fine-tune
 │   ├── finetuned_hybrid.yaml     E. Hybrid, model fine-tune
+│   ├── finetuned_hybrid_p2.yaml  E2. Như E, prompt bản 2
+│   ├── finetuned_hybrid_q4b.yaml E3. Như E2, LLM Qwen3-4B 4-bit (llama.cpp)
 │   └── production.yaml           Cấu hình chạy trên HF Space
 ├── results/
 │   ├── <tên config>.json         Chỉ số của từng cấu hình
@@ -134,5 +136,5 @@ uit-bot/
 | `phongvt/uit-bot` | Space | Ứng dụng Gradio: `app.py`, code serving, config, `requirements.txt` |
 
 - Thứ tự đẩy lên: model, rồi build index bằng model đó và đẩy dataset, cuối cùng là Space.
-- LLM (`Qwen/Qwen3-1.7B`) chạy ngay trong Space nên không cần API key. `HF_TOKEN` (khi repo model / dataset để private) đặt trong **Secrets** của Space, không đưa vào code.
+- LLM (`Qwen/Qwen3-4B` lượng tử 4-bit, GGUF, chạy bằng llama.cpp; chọn ở Giai đoạn 6) chạy ngay trong Space nên không cần API key. `HF_TOKEN` (khi repo model / dataset để private) đặt trong **Secrets** của Space, không đưa vào code.
 - Không đẩy lên Hub: file `.env`, PDF gốc, checkpoint trung gian, bộ test.

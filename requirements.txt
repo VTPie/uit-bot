@@ -20,6 +20,10 @@ sentence-transformers>=6.3,<7
 datasets>=5.2,<6
 accelerate>=1.16,<2
 
+# --- LLM lượng tử hóa (GGUF) ---
+# Mac (GPU Metal): CMAKE_ARGS="-DGGML_METAL=on" uv pip install llama-cpp-python
+llama-cpp-python>=0.3.38,<0.4      # provider: llamacpp (src/rag.py), vd. Qwen3-4B Q4_K_M
+
 # --- Giao diện / triển khai ---
 gradio>=6.33,<7
 huggingface-hub>=2.7,<3
