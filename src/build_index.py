@@ -56,7 +56,7 @@ def build_vector(chunks: list[dict], ecfg: dict, out: Path) -> dict:
     )
     return {
         "model": ecfg["model"],
-        "revision": model_revision(ecfg["model"]),
+        "revision": ecfg.get("revision") or model_revision(ecfg["model"]),
         "dim": int(vecs.shape[1]),
         "max_seq_length": int(max_len),
         "normalize": True,

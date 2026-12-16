@@ -3,6 +3,7 @@
 name: production
 embedding:
   model: phongvt/uit-embedding-ft
+  max_seq_length: 8192        # xem configs/finetuned_hybrid.yaml
   query_prefix: ""
   device: cpu                 # Space free chỉ có CPU
 index_dir: artifacts/index/finetuned

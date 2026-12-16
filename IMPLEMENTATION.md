@@ -396,33 +396,64 @@ Hit@5 theo loại câu:
 
 ---
 
-## Giai đoạn 5: Fine-tune embedding
+## Giai đoạn 5: Fine-tune embedding ✅ (16/12/2026)
+
+**Chạy**
+```bash
+python -m src.gen_train configs/gen_train.yaml      # raw/*.jsonl → train.jsonl, val.jsonl, stats.json, review_sample.csv
+zip -j data/train/uit_train_data.zip data/train/train.jsonl data/train/val.jsonl data/chunks.jsonl
+# → mở notebooks/finetune_embedding.ipynb trên Google Colab (GPU T4), Run all, chọn file zip; model được push lên Hub
+```
 
 **Công việc**
-1. **Sinh câu hỏi** (`src/gen_train.py`, ghi ra `data/train/train.jsonl` và `data/train/val.jsonl`): với mỗi chunk, nhờ LLM sinh 5–10 câu hỏi theo nhiều phong cách (trang trọng, văn nói, viết tắt, không dấu, tình huống). Qwen3-1.7B có thể sinh câu hỏi kém đa dạng; nếu vậy, chạy bước này trên Colab / Kaggle với model Qwen lớn hơn. Nếu dùng API bên ngoài, đọc điều khoản sử dụng trước khi dùng output để train.
-2. **Lọc:** bỏ câu trùng, bỏ câu chép gần nguyên văn chunk, soát ngẫu nhiên khoảng 10%.
-3. **Hard negatives:** dùng model gốc tìm top-k, chọn các chunk xếp hạng cao nhưng sai (`sentence_transformers.util.mine_hard_negatives`). Loại các false negative (chunk cũng chứa câu trả lời). Ưu tiên negative từ các văn bản dễ nhầm với nhau: KLTN và ĐATN; Tài năng, Tiên tiến và Song ngành.
-4. **Chia tập** theo chunk: train / val. Bộ test của giai đoạn 4 để riêng hoàn toàn.
-5. **Train** trên Colab / Kaggle bằng `notebooks/finetune_embedding.ipynb`. Notebook gồm 6 phần: cài đặt, tải dữ liệu, đo baseline, train, đánh giá, lưu model. Tham số gợi ý:
+1. ✅ **Sinh câu hỏi:** theo lựa chọn của chủ dự án, **Claude soạn** (5 agent, mỗi agent một nhóm văn bản) thay cho LLM chạy bằng code, ghi vào `data/train/raw/claude_G1..G5.jsonl` (mỗi dòng `chunk_id`, `question`, `type`). 1.075 câu, phủ đủ 223 chunk: chunk nội dung 6 câu (văn bản 16, 27: 8 câu), chunk `_qd` / sơ đồ 3 câu, biểu mẫu 2–3 câu. Loại câu: trang_trong, van_noi, viet_tat_khong_dau, tinh_huong (tỷ lệ gần 1 : 2 : 1 : 2 mỗi chunk). Câu về văn bản riêng của một chương trình (CTTN, CTTT, song ngành, ĐATN tại doanh nghiệp) luôn nêu chương trình, để model không học gắn câu hỏi chung vào quy định riêng. Người soạn **không được đọc** `data/eval/`, `results/`, `data/smoke_questions.txt`.
+2. ✅ **Lọc** (`src/gen_train.py`, tham số trong `configs/gen_train.yaml`): câu < 3 âm tiết, câu trùng, câu chép gần nguyên văn chunk (> 60% cụm 4 âm tiết có trong chunk: bỏ 3 câu), câu quá giống một câu test (cosine theo model gốc > 0,92 hoặc Jaccard âm tiết không dấu > 0,7: bỏ 3 câu). Còn 1.069 câu. `review_sample.csv`: 98 câu ngẫu nhiên (10% train) để soát tay, có cột `ok` để đánh dấu.
+3. ✅ **Hard negative** (tự viết thay cho `mine_hard_negatives` để loại false negative theo cấu trúc văn bản): chunk xếp hạng cao nhất trong top 30 của model gốc, trừ chunk giống hệt chunk đúng, chunk cùng mục hoặc mục cha / con (vd. Điều 20 và sơ đồ tóm tắt của Điều 20), chunk gần trùng nội dung (cosine giữa hai chunk > 0,85: 24 cặp, vd. quy trình nộp KLTN ở văn bản 6 và 19, Điều 7 của ĐATN và ĐATN doanh nghiệp), và chunk có điểm > 95% điểm chunk đúng. Không còn ứng viên thì lấy chunk cao nhất thuộc văn bản khác (114/981 câu). 548/981 negative cùng văn bản với chunk đúng (vd. KLTN Điều 15 ↔ Điều 12, ĐATN ↔ ĐATN doanh nghiệp).
+4. ✅ **Chia tập theo chunk:** val = 18 chunk nội dung (khoảng 10% mỗi văn bản có từ 5 chunk, seed 42), 88 câu; train = 205 chunk, 981 bộ ba (anchor, positive, negative). Hai chunk giống hệt nhau luôn cùng một bên. Bộ test Giai đoạn 4 tách hẳn: không đưa vào train / val, không tải lên Colab.
+5. ✅ **Train trên Google Colab** (T4 miễn phí) bằng `notebooks/finetune_embedding.ipynb`: cài đặt, kiểm tra GPU → cấu hình → kiểm tra token `HF_TOKEN` (secret của Colab, quyền write) và tạo repo trước khi train → tải zip → baseline trên val → train → đánh giá lại → push lên Hub. Tham số: `CachedMultipleNegativesRankingLoss` (mini batch 4), 2 epoch, lr 2e-5, batch 32, warmup 10%, `max_seq_length` 512 khi train, gradient checkpointing, `NO_DUPLICATES`, giữ epoch có MRR@10 val tốt nhất, fp16. Base model ghim revision `dea33aa…` như index base.
+   - Sự cố đã sửa trong notebook: hết bộ nhớ T4 với mini batch 8 và không checkpointing (đã bật gradient checkpointing, mini batch 4); `push_to_hub` báo 409 vì repo đã tạo ở bước kiểm tra (đổi sang `upload_folder`); model lưu ra mang `max_seq_length` 512 của lúc train (notebook giờ trả về 8192 trước khi lưu; bản đã push được xử lý bằng `max_seq_length: 8192` trong config).
+   - Tập val (88 câu, 18 chunk không dùng để train):
 
-   | Tham số | Giá trị gợi ý |
-   |---|---|
-   | Loss | `MultipleNegativesRankingLoss` (dùng bản `Cached…` nếu thiếu VRAM) |
-   | Epoch | 1–3 |
-   | Learning rate | 1e-5 – 3e-5 |
-   | Batch size | 16–64 |
-   | Warmup | 10% |
-   | `max_seq_length` | 512 |
-   | Batch sampler | `NO_DUPLICATES` |
-   | Evaluator | `InformationRetrievalEvaluator` trên tập val |
+     | | Hit@1 | Hit@3 | Hit@5 | MRR@10 | nDCG@10 |
+     |---|---|---|---|---|---|
+     | Model gốc | 54,5 | 76,1 | 85,2 | 67,0 | 72,1 |
+     | Fine-tune | 59,1 | 86,4 | 92,0 | 72,7 | 78,1 |
 
-6. **Đánh giá** trên bộ test, so sánh theo từng loại câu hỏi. Kiểm tra câu hỏi trang trọng không bị kém đi.
-7. Nếu chưa đạt: xem lại chất lượng dữ liệu (bước 1–3) trước khi chỉnh hyperparameter.
-8. Push model lên Hugging Face Hub (`phongvt/uit-embedding-ft`) kèm model card.
+6. ✅ **Model trên Hub:** `phongvt/uit-embedding-ft`, commit `1ca88a6a…` (ghim trong `configs/finetuned_*.yaml`), gồm model card tự sinh và `uit_training_info.json`. Model card có vài ví dụ dữ liệu train, không có câu nào của val hay bộ test. **Repo để public** theo quyết định của chủ dự án (16/12/2026): không cần token để tải model (thuận tiện cho Space ở Giai đoạn 7).
+7. ✅ **Đánh giá trên bộ test (trên máy):**
+   ```bash
+   python -m src.build_index configs/finetuned_hybrid.yaml    # → artifacts/index/finetuned/
+   python -m src.evaluate configs/finetuned_vector.yaml
+   python -m src.evaluate configs/finetuned_hybrid.yaml
+   python -m src.evaluate --summary
+   ```
 
-**Đầu ra:** `data/train/train.jsonl`, `data/train/val.jsonl`, notebook đã chạy, model trên Hub.
+   | Cấu hình | Hit@1 | Hit@3 | Hit@5 | Recall@3 | Recall@5 | MRR@10 | Câu trượt top 5 |
+   |---|---|---|---|---|---|---|---|
+   | baseline_vector | 51,8 | 81,5 | 83,3 | 77,9 | 81,5 | 66,8 | 18 |
+   | baseline_hybrid_equal | 61,1 | 84,3 | 89,8 | 82,1 | 88,6 | 73,1 | 11 |
+   | **finetuned_vector** | **78,7** | **92,6** | **93,5** | 90,9 | **92,6** | **85,1** | **7** |
+   | finetuned_hybrid [0.5, 0.5] | 72,2 | 87,0 | 92,6 | 85,3 | 92,3 | 81,7 | 8 |
 
-**Tiêu chí hoàn thành:** model fine-tune có Recall@3 và MRR trên bộ test cao hơn model gốc, đặc biệt ở nhóm câu hỏi văn nói và viết tắt.
+   Recall@3 / MRR@10 theo loại câu:
+
+   | Loại | baseline_vector | baseline_hybrid_equal | finetuned_vector | finetuned_hybrid |
+   |---|---|---|---|---|
+   | trang_trong (23) | 92,0 / 79,9 | 83,3 / 74,3 | **96,4 / 93,5** | 87,7 / 82,0 |
+   | van_noi (37) | 83,8 / 70,7 | 83,8 / 71,6 | **94,6 / 91,1** | 83,8 / 82,5 |
+   | tinh_huong (29) | 94,8 / 81,6 | 93,1 / 86,2 | **100 / 94,2** | 94,8 / 92,2 |
+   | viet_tat_khong_dau (19) | 23,7 / 20,7 | 60,5 / 54,3 | 63,2 / 49,1 | **71,0 / 63,6** |
+
+   - Câu trang trọng **không kém đi** (tăng ở cả vector và hybrid).
+   - Sau fine-tune, **vector một mình tốt hơn hybrid** ở mọi loại câu trừ không dấu / viết tắt: BM25 nay kéo chunk sai lên trên. Câu không dấu vẫn là điểm yếu của vector (6/7 câu vector trượt là loại này), nơi BM25 (bỏ dấu khi tách từ) còn giúp.
+   - 7 câu `finetuned_vector` trượt: 6 câu không dấu có viết tắt (vd. "dtb 2 hk lien ke chenh nhau bao nhieu thi bi canh bao", "sv tien tien muon dk lam kltn") và 1 câu văn nói ("sửa bài hoài ko được thầy duyệt").
+   - Chọn cấu hình (vector, hay hybrid với trọng số nghiêng về vector) để ở Giai đoạn 6. Không nên dò trọng số trên chính bộ test đã đóng băng; nếu dò, dùng tập val của Giai đoạn 5.
+
+**Lưu ý:** mức tăng trên bộ test (MRR@10 vector +18,3 điểm) lớn hơn nhiều so với trên val (+5,7). Dữ liệu train và bộ test đều do Claude soạn (khác agent, người soạn train không thấy bộ test, câu quá giống câu test đã bị lọc), nhưng cùng một "tác giả" nên phong cách gần nhau. Mức tăng trên bộ test có thể cao hơn mức tăng với câu hỏi thật của sinh viên.
+
+**Đầu ra:** `data/train/raw/`, `data/train/train.jsonl`, `data/train/val.jsonl`, `data/train/stats.json`, `data/train/review_sample.csv`, `configs/gen_train.yaml`, `src/gen_train.py`, `notebooks/finetune_embedding.ipynb`, model đã fine-tune.
+
+**Tiêu chí hoàn thành:** model fine-tune có Recall@3 và MRR trên bộ test cao hơn model gốc, đặc biệt ở nhóm câu hỏi văn nói và viết tắt. ✅ (văn nói Recall@3 83,8 → 94,6, MRR 70,7 → 91,1; viết tắt Recall@3 23,7 → 63,2 với vector, 71,0 với hybrid)
 
 ---
 

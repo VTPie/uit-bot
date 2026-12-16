@@ -1,0 +1,88 @@
+{"question": "Khi phát hiện đề thi có sai sót, cán bộ coi thi phải làm gì?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d10"], "type": "trang_trong"}
+{"question": "nếu đề bị lộ thì sao ạ, có bị hủy kết quả ko?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d10"], "type": "van_noi"}
+{"question": "đề sai mấy câu thì ai quyết cách xử lý vậy mn?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d10"], "type": "van_noi"}
+{"question": "de thi sai sot nang thi co phai bao hieu truong ko?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d10"], "type": "viet_tat_khong_dau"}
+{"question": "Nếu đề thi bị rò rỉ ra ngoài, ai sẽ điều tra xem người nào làm lộ?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d10"], "type": "tinh_huong"}
+{"question": "Thi được 60 phút mới phát hiện một câu trong đề sai, cách xử lý có phụ thuộc vào thời điểm phát hiện không?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d10"], "type": "tinh_huong"}
+{"question": "Quy trình chuẩn bị kỳ thi cần những thông tin đầu vào nào?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d11_p1"], "type": "trang_trong"}
+{"question": "mốc t1 với t2 trong quy trình chuẩn bị thi là gì vậy ạ?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d11_p1"], "type": "van_noi"}
+{"question": "dau ra cua quy trinh chuan bi thi gom nhung gi?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d11_p1"], "type": "viet_tat_khong_dau"}
+{"question": "Em thấy quy trình chuẩn bị thi tính thời hạn theo ngày, vậy có tính cả thứ bảy, chủ nhật không?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d11_p1"], "type": "tinh_huong"}
+{"question": "Sau khi bàn giao, túi bài thi được niêm phong và ký xác nhận bởi ai?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d12_k11-k13"], "type": "trang_trong"}
+{"question": "thi trắc nghiệm sao 2 bạn ngồi cạnh nhau ko trùng mã đề vậy ạ?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d12_k11-k13"], "type": "van_noi"}
+{"question": "giám thị có check mã đề mình tô trên phiếu ko mn?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d12_k11-k13"], "type": "van_noi"}
+{"question": "thi tren may phong may cbct phai kiem tra gi?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d12_k11-k13"], "type": "viet_tat_khong_dau"}
+{"question": "Em coi thi trắc nghiệm, cuối buổi còn thừa phiếu trả lời chưa dùng thì xử lý thế nào?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d12_k11-k13"], "type": "tinh_huong"}
+{"question": "Thi trên máy tính mà hai bạn ngồi sát nhau, giám thị có trách nhiệm giãn khoảng cách không?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d12_k11-k13"], "type": "tinh_huong"}
+{"question": "Thời hạn nhập điểm thi giữa kỳ và cuối kỳ là bao lâu?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d16_k1-b3"], "type": "trang_trong"}
+{"question": "chấm chéo là sao vậy mn, môn nào mới phải chấm chéo ạ?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d16_k1-b3"], "type": "van_noi"}
+{"question": "điểm quá trình với thực hành thì hạn nhập tới khi nào ạ?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d16_k1-b3"], "type": "van_noi"}
+{"question": "gv nhap diem o link nao?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d16_k1-b3"], "type": "viet_tat_khong_dau"}
+{"question": "Thầy em nhập điểm xong, quá hạn thầy sửa lại gần một nửa số điểm thì có bị tính là trễ không?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d16_k1-b3"], "type": "tinh_huong"}
+{"question": "Môn thực tập doanh nghiệp của em không có lịch thi, vậy điểm được nhập như thế nào?", "gold_chunk_ids": ["7-quy-dinh-ve-thi-tap-trung_d16_k1-b3"], "type": "tinh_huong"}
+{"question": "trong quy định CTTN thấy ghi VPCTĐB với ĐVCM là viết tắt của gì vậy mn", "gold_chunk_ids": ["4-quy-dinh-ve-he-tai-nang_pt1"], "type": "van_noi"}
+{"question": "BDH voi CVHT trong van ban he tai nang la viet tat cua gi", "gold_chunk_ids": ["4-quy-dinh-ve-he-tai-nang_pt1"], "type": "viet_tat_khong_dau"}
+{"question": "Trong quy định chương trình tài năng, ký hiệu NCKH và CBGD được hiểu là gì?", "gold_chunk_ids": ["4-quy-dinh-ve-he-tai-nang_pt1"], "type": "trang_trong"}
+{"question": "Những cuộc thi học thuật nào được xếp Rank A trong quy định Chương trình Tài năng?", "gold_chunk_ids": ["4-quy-dinh-ve-he-tai-nang_plii_s2_a"], "type": "trang_trong"}
+{"question": "Codeforces có được tính là cuộc thi rank A bên lớp tài năng ko mn", "gold_chunk_ids": ["4-quy-dinh-ve-he-tai-nang_plii_s2_a"], "type": "van_noi"}
+{"question": "tìm ra lỗi bảo mật được đưa vào danh sách CVE thì sv tài năng có tính như cuộc thi hạng A ko ạ", "gold_chunk_ids": ["4-quy-dinh-ve-he-tai-nang_plii_s2_a"], "type": "van_noi"}
+{"question": "olympic tin hoc sv khoi sieu cup cttn xep rank may", "gold_chunk_ids": ["4-quy-dinh-ve-he-tai-nang_plii_s2_a"], "type": "viet_tat_khong_dau"}
+{"question": "Em học hệ tài năng ngành thiết kế vi mạch, có cuộc thi quốc tế nào về chip được xếp hạng cao nhất không?", "gold_chunk_ids": ["4-quy-dinh-ve-he-tai-nang_plii_s2_a"], "type": "tinh_huong"}
+{"question": "Đội em đạt giải cuộc thi AI Challenge của TP.HCM, ở lớp tài năng cuộc thi này được xếp hạng mấy?", "gold_chunk_ids": ["4-quy-dinh-ve-he-tai-nang_plii_s2_a"], "type": "tinh_huong"}
+{"question": "Học phí của Chương trình Tiên tiến có thay đổi trong suốt khóa học không?", "gold_chunk_ids": ["20-quy-dinh-ve-he-tien-tien_d15"], "type": "trang_trong"}
+{"question": "học phí lớp tiên tiến đã gồm tiền học tiếng anh chưa vậy mn", "gold_chunk_ids": ["20-quy-dinh-ve-he-tien-tien_d15"], "type": "van_noi"}
+{"question": "don gia tin chi hoc lai cttt ai quy dinh", "gold_chunk_ids": ["20-quy-dinh-ve-he-tien-tien_d15"], "type": "viet_tat_khong_dau"}
+{"question": "Em học lớp tiên tiến bị rớt một môn phải học lại, tiền học lại có nằm trong học phí trọn khóa không?", "gold_chunk_ids": ["20-quy-dinh-ve-he-tien-tien_d15"], "type": "tinh_huong"}
+{"question": "ai co quyen dieu chinh bo sung quy dinh cttt", "gold_chunk_ids": ["20-quy-dinh-ve-he-tien-tien_c4"], "type": "viet_tat_khong_dau"}
+{"question": "Môn học ngoại ngữ chuyên môn (NNCM) trong chương trình đào tạo được hiểu là gì?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d4_k3-k6"], "type": "trang_trong"}
+{"question": "Muốn đăng ký PET02 thì phải qua môn nào trước vậy mn?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d4_k3-k6"], "type": "van_noi"}
+{"question": "Hệ chuẩn thì được chọn học anh văn theo những lộ trình nào ạ, có được học IELTS 1 rồi lên PET02 ko?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d4_k3-k6"], "type": "van_noi"}
+{"question": "sv cttt hoc tieng anh theo lo trinh nao, iel03 iel04 iel05 hoc theo thu tu sao", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d4_k3-k6"], "type": "viet_tat_khong_dau"}
+{"question": "Em học chương trình dạy bằng tiếng Anh nhưng rớt IELTS 4, vậy em có được đăng ký học IELTS 5 luôn không?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d4_k3-k6"], "type": "tinh_huong"}
+{"question": "Chương trình của em không có trong bảng các môn tiếng Anh của quy định, vậy việc học ngoại ngữ của em sẽ theo căn cứ nào?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d4_k3-k6"], "type": "tinh_huong"}
+{"question": "Sinh viên chương trình chuẩn phải đạt môn tiếng Anh nào sau hai học kỳ chính đầu tiên?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d11_s1-s2"], "type": "trang_trong"}
+{"question": "Hệ chuẩn mà tới năm hai chưa qua PET02 thì bị giới hạn đăng ký môn ko mn?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d11_s1-s2"], "type": "van_noi"}
+{"question": "Học chương trình dạy bằng tiếng Anh thì sau bao lâu phải có chuẩn đầu ra tiếng Anh vậy ạ?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d11_s1-s2"], "type": "van_noi"}
+{"question": "sv cta sau 3 hk chinh phai qua mon iel nao", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d11_s1-s2"], "type": "viet_tat_khong_dau"}
+{"question": "Em học hệ tài năng, hết năm nhất vẫn chưa qua môn tiếng Anh đầu tiên, học kỳ tới em được đăng ký tối đa bao nhiêu tín chỉ?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d11_s1-s2"], "type": "tinh_huong"}
+{"question": "Mình học chương trình CTA, hết hai học kỳ chính mà rớt IELTS 4, vậy việc đăng ký môn học lại hay cải thiện có bị tính vào giới hạn tín chỉ không?", "gold_chunk_ids": ["5-quy-dinh-ve-ngoai-ngu_d11_s1-s2"], "type": "tinh_huong"}
+{"question": "Theo quy định song ngành, thế nào là sinh viên học cùng lúc hai ngành?", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_d2"], "type": "trang_trong"}
+{"question": "Trong quy chế học 2 ngành, ngành thứ nhất với ngành thứ hai được hiểu là sao vậy mn?", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_d2"], "type": "van_noi"}
+{"question": "Học song ngành xong là được nhận 2 cái bằng tốt nghiệp luôn hả mọi người?", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_d2"], "type": "van_noi"}
+{"question": "trong qd song nganh p.dl&cntt, p.ttpc&dbcl, vp.cctdb la viet tat cua phong nao", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_d2"], "type": "viet_tat_khong_dau"}
+{"question": "Em đọc quy định học ngành thứ hai thấy ghi P.KHTC với ĐKHP mà không hiểu, mấy chữ viết tắt đó nghĩa là gì?", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_d2"], "type": "tinh_huong"}
+{"question": "Trong quy trình đăng ký học song ngành, mốc t1 được hiểu là thời điểm nào?", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_pl1_s2_p1"], "type": "trang_trong"}
+{"question": "Nộp đơn xin học ngành thứ 2 thì nộp cho phòng nào vậy mn?", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_pl1_s2_p1"], "type": "van_noi"}
+{"question": "Một năm có mấy đợt xét tốt nghiệp cho sv học 2 ngành vậy ạ?", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_pl1_s2_p1"], "type": "van_noi"}
+{"question": "quy dinh hoc song nganh dc thong bao tren cong thong tin nao", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_pl1_s2_p1"], "type": "viet_tat_khong_dau"}
+{"question": "Em là sinh viên trường khác thuộc ĐHQG, muốn đăng ký học ngành thứ hai ở UIT thì ngoài đơn cần nộp thêm giấy tờ gì?", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_pl1_s2_p1"], "type": "tinh_huong"}
+{"question": "Em nộp đơn xin học song ngành rồi, sau bao lâu thì phòng đào tạo kiểm tra điều kiện và nếu không đủ thì em được báo qua kênh nào?", "gold_chunk_ids": ["28-quy-dinh-ve-dao-tao-song-nganh_pl1_s2_p1"], "type": "tinh_huong"}
+{"question": "Đề tài khóa luận tốt nghiệp có thể do những ai đề xuất?", "gold_chunk_ids": ["6-quy-dinh-ve-kltn_d5"], "type": "trang_trong"}
+{"question": "danh sách đề tài khóa luận là ai duyệt rồi đưa ra cho tụi mình chọn vậy ạ", "gold_chunk_ids": ["6-quy-dinh-ve-kltn_d5"], "type": "van_noi"}
+{"question": "thuyết minh đề tài khóa luận cần ai ký xác nhận rồi gửi đi đâu vậy mn", "gold_chunk_ids": ["6-quy-dinh-ve-kltn_d5"], "type": "van_noi"}
+{"question": "hd danh gia thuyet minh de tai kltn xet nhung tieu chi gi", "gold_chunk_ids": ["6-quy-dinh-ve-kltn_d5"], "type": "viet_tat_khong_dau"}
+{"question": "Công ty em đang thực tập muốn em làm khóa luận về sản phẩm của họ, đề tài do doanh nghiệp đưa ra như vậy có được chấp nhận không?", "gold_chunk_ids": ["6-quy-dinh-ve-kltn_d5"], "type": "tinh_huong"}
+{"question": "Nhóm em hai người làm chung một đề tài khóa luận, có cần ghi rõ ai phụ trách phần nào không hay chỉ cần làm chung?", "gold_chunk_ids": ["6-quy-dinh-ve-kltn_d5"], "type": "tinh_huong"}
+{"question": "Quy trình báo cáo giữa kỳ, gia hạn và nộp báo cáo khóa luận trong phụ lục được áp dụng từ học kỳ nào?", "gold_chunk_ids": ["6-quy-dinh-ve-kltn_phuluc1_mi-mii"], "type": "trang_trong"}
+{"question": "phụ lục quy trình khóa luận mấy cái t+7 t+14 là tính theo ngày hay tuần vậy ạ", "gold_chunk_ids": ["6-quy-dinh-ve-kltn_phuluc1_mi-mii"], "type": "van_noi"}
+{"question": "quy trinh gia han, nop bao cao kltn ap dung cho nhung don vi nao, nham muc dich gi", "gold_chunk_ids": ["6-quy-dinh-ve-kltn_phuluc1_mi-mii"], "type": "viet_tat_khong_dau"}
+{"question": "thầy cô hướng dẫn đồ án tn có dc trả thù lao ko, theo quy định gì ạ", "gold_chunk_ids": ["36-quy-dinh-ve-datn_d10"], "type": "van_noi"}
+{"question": "thu lao hd danh gia datn chi theo quy che nao", "gold_chunk_ids": ["36-quy-dinh-ve-datn_d10"], "type": "viet_tat_khong_dau"}
+{"question": "Trong quy định đồ án tốt nghiệp tại doanh nghiệp, đơn vị chuyên môn được hiểu là đơn vị nào?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d2"], "type": "trang_trong"}
+{"question": "Người đồng hướng dẫn khi làm đồ án ở công ty là ai vậy, bên trường hay bên cty cử ạ?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d2"], "type": "van_noi"}
+{"question": "GVHD với người kèm ở công ty khác nhau sao mn, ai phân công GVHD vậy?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d2"], "type": "van_noi"}
+{"question": "vpcctdb va pdtdh trong quy dinh datn doanh nghiep la viet tat cua gi", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d2"], "type": "viet_tat_khong_dau"}
+{"question": "Em đọc quy định đồ án tốt nghiệp ở công ty thấy ghi ĐVCM mà không hiểu, có phải là bộ môn em đang học không hay là khoa?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d2"], "type": "tinh_huong"}
+{"question": "Anh trưởng nhóm ở công ty em được giao kèm em làm đồ án, vậy anh ấy đóng vai trò gì theo quy định của trường?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d2"], "type": "tinh_huong"}
+{"question": "Hồ sơ báo cáo đồ án tốt nghiệp tại doanh nghiệp được lưu trữ ở đâu và trong bao lâu?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d9"], "type": "trang_trong"}
+{"question": "Sau buổi bảo vệ đồ án ở cty thì ai giữ biên bản hội đồng vậy mn?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d9"], "type": "van_noi"}
+{"question": "Khoa gửi điểm đồ án doanh nghiệp lên phòng đào tạo trong vòng mấy ngày sau bảo vệ ạ?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d9"], "type": "van_noi"}
+{"question": "sv ko hoan thanh datn dn co duoc dua vao danh sach tong hop diem ko", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d9"], "type": "viet_tat_khong_dau"}
+{"question": "Em bảo vệ đồ án tốt nghiệp ở công ty xong được hai tuần mà chưa thấy điểm cập nhật, theo quy định thì khoa phải chuyển điểm trong thời hạn bao lâu?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d9"], "type": "tinh_huong"}
+{"question": "Em xin gia hạn đồ án doanh nghiệp, vậy đề nghị gia hạn của em được khoa tổng hợp và gửi cho đơn vị nào?", "gold_chunk_ids": ["29-quy-dinh-ve-datn-doanh-nghiep_d9"], "type": "tinh_huong"}
+{"question": "Kinh phí hỗ trợ công bố khoa học cho người học được lấy từ những nguồn nào?", "gold_chunk_ids": ["17-quy-dinh-ve-ho-tro-cbkh_d2"], "type": "trang_trong"}
+{"question": "Tiền thưởng đăng bài báo cho sv là trường tự bỏ ra hay có nguồn khác nữa ạ?", "gold_chunk_ids": ["17-quy-dinh-ve-ho-tro-cbkh_d2"], "type": "van_noi"}
+{"question": "Nhà nước có cấp tiền cho vụ hỗ trợ sv đăng bài nghiên cứu ko mn?", "gold_chunk_ids": ["17-quy-dinh-ve-ho-tro-cbkh_d2"], "type": "van_noi"}
+{"question": "quy ho tro nckh cua truong co phai la nguon chi ho tro bai bao cho sv ko", "gold_chunk_ids": ["17-quy-dinh-ve-ho-tro-cbkh_d2"], "type": "viet_tat_khong_dau"}
+{"question": "Một công ty nước ngoài muốn tài trợ cho sinh viên UIT công bố bài báo, khoản tài trợ đó có được đưa vào nguồn kinh phí hỗ trợ của trường không?", "gold_chunk_ids": ["17-quy-dinh-ve-ho-tro-cbkh_d2"], "type": "tinh_huong"}
+{"question": "Em nghe nói tiền hỗ trợ bài báo có thể huy động từ nhiều nơi, ngoài ngân sách và quỹ trường thì còn nguồn nào được phép?", "gold_chunk_ids": ["17-quy-dinh-ve-ho-tro-cbkh_d2"], "type": "tinh_huong"}

@@ -1,0 +1,28 @@
+# Giai đoạn 5: chuẩn bị dữ liệu fine-tune embedding (src/gen_train.py)
+name: gen_train
+chunks: data/chunks.jsonl
+raw_dir: data/train/raw          # câu hỏi thô: *.jsonl, mỗi dòng {chunk_id, question, type}
+test: data/eval/test.jsonl       # chỉ dùng để lọc câu train quá giống câu test (không đưa vào train)
+out_dir: data/train
+
+embedding:                       # model gốc: dùng để lọc câu giống câu test và đào hard negative
+  model: AITeamVN/Vietnamese_Embedding
+  device: mps
+  batch_size: 8
+
+filter:
+  min_words: 3                   # bỏ câu quá ngắn
+  copy_ngram: 4                  # câu chép gần nguyên văn chunk: tỷ lệ cụm 4 âm tiết của câu có trong chunk
+  copy_max: 0.6                  #   vượt ngưỡng này thì bỏ
+  test_cosine_max: 0.92          # bỏ câu train có cosine với một câu test vượt ngưỡng (chống rò rỉ)
+  test_jaccard_max: 0.7          # hoặc trùng từ (Jaccard trên âm tiết, không dấu) vượt ngưỡng
+
+split:
+  val_ratio: 0.1                 # tỷ lệ chunk đưa vào val (chia theo chunk, chia đều theo văn bản)
+  seed: 42
+
+hard_negative:
+  top_k: 30                      # tìm negative trong top 30 chunk của model gốc
+  relative_margin: 0.05          # điểm negative phải ≤ 95% điểm positive (tránh false negative)
+  chunk_cosine_max: 0.85         # hai chunk có cosine > 0.85 coi là gần trùng nội dung (vd. quy trình nộp KLTN ở văn bản 6 và 19): không làm negative cho nhau
+  num_negatives: 1

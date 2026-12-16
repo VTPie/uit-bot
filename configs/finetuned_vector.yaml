@@ -2,6 +2,8 @@
 name: finetuned_vector
 embedding:
   model: phongvt/uit-embedding-ft
+  revision: 1ca88a6a3847be09c51f3c07146e8be466d63cce   # bản push từ Colab ngày 16/12/2026 (val MRR@10 0,727)
+  max_seq_length: 8192        # model lưu từ Colab mang max 512 (độ dài lúc train); index dùng 8192 như model gốc để chunk dài không bị cắt
   query_prefix: ""
   device: mps
 index_dir: artifacts/index/finetuned

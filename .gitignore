@@ -11,6 +11,9 @@ data/eval/
 results/errors/
 results/answers/
 
+# File zip dữ liệu train để tải lên Colab / Kaggle (tạo lại được)
+data/train/*.zip
+
 # Chỉ mục build ra được (đẩy lên HF dataset repo, không commit)
 artifacts/
 

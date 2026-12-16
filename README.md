@@ -81,7 +81,7 @@ uit-bot/
 │   ├── processed/                Markdown đã soát tay, có YAML metadata
 │   ├── chunks.jsonl              Các đoạn văn bản + metadata
 │   ├── smoke_questions.txt       20 câu hỏi chạy thử bằng tay (không phải bộ test)
-│   ├── train/                    train.jsonl, val.jsonl (fine-tune embedding)
+│   ├── train/                    raw/ (câu hỏi thô) → train.jsonl, val.jsonl, stats.json, review_sample.csv
 │   └── eval/                     test.csv (soạn / sửa) → test.jsonl (bộ test, không commit)
 ├── artifacts/
 │   └── index/
@@ -96,16 +96,17 @@ uit-bot/
 │   ├── retriever.py              Vector / BM25 / hybrid (dùng chung cho app và evaluate)
 │   ├── prompts.py                Prompt cho LLM
 │   ├── rag.py                    Chain LangChain
-│   ├── gen_train.py              Sinh dữ liệu fine-tune → data/train/
+│   ├── gen_train.py              Lọc câu hỏi, đào hard negative, chia train/val → data/train/
 │   ├── label.py                  Tra chunk_id để gắn nhãn bộ test
 │   ├── testset.py                Kiểm tra data/eval/test.csv → test.jsonl
 │   └── evaluate.py               Đánh giá một config → results/
 ├── notebooks/
-│   └── finetune_embedding.ipynb  Fine-tune trên Colab / Kaggle
+│   └── finetune_embedding.ipynb  Fine-tune trên Google Colab, push lên Hub
 ├── configs/                      Mỗi cấu hình thí nghiệm là một file YAML
 │   ├── extract.yaml              Trích xuất PDF (cách xử lý từng file, OCR)
 │   ├── check_processed.yaml      Kiểm tra processed/ (trang trống đã biết, cụm chữ bỏ qua)
 │   ├── chunk.yaml                Chia chunk (max_words, min_words, dòng bỏ qua)
+│   ├── gen_train.yaml            Chuẩn bị dữ liệu fine-tune (ngưỡng lọc, chia tập, hard negative)
 │   ├── baseline_vector.yaml      A. Vector, model gốc
 │   ├── baseline_bm25.yaml        B. BM25
 │   ├── baseline_hybrid.yaml      C. Hybrid, model gốc

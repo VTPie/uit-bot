@@ -1,0 +1,156 @@
+{
+  "raw": 1075,
+  "removed": {
+    "quá ngắn": 0,
+    "trùng nhau": 0,
+    "chép nguyên văn chunk (> 60% cụm 4 âm tiết)": 3,
+    "quá giống câu test (cosine > 0.92 hoặc Jaccard > 0.7)": 3
+  },
+  "max_cosine_to_test": 0.9071,
+  "near_duplicate_chunks": [
+    [
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl1",
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl3"
+    ],
+    [
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl2",
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl4"
+    ],
+    [
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl3",
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl7"
+    ],
+    [
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl3",
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl8"
+    ],
+    [
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl5",
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl7"
+    ],
+    [
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl6",
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl8"
+    ],
+    [
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl7",
+      "17-quy-dinh-ve-ho-tro-cbkh_phuluc1_pl8"
+    ],
+    [
+      "19-quy-trinh-ve-nop-kltn_miv_s2_b1",
+      "6-quy-dinh-ve-kltn_phuluc1_miii_s3_p1"
+    ],
+    [
+      "19-quy-trinh-ve-nop-kltn_miv_s2_b2-b3",
+      "6-quy-dinh-ve-kltn_phuluc1_miii_s3_b3-b5"
+    ],
+    [
+      "20-quy-dinh-ve-he-tien-tien_pt1",
+      "4-quy-dinh-ve-he-tai-nang_pt1"
+    ],
+    [
+      "20-quy-dinh-ve-he-tien-tien_qd",
+      "4-quy-dinh-ve-he-tai-nang_qd"
+    ],
+    [
+      "29-quy-dinh-ve-datn-doanh-nghiep_d10",
+      "36-quy-dinh-ve-datn_d10"
+    ],
+    [
+      "29-quy-dinh-ve-datn-doanh-nghiep_d11",
+      "36-quy-dinh-ve-datn_d11"
+    ],
+    [
+      "29-quy-dinh-ve-datn-doanh-nghiep_d12",
+      "36-quy-dinh-ve-datn_d12"
+    ],
+    [
+      "29-quy-dinh-ve-datn-doanh-nghiep_d7",
+      "36-quy-dinh-ve-datn_d7"
+    ],
+    [
+      "29-quy-dinh-ve-datn-doanh-nghiep_d8",
+      "36-quy-dinh-ve-datn_d8"
+    ],
+    [
+      "29-quy-dinh-ve-datn-doanh-nghiep_phuluc2_miv_s2_b3-b5",
+      "6-quy-dinh-ve-kltn_phuluc1_miii_s3_b3-b5"
+    ],
+    [
+      "29-quy-dinh-ve-datn-doanh-nghiep_qd",
+      "36-quy-dinh-ve-datn_qd"
+    ],
+    [
+      "32-quy-trinh-canh-bao-sv_miv_b3-b5",
+      "32-quy-trinh-canh-bao-sv_mv_b3-b5"
+    ],
+    [
+      "32-quy-trinh-canh-bao-sv_miv_p1",
+      "32-quy-trinh-canh-bao-sv_mv_p1"
+    ],
+    [
+      "4-quy-dinh-ve-he-tai-nang_d9_p1",
+      "4-quy-dinh-ve-he-tai-nang_d9_s2-s4"
+    ],
+    [
+      "5-quy-dinh-ve-ngoai-ngu_d11_s1-s2",
+      "5-quy-dinh-ve-ngoai-ngu_d11_s3-s4"
+    ],
+    [
+      "5-quy-dinh-ve-ngoai-ngu_d17",
+      "5-quy-dinh-ve-ngoai-ngu_d18"
+    ],
+    [
+      "7-quy-dinh-ve-thi-tap-trung_d27",
+      "7-quy-dinh-ve-thi-tap-trung_d3"
+    ]
+  ],
+  "kept": 1069,
+  "train": 981,
+  "val": 88,
+  "train_chunks": 205,
+  "val_chunks": 18,
+  "neg_same_doc": 548,
+  "neg_fallback_other_doc": 114,
+  "train_by_type": {
+    "trang_trong": 200,
+    "van_noi": 325,
+    "viet_tat_khong_dau": 191,
+    "tinh_huong": 265
+  },
+  "val_by_type": {
+    "trang_trong": 16,
+    "van_noi": 29,
+    "viet_tat_khong_dau": 18,
+    "tinh_huong": 25
+  },
+  "config": {
+    "name": "gen_train",
+    "chunks": "data/chunks.jsonl",
+    "raw_dir": "data/train/raw",
+    "test": "data/eval/test.jsonl",
+    "out_dir": "data/train",
+    "embedding": {
+      "model": "AITeamVN/Vietnamese_Embedding",
+      "device": "mps",
+      "batch_size": 8
+    },
+    "filter": {
+      "min_words": 3,
+      "copy_ngram": 4,
+      "copy_max": 0.6,
+      "test_cosine_max": 0.92,
+      "test_jaccard_max": 0.7
+    },
+    "split": {
+      "val_ratio": 0.1,
+      "seed": 42
+    },
+    "hard_negative": {
+      "top_k": 30,
+      "relative_margin": 0.05,
+      "chunk_cosine_max": 0.85,
+      "num_negatives": 1
+    }
+  }
+}
