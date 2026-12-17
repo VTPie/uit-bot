@@ -85,6 +85,26 @@ def import_faiss():
     return faiss
 
 
+# HF Space phần cứng ZeroGPU: GPU chỉ được cấp khi chạy trong hàm có @spaces.GPU (model đã .to("cuda") lúc
+# khởi động). Gói `spaces` chỉ có trên Space; trên máy và trên Space CPU, on_gpu không làm gì.
+try:
+    import spaces
+
+    def on_gpu(fn):
+        return spaces.GPU(duration=15)(fn)  # embed 1 câu hỏi chỉ mất chưa tới 1 giây; duration ngắn được xếp hàng sớm hơn
+except ImportError:
+    def on_gpu(fn):
+        return fn
+
+
+EMBEDDINGS: dict[str, Any] = {}  # khóa "model@revision" -> HuggingFaceEmbeddings; để hàm on_gpu chỉ nhận chuỗi
+
+
+@on_gpu
+def embed_query(key: str, text: str) -> list[float]:
+    return EMBEDDINGS[key].embed_query(text)
+
+
 def load_embeddings(ecfg: dict):
     """HuggingFaceEmbeddings (sentence-transformers), vector đã chuẩn hóa để dùng tích vô hướng = cosine."""
     from langchain_huggingface import HuggingFaceEmbeddings
@@ -96,6 +116,7 @@ def load_embeddings(ecfg: dict):
     )
     if ecfg.get("max_seq_length"):
         emb._client.max_seq_length = ecfg["max_seq_length"]
+    EMBEDDINGS[f"{ecfg['model']}@{ecfg.get('revision')}"] = emb
     return emb
 
 
@@ -109,8 +130,12 @@ class VectorRetriever(BaseRetriever):
     k: int = 10
     query_prefix: str = ""
 
+    embeddings_key: str | None = None  # khóa trong EMBEDDINGS; có thì embed qua embed_query (chạy GPU trên ZeroGPU)
+
     def search(self, query: str, k: int) -> list[Document]:
-        v = np.asarray([self.embeddings.embed_query(self.query_prefix + query)], dtype="float32")
+        text = self.query_prefix + query
+        vec = embed_query(self.embeddings_key, text) if self.embeddings_key else self.embeddings.embed_query(text)
+        v = np.asarray([vec], dtype="float32")
         scores, ids = self.index.search(v, k)
         return [to_document(self.chunks[i], score=float(s), retriever="vector")
                 for s, i in zip(scores[0], ids[0]) if i >= 0]
@@ -235,6 +260,7 @@ def build_retriever(cfg: dict) -> UITRetriever:
             index=faiss.read_index(str(index_dir / "faiss.index")),
             chunks=chunks,
             embeddings=load_embeddings({**ecfg, "max_seq_length": built.get("max_seq_length")}),
+            embeddings_key=f"{ecfg['model']}@{ecfg.get('revision')}",
             k=rcfg.get("vector_k", 10),
             query_prefix=ecfg.get("query_prefix", ""),
         )

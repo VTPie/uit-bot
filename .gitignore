@@ -27,3 +27,6 @@ checkpoints/
 
 # macOS
 .DS_Store
+
+# Deployment
+build/

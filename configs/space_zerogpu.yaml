@@ -1,0 +1,33 @@
+# Cấu hình chạy trên Hugging Face Space phần cứng ZeroGPU = finetuned_hybrid_api, chỉ khác embedding.device: cuda.
+# LLM gọi qua service bên ngoài; đặt trong Settings → Variables and secrets của Space:
+#   UIT_BOT_CONFIG=configs/space_zerogpu.yaml (Variable), LLM_BASE_URL, LLM_API_KEY, LLM_MODEL (Secrets).
+# Chỉ chạy được trên Space ZeroGPU (hoặc máy có GPU NVIDIA); trên Mac dùng configs/finetuned_hybrid_api.yaml.
+name: space_zerogpu
+embedding:
+  model: phongvt/uit-embedding-ft
+  revision: 1ca88a6a3847be09c51f3c07146e8be466d63cce   # cùng bản với index finetuned
+  max_seq_length: 8192        # xem configs/finetuned_hybrid.yaml
+  query_prefix: ""
+  device: cuda                # ZeroGPU: model nạp lên cuda lúc khởi động, embed trong hàm @spaces.GPU (src/retriever.py)
+index_dir: artifacts/index/finetuned
+hub:
+  model_repo: phongvt/uit-embedding-ft
+  dataset_repo: phongvt/uit-regulations   # tải index về index_dir khi khởi động
+retriever:
+  mode: hybrid
+  vector_k: 10
+  bm25_k: 10
+  weights: [0.5, 0.5]         # vector, bm25
+  final_k: 5
+llm:
+  provider: openai            # service bên ngoài, chuẩn OpenAI
+  base_url: ${LLM_BASE_URL}
+  api_key: ${LLM_API_KEY}
+  model: ${LLM_MODEL}
+  temperature: 0.1
+  max_new_tokens: 512
+  timeout: 120                # giây
+  max_retries: 5              # thử lại khi lỗi mạng / 429 / 5xx (chờ 2, 4, 8, 16, 30 giây)
+  extra_body:                 # tham số riêng của service; vd. vLLM + Qwen3: {chat_template_kwargs: {enable_thinking: false}}
+    reasoning_effort: low     # model suy luận của OpenAI (đã đánh giá với gpt-6-luna); xóa nếu service không nhận
+  prompt_version: 2
