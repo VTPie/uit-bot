@@ -468,7 +468,7 @@ python -m src.evaluate --summary                          # → results/summary.
 ```
 
 **Công việc**
-1. ✅ Build index fine-tune và đánh giá truy xuất A–E: xem Giai đoạn 4, 5. F (reranker), G: bỏ qua theo quyết định của chủ dự án (Recall@5 đã 92–93; reranker làm chậm trên CPU của Space).
+1. ✅ Build index fine-tune và đánh giá truy xuất A–E: xem Giai đoạn 4, 5. F (reranker): ban đầu bỏ qua (Recall@5 đã 92–93; reranker làm chậm trên CPU của Space), sau đó thử ở bước 10. G: bỏ qua.
 2. ✅ **Dò trọng số hybrid trên tập val của Giai đoạn 5** (88 câu, chunk model chưa thấy khi train), không dò trên bộ test:
 
    | Embedding | vector | [0.8, 0.2] | [0.7, 0.3] | [0.6, 0.4] | [0.5, 0.5] |
@@ -555,6 +555,78 @@ python -m src.evaluate --summary                          # → results/summary.
 
      gpt-6-luna hơn ở 37 câu, kém ở 4. Không bịa câu ngoài phạm vi nào (Qwen3-4B bịa 5/12). Khi chunk đúng có trong top 5, gần như luôn trả lời đúng (98,5): **nút thắt giờ là truy xuất** (7/11 câu mất điểm do truy xuất, như thời hạn nộp KLTN lấy nhầm Phụ lục, điều kiện KLTN của CTTT, lịch thi báo trước 30 ngày). Độ ổn định chấm: câu trả lời Qwen3-4B chấm hai đợt trùng 116/120 (76,9 và 75,0).
    - **Chọn cho production:** Qwen3-4B Q4 (`configs/production.yaml`: `provider: llamacpp`, `device: cpu`, `n_threads: 2`, prompt bản 2). Truy xuất vẫn là `finetuned_hybrid`.
+
+10. ✅ **Thử reranker + ngưỡng điểm (17/12/2026).** Cross-encoder `BAAI/bge-reranker-v2-m3` (Apache-2.0, 2,27 GB, đọc hết chunk dài nhất 884 token) chấm lại 10 chunk đầu của hybrid, giữ 5 chunk điểm cao nhất. Ngưỡng `min_score`: chunk tốt nhất dưới ngưỡng thì từ chối luôn bằng câu cố định (`NO_DOCS_ANSWER`), không gọi LLM. Code: lớp `Reranker` và `UITRetriever.below_threshold` trong `src/retriever.py`, nhánh bỏ qua LLM trong `src/rag.py`, mục `reranker:` trong config `finetuned_hybrid_q4b_rr.yaml`; `evaluate` báo số câu bị ngưỡng chặn.
+    - **Chọn tham số trên val Giai đoạn 5 và bộ dev** (không dùng bộ test): 10 ứng viên tốt hơn 20 / 30 (val: Hit@1 65,9 → 72,7, MRR@10 77,9 → 82,3, nhưng Hit@5 95,5 → 93,2). Ngưỡng 0,01: trên dev chặn 9/10 câu ngoài phạm vi (điểm ≤ 0,008), chặn nhầm 1/88 câu val.
+    - **Truy xuất trên bộ test** (Qwen3-4B Q4, cùng index):
+
+      | Cấu hình | Hit@1 | Hit@3 | Hit@5 | MRR@10 | Câu trượt top 5 | Hit@5 viết tắt |
+      |---|---|---|---|---|---|---|
+      | finetuned_hybrid_q4b | 72,2 | 87,0 | 92,6 | 81,7 | 8 | 79,0 |
+      | finetuned_hybrid_q4b_rr | 72,2 | **92,6** | **96,3** | **83,4** | **4** | **84,2** |
+
+    - **Câu trả lời** (240 câu chấm mù chung một đợt; câu trả lời của q4b chấm lại trùng 116/120 với đợt trước):
+
+      | Cấu hình | Đúng | Trích dẫn | Từ chối đúng (12 câu) | Từ chối nhầm | Đúng khi gold trong top 5 | tinh_huong | viet_tat | Giây/câu (Metal) |
+      |---|---|---|---|---|---|---|---|---|
+      | finetuned_hybrid_q4b | **75,9** | 87,0 | 58,3 (7) | **0,9** | **81,0** | **84,5** | **50,0** | **8,8** |
+      | finetuned_hybrid_q4b_rr | 73,6 | 88,0 | **66,7 (8)** | 3,7 | 77,0 | 72,4 | 44,7 | 11,8 |
+
+    - **Độ đúng không tăng** (rr hơn ở 16 câu, kém ở 20 câu). Reranker đưa được chunk đúng vào top 5 cho 5 câu trước đó trượt, và cả 5 câu đều thành đúng (vd. q024 "phải hoàn thành hết học phần mới làm KLTN", q082 IELTS 5,5 của CTTT). Nhưng phần lớn các câu đổi điểm có chunk đúng vẫn ở hạng 1 ở cả hai bên: chỉ cần các chunk phụ đổi đi là Qwen3-4B trả lời khác (vd. q038 IELTS 6,5 quy đổi 8,0 thay vì 9,0; q102 đọc lệch dòng bảng). Reranker cũng hay kéo chunk cùng chủ đề của chương trình khác (CTTT, song ngành) vào top 5, nên câu tình huống kém đi.
+    - **Ngưỡng không đáng giá:** chặn 6/12 câu ngoài phạm vi, nhưng LLM vốn đã từ chối đúng phần lớn số câu đó, nên chỉ thêm được 1 câu. Đổi lại, ngưỡng chặn nhầm 4/108 câu trong phạm vi, cả 4 đều là câu không dấu (vd. q026 "diem datn o dn tinh sao…" có chunk đúng ở hạng 1 nhưng điểm chỉ 0,003): bge-reranker cho điểm rất thấp với câu gõ không dấu. Các câu ngoài phạm vi lọt qua ngưỡng đều gần chủ đề quy chế (chuyển trường 0,31; môn GDTC 0,24; vay vốn 0,06).
+    - **Chi phí:** thêm 2,3 GB RAM; rerank 10 ứng viên mất 1,2 giây/câu trên Metal, 3–4 giây/câu trên CPU 2 luồng (M1).
+    - **Kết luận: không đưa vào production.** Giữ `finetuned_hybrid_q4b_rr.yaml` làm thí nghiệm. Hướng tiếp theo nếu muốn tận dụng reranker: phục hồi dấu hoặc mở rộng viết tắt cho câu hỏi trước khi rerank; chỉ dùng reranker để chọn chunk mà không đặt ngưỡng; hoặc fine-tune reranker bằng dữ liệu Giai đoạn 5.
+
+11. ✅ **Mốc so sánh: chỉ gọi LLM, không RAG (17/12/2026).** Hỏi thẳng 120 câu test, không đưa tài liệu, system prompt ngắn ("trả lời về quy chế Trường ĐH CNTT, không biết thì nói không biết"), temperature 0. Câu trả lời trong `results/answers/norag_17b.csv`, `norag_q4b.csv`, `norag_luna.csv`; 1.7B và 4B chấm mù chung một đợt (`cham6_*`), gpt-6-luna chấm riêng (`cham7_*`). gpt-6-luna gọi qua API OpenAI-compatible (`api.shopaikey.com`, `reasoning_effort: low`), chủ dự án đồng ý gửi câu hỏi của bộ test qua service này.
+
+    | LLM, không RAG | Đúng | Trích dẫn | Từ chối đúng (12 câu) | Câu trong phạm vi nói "không biết" | Điểm mất do bịa / do không biết hoặc trả lời chung chung |
+    |---|---|---|---|---|---|
+    | Qwen3-1.7B | 8,8 | 0 | 45,8 | 68/108 | 26,5 / 68 |
+    | Qwen3-4B Q4 | 18,1 | 0 | 0 | 16/108 | 60 / 22 |
+    | gpt-6-luna (API) | 15,7 | 0 | 62,5 | 15/108 | 25 / 63,5 |
+
+    Không có tài liệu, model không biết quy chế riêng của trường: 1.7B phần lớn nói "không biết", 4B tự tin hơn nên bịa nhiều hơn (vd. "thời gian làm khóa luận là 3 tháng", 1.7B "6 đến 12 tháng"; không câu ngoài phạm vi nào được từ chối). Model lớn như gpt-6-luna cũng không khá hơn: thường trả lời chung chung ("hỏi giảng viên / Phòng Đào tạo"), khi khẳng định thì vẫn sai (khóa luận "15 tuần", IELTS 6.5 quy đổi 8,0, hệ số học phí gia hạn 1,5). Kiến thức về quy chế phải đến từ tài liệu, không đến từ kích thước model.
+
+12. ✅ **Mốc RAG với embedding gốc + Qwen3-4B (17/12/2026)**, để đo riêng tác dụng của fine-tune embedding khi dùng LLM của production. Config `baseline_hybrid_q4b.yaml` (= `baseline_hybrid_equal` nhưng LLM Qwen3-4B Q4, prompt bản 2). Chấm mù 240 câu trả lời chung một đợt với `finetuned_hybrid_q4b` (`cham8_*`; câu trả lời production chấm lại trùng 114/120 với đợt trước).
+
+    | Embedding (Qwen3-4B Q4, prompt v2) | Hit@5 | Đúng | Trích dẫn | Từ chối đúng (12 câu) | Đúng khi gold trong top 5 | Nhầm văn bản (điểm mất) |
+    |---|---|---|---|---|---|---|
+    | gốc (`baseline_hybrid_q4b`) | 89,8 | 71,3 | 81,5 | 54,2 | 76,8 | 6,0 |
+    | fine-tune (`finetuned_hybrid_q4b`) | **92,6** | **75,0** | **87,0** | **58,3** | **80,5** | **2,5** |
+
+    Fine-tune embedding tăng độ đúng 3,7 điểm (hơn ở 20 câu, kém ở 17 câu), gần với mức tăng đo bằng 1.7B (+3,2). Mức tăng nhỏ, sát độ dao động của việc chấm, nhưng cùng chiều ở mọi chỉ số; rõ nhất là ít nhầm văn bản hơn (6,0 → 2,5 điểm mất: embedding gốc hay kéo chunk của CTTT, ĐATN doanh nghiệp vào câu hỏi chung) và trích dẫn đúng hơn (+5,5).
+
+**Tổng hợp qua các bước với Qwen3-4B Q4** (LLM của production; prompt bản 2 là prompt chính thức; bộ test 108 câu trong phạm vi + 12 câu ngoài phạm vi). Chỉ số truy xuất không phụ thuộc LLM nên lấy từ Giai đoạn 4–6. Dòng 2 và 3 chấm cùng một đợt (`cham8`); các dòng khác chấm ở đợt khác, chênh dưới 2–3 điểm coi như ngang nhau.
+
+| # | Giai đoạn | Cấu hình | Hit@5 | MRR@10 | Đúng | Trích dẫn | Từ chối đúng | Giây/câu (Metal) |
+|---|---|---|---|---|---|---|---|---|
+| 0 | GĐ 0 | Chỉ gọi Qwen3-4B, không RAG | – | – | 18,1 | 0 | 0 | 2,4 |
+| – | GĐ 4 | (chỉ truy xuất) BM25, embedding gốc | 80,6 | 68,3 | | | | |
+| – | GĐ 4 | (chỉ truy xuất) vector, embedding gốc | 83,3 | 66,8 | | | | |
+| 1 | GĐ 3–4 | RAG: hybrid [0.5, 0.5], embedding gốc | 89,8 | 73,1 | 71,3 | 81,5 | 54,2 | 9,2 |
+| 2 | GĐ 5 | RAG: hybrid, embedding fine-tune (**production**) | 92,6 | 81,7 | **75,0** | **87,0** | 58,3 | 8,8 |
+| 3 | GĐ 6 | + reranker và ngưỡng điểm | **96,3** | **83,4** | 73,6 | 88,0 | **66,7** | 11,8 |
+
+- **Thêm RAG: +53 điểm** (18,1 → 71,3), đóng góp lớn nhất. Không có tài liệu, Qwen3-4B tự tin bịa (khóa luận "3 tháng"), không từ chối được câu ngoài phạm vi nào.
+- **Fine-tune embedding: +3,7 điểm**, chủ yếu nhờ bớt nhầm văn bản; truy xuất tăng rõ hơn (MRR +8,6).
+- **Reranker và ngưỡng: không tăng** (đợt chấm của nó: 73,6 so với 75,9 của production), xem bước 10.
+- Đối chiếu: các bước tương ứng với Qwen3-1.7B (bước 4–8) cho 8,8 (không RAG) → 53,7 (RAG, embedding gốc) → 56,9 (fine-tune); cùng RAG và embedding fine-tune, đổi 1.7B sang 4B tăng khoảng 20 điểm.
+
+**So sánh với gpt-6-luna** (gọi qua API OpenAI-compatible của bên thứ ba `api.shopaikey.com`, `reasoning_effort: low`; chủ dự án đồng ý gửi câu hỏi của bộ test qua service này cho các lần chạy dưới đây). Code: provider `openai` trong `src/rag.py`, config `finetuned_hybrid_api.yaml` (xem bước 9); câu trả lời và điểm trong `results/answers/finetuned_hybrid_api.csv`, `norag_luna.csv`.
+
+| Cấu hình | LLM | Đúng | Trích dẫn | Từ chối đúng (12 câu) | Đúng khi gold trong top 5 | trang_trong | van_noi | tinh_huong | viet_tat | Giây/câu |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Không RAG | Qwen3-4B Q4 | 18,1 | 0 | 0 | – | 10,9 | 25,7 | 19,0 | 10,5 | 2,4 |
+| Không RAG | gpt-6-luna | 15,7 | 0 | 62,5 | – | 23,9 | 6,8 | 22,4 | 13,2 | 4,8 |
+| RAG, embedding fine-tune | Qwen3-4B Q4 | 75,0 | 87,0 | 58,3 | 80,5 | 84,8 | 75,7 | 84,5 | 47,4 | 8,8 (CPU 2 luồng: 31–66) |
+| RAG, embedding fine-tune | **gpt-6-luna** | **91,7** | **92,6** | **100** | **98,5** | **95,7** | **91,9** | **98,3** | **76,3** | 5,1 |
+
+Hai dòng RAG chấm mù chung một đợt (`cham4`; luna hơn ở 37 câu, kém ở 4 câu). Hai dòng không RAG chấm ở hai đợt khác nhau (`cham6`, `cham7`). Chưa chạy luna với embedding gốc.
+
+- **Không RAG, model lớn cũng không biết quy chế:** luna (15,7) ngang Qwen3-4B (18,1). Khác ở cách sai: luna thận trọng hơn (từ chối đúng 7,5/12 câu ngoài phạm vi; câu trong phạm vi thường khuyên chung chung "hỏi Phòng Đào tạo"), Qwen3-4B tự tin bịa. Khi khẳng định, luna vẫn sai (khóa luận "15 tuần", IELTS 6.5 quy đổi 8,0).
+- **Có RAG, luna hơn Qwen3-4B 16,7 điểm:** cùng tài liệu, luna đọc và áp dụng gần như không sai (98,5% khi chunk đúng có trong top 5), không bịa câu ngoài phạm vi nào, mạnh hơn hẳn ở câu tình huống và câu viết tắt. Mức tăng nhờ RAG của luna (+76) lớn hơn của Qwen3-4B (+57): model càng mạnh càng tận dụng được tài liệu.
+- **Nút thắt của luna là truy xuất:** trong 11 câu luna mất điểm, 7 câu do không lấy được chunk đúng (vd. hạn nộp KLTN lấy Phụ lục "t+20" thay vì Điều 9 "không quá 10 ngày").
+- **Vì sao production vẫn là Qwen3-4B:** chạy ngay trong Space, không tốn tiền theo lượt hỏi, câu hỏi của người dùng không đi qua bên thứ ba, không phụ thuộc mạng (khi chạy test với luna đã mất mạng hai lần). Đổi lại chậm hơn nhiều trên CPU và kém luna khoảng 17 điểm. Nếu chuyển sang luna cần: khóa API trong Secrets của Space, giới hạn lượt hỏi và hạn mức chi tiêu, chấp nhận rủi ro dữ liệu và việc model phía sau proxy có thể thay đổi.
 
 **Đầu ra:** `results/*.json`, `results/summary.md`, `results/answers/*.csv` (gitignored), phân tích lỗi ở trên, `configs/production.yaml` đã cập nhật.
 

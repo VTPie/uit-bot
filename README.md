@@ -111,11 +111,13 @@ uit-bot/
 │   ├── baseline_bm25.yaml        B. BM25
 │   ├── baseline_hybrid.yaml      C. Hybrid, model gốc
 │   ├── baseline_hybrid_equal.yaml  C2. Hybrid, model gốc, trọng số [0.5, 0.5]
+│   ├── baseline_hybrid_q4b.yaml  C3. Như C2, LLM Qwen3-4B 4-bit, prompt bản 2
 │   ├── finetuned_vector.yaml     D. Vector, model fine-tune
 │   ├── finetuned_hybrid.yaml     E. Hybrid, model fine-tune
 │   ├── finetuned_hybrid_p2.yaml  E2. Như E, prompt bản 2
 │   ├── finetuned_hybrid_q4b.yaml E3. Như E2, LLM Qwen3-4B 4-bit (llama.cpp)
 │   ├── finetuned_hybrid_api.yaml E4. Như E3, LLM là service bên ngoài (chuẩn OpenAI, base_url + api_key)
+│   ├── finetuned_hybrid_q4b_rr.yaml E5. Như E3, thêm reranker bge-reranker-v2-m3 và ngưỡng điểm (thí nghiệm)
 │   └── production.yaml           Cấu hình chạy trên HF Space
 ├── results/
 │   ├── <tên config>.json         Chỉ số của từng cấu hình
@@ -155,4 +157,22 @@ LLM_MODEL=...
 python app.py configs/finetuned_hybrid_api.yaml
 ```
 
-Lưu ý: câu hỏi của người dùng và các đoạn quy định được gửi tới service đó. Cấu hình này chưa được đánh giá; muốn so với Qwen3-4B thì chạy `python -m src.evaluate configs/finetuned_hybrid_api.yaml --answers` rồi chấm như Giai đoạn 6.
+Lưu ý: câu hỏi của người dùng và các đoạn quy định được gửi tới service đó. Kết quả với gpt-6-luna xem mục 7.
+
+## 7. Kết quả đánh giá
+
+Bộ test 120 câu (108 câu trong phạm vi, 12 câu ngoài phạm vi). Chi tiết và các thí nghiệm khác xem [IMPLEMENTATION.md](IMPLEMENTATION.md), Giai đoạn 6.
+
+| Truy xuất | LLM | Đúng (%) | Trích dẫn đúng (%) | Từ chối đúng câu ngoài phạm vi (%) | Giây/câu |
+|---|---|---|---|---|---|
+| Không RAG | Qwen3-4B Q4 | 18,1 | 0 | 0 | 2,4 |
+| Không RAG | gpt-6-luna | 15,7 | 0 | 62,5 | 4,8 |
+| Retriever (BM25 + vector) + embedding gốc | Qwen3-4B Q4 | 71,3 | 81,5 | 54,2 | 9,2 |
+| Retriever (BM25 + vector) + embedding fine-tune | Qwen3-4B Q4 | 75,0 | 87,0 | 58,3 | 8,8 |
+| Retriever (BM25 + vector) + embedding fine-tune + reranker + ngưỡng từ chối | Qwen3-4B Q4 | 73,6 | 88,0 | 66,7 | 11,8 |
+| Retriever (BM25 + vector) + embedding fine-tune | gpt-6-luna | **91,7** | **92,6** | **100** | 5,1 |
+
+- Giây/câu của Qwen3-4B đo trên Mac (Metal); trên CPU 2 luồng như Space là 31–66 giây/câu. gpt-6-luna gọi qua API bên ngoài.
+- Các dòng được chấm ở những đợt khác nhau; chênh dưới 2–3 điểm coi như ngang nhau.
+- Reranker (`BAAI/bge-reranker-v2-m3`) chấm lại 10 chunk đầu của retriever, mỗi chunk một điểm liên quan từ 0 đến 1, rồi giữ 5 chunk điểm cao nhất. Ngưỡng từ chối là điểm tối thiểu 0,01: nếu chunk tốt nhất vẫn dưới ngưỡng, bot trả lời "Các văn bản hiện có không đề cập đến vấn đề này…" mà không gọi LLM.
+- Thêm RAG tăng độ đúng hơn 50 điểm; fine-tune embedding tăng thêm khoảng 4 điểm và giảm nhầm văn bản; reranker cải thiện truy xuất nhưng không tăng độ đúng. Production dùng Qwen3-4B để chạy được ngay trong Space, không tốn phí theo lượt hỏi và không gửi câu hỏi của người dùng ra ngoài.

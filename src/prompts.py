@@ -112,6 +112,15 @@ def format_doc(i: int, doc: Document, version: int = PROMPT_VERSION) -> str:
     return "\n".join(lines) + "\n\n" + body
 
 
+# Câu trả lời cố định khi reranker chặn câu hỏi (điểm chunk tốt nhất dưới reranker.min_score): không gọi LLM.
+# Giữ cụm "không đề cập đến vấn đề này" để evaluate nhận ra là từ chối.
+NO_DOCS_ANSWER = (
+    "Các văn bản hiện có không đề cập đến vấn đề này. Bạn có thể hỏi Phòng Đào tạo Đại học (học vụ, đăng ký học phần, "
+    "thi, khóa luận, tốt nghiệp), Phòng Công tác Sinh viên (khen thưởng, kỷ luật, học bổng, hồ sơ sinh viên), "
+    "Phòng Kế hoạch Tài chính (học phí) hoặc đơn vị phụ trách vấn đề này."
+)
+
+
 def format_docs(docs: list[Document], version: int = PROMPT_VERSION) -> str:
     return "\n\n---\n\n".join(format_doc(i, d, version) for i, d in enumerate(docs, 1))
 

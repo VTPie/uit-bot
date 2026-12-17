@@ -1,4 +1,4 @@
-"""Retriever: vector, BM25 hoặc hybrid, đọc tham số từ config.
+"""Retriever: vector, BM25 hoặc hybrid, đọc tham số từ config; tùy chọn reranker và ngưỡng điểm.
 
 Dùng chung cho app.py và evaluate.py, để kết quả đánh giá khớp với hệ thống demo.
 Khi load index phải kiểm tra index_info.json khớp với embedding model trong config.
@@ -7,6 +7,12 @@ Khi load index phải kiểm tra index_info.json khớp với embedding model tr
     r = build_retriever(cfg)
     docs = r.invoke("điều kiện làm khóa luận")      # top final_k, Document của LangChain
     docs = r.search("điều kiện làm khóa luận", 10)  # top k bất kỳ (dùng khi đánh giá)
+
+Reranker (mục reranker trong config, Giai đoạn 6): lấy `candidates` chunk đầu của retriever, cho một
+cross-encoder chấm lại từng cặp (câu hỏi, chunk) rồi xếp lại, giữ final_k chunk điểm cao nhất.
+Điểm reranker nằm trong [0, 1] (sigmoid), ghi vào metadata["rerank_score"].
+Ngưỡng `min_score`: nếu chunk điểm cao nhất vẫn dưới ngưỡng, invoke() trả về danh sách rỗng và RAG
+từ chối luôn, không gọi LLM. search() không áp ngưỡng, để chỉ số truy xuất vẫn so được với cấu hình cũ.
 """
 
 from __future__ import annotations
@@ -128,28 +134,65 @@ class BM25IndexRetriever(BaseRetriever):
         return self.search(query, self.k)
 
 
+class Reranker:
+    """Cross-encoder (sentence-transformers): đọc câu hỏi và chunk cùng lúc, cho một điểm liên quan trong [0, 1]."""
+
+    def __init__(self, rcfg: dict):
+        from sentence_transformers import CrossEncoder
+
+        self.model = CrossEncoder(
+            rcfg["model"],
+            revision=rcfg.get("revision"),
+            device=rcfg.get("device", "cpu"),
+            max_length=rcfg.get("max_length", 1024),  # chunk dài nhất 884 token (tokenizer bge-m3): không bị cắt
+        )
+        self.batch_size = rcfg.get("batch_size", 8)
+
+    def rerank(self, query: str, docs: list[Document]) -> list[Document]:
+        if not docs:
+            return docs
+        scores = self.model.predict([(query, d.page_content) for d in docs], batch_size=self.batch_size,
+                                    show_progress_bar=False)
+        for d, s in zip(docs, scores):
+            d.metadata["rerank_score"] = float(s)
+        return sorted(docs, key=lambda d: -d.metadata["rerank_score"])
+
+
 class UITRetriever(BaseRetriever):
     """Retriever dùng trong app và evaluate: trả về final_k chunk đầu."""
 
     inner: Any
     final_k: int = 5
     mode: str = "hybrid"
+    reranker: Any = None
+    candidates: int = 20          # số chunk đưa vào reranker
+    min_score: float | None = None  # ngưỡng điểm reranker của chunk đầu (chỉ áp trong invoke)
 
     def search(self, query: str, k: int | None = None) -> list[Document]:
         k = k or self.final_k
+        n = max(k, self.candidates) if self.reranker else k
         if self.mode == "hybrid":
-            for r in self.inner.retrievers:  # mỗi nhánh lấy ít nhất k để danh sách gộp đủ dài
-                r.k = max(r.k, k)
-            docs = self.inner.invoke(query)
+            for r in self.inner.retrievers:  # mỗi nhánh lấy ít nhất n để danh sách gộp đủ dài
+                r.k = max(r.k, n)
+            docs = self.inner.invoke(query)[:n]
         else:
-            docs = self.inner.search(query, max(k, self.inner.k))
+            docs = self.inner.search(query, max(n, self.inner.k))[:n]
+        if self.reranker:
+            docs = self.reranker.rerank(query, docs)
         out = docs[:k]
         for rank, d in enumerate(out, 1):
             d.metadata["rank"] = rank
         return out
 
+    def below_threshold(self, docs: list[Document]) -> bool:
+        """True nếu có ngưỡng và chunk tốt nhất vẫn dưới ngưỡng (câu hỏi có lẽ ngoài phạm vi các văn bản)."""
+        if self.min_score is None or not self.reranker:
+            return False
+        return not docs or docs[0].metadata["rerank_score"] < self.min_score
+
     def _get_relevant_documents(self, query: str, *, run_manager: CallbackManagerForRetrieverRun) -> list[Document]:
-        return self.search(query)
+        docs = self.search(query)
+        return [] if self.below_threshold(docs) else docs
 
 
 # ---------------------------------------------------------------- dựng từ config
@@ -220,4 +263,14 @@ def build_retriever(cfg: dict) -> UITRetriever:
         )
     else:
         raise ValueError(f"retriever.mode không hợp lệ: {mode}")
-    return UITRetriever(inner=inner, final_k=rcfg.get("final_k", 5), mode=mode)
+    rr = cfg.get("reranker") or {}
+    if rr.get("min_score") is not None and not rr.get("model"):
+        raise ValueError("reranker.min_score cần reranker.model")
+    return UITRetriever(
+        inner=inner,
+        final_k=rcfg.get("final_k", 5),
+        mode=mode,
+        reranker=Reranker(rr) if rr.get("model") else None,
+        candidates=rr.get("candidates", 20),
+        min_score=rr.get("min_score"),
+    )

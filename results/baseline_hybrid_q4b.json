@@ -1,0 +1,110 @@
+{
+  "config": "baseline_hybrid_q4b",
+  "config_file": "configs/baseline_hybrid_q4b.yaml",
+  "evaluated_at": "2026-12-17T13:54:02",
+  "test_file": "data/eval/test.jsonl",
+  "test_sha256": "a3ee831bce2c7d28856c9c152bfb61961b3d656d9cd461a1e66aa31a99368332",
+  "n_questions": 120,
+  "index": {
+    "dir": "artifacts/index/base",
+    "built_at": "2026-12-15T09:51:42",
+    "chunks_sha256": "c5173de25ecaecd8a4aec65624979708b92696b8204e6433e0985b1efa77fa85",
+    "embedding": "AITeamVN/Vietnamese_Embedding"
+  },
+  "retriever": {
+    "mode": "hybrid",
+    "vector_k": 10,
+    "bm25_k": 10,
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "final_k": 5
+  },
+  "reranker": null,
+  "retrieval": {
+    "all": {
+      "n": 108,
+      "hit@1": 0.6111,
+      "hit@3": 0.8426,
+      "hit@5": 0.8981,
+      "recall@1": 0.5586,
+      "recall@3": 0.821,
+      "recall@5": 0.8858,
+      "mrr@10": 0.7306
+    },
+    "by_type": {
+      "tinh_huong": {
+        "n": 29,
+        "hit@1": 0.7586,
+        "hit@3": 0.9655,
+        "hit@5": 0.9655,
+        "recall@1": 0.6897,
+        "recall@3": 0.931,
+        "recall@5": 0.9483,
+        "mrr@10": 0.8621
+      },
+      "trang_trong": {
+        "n": 23,
+        "hit@1": 0.6087,
+        "hit@3": 0.8696,
+        "hit@5": 0.9565,
+        "recall@1": 0.5145,
+        "recall@3": 0.8333,
+        "recall@5": 0.942,
+        "mrr@10": 0.7432
+      },
+      "van_noi": {
+        "n": 37,
+        "hit@1": 0.5946,
+        "hit@3": 0.8378,
+        "hit@5": 0.8649,
+        "recall@1": 0.5541,
+        "recall@3": 0.8378,
+        "recall@5": 0.8649,
+        "mrr@10": 0.716
+      },
+      "viet_tat_khong_dau": {
+        "n": 19,
+        "hit@1": 0.4211,
+        "hit@3": 0.6316,
+        "hit@5": 0.7895,
+        "recall@1": 0.4211,
+        "recall@3": 0.6053,
+        "recall@5": 0.7632,
+        "mrr@10": 0.543
+      }
+    },
+    "by_source": {
+      "claude": {
+        "n": 108,
+        "hit@1": 0.6111,
+        "hit@3": 0.8426,
+        "hit@5": 0.8981,
+        "recall@1": 0.5586,
+        "recall@3": 0.821,
+        "recall@5": 0.8858,
+        "mrr@10": 0.7306
+      }
+    },
+    "ms_per_query": 22.7
+  },
+  "answers": {
+    "file": "results/answers/baseline_hybrid_q4b.csv",
+    "test_sha256": "a3ee831bce2c7d28856c9c152bfb61961b3d656d9cd461a1e66aa31a99368332",
+    "n_in_scope": 108,
+    "n_graded": 108,
+    "accuracy": 0.713,
+    "citation": 0.8148,
+    "false_refusal": 0.0185,
+    "oos_refusal": 0.5417,
+    "accuracy_by_type": {
+      "tinh_huong": 0.7759,
+      "trang_trong": 0.8043,
+      "van_noi": 0.7027,
+      "viet_tat_khong_dau": 0.5263
+    },
+    "accuracy_gold_in_top5": 0.768,
+    "accuracy_gold_missed": 0.2273
+  }
+}

@@ -1,0 +1,37 @@
+# E5. Như finetuned_hybrid_q4b (E3) nhưng thêm reranker và ngưỡng điểm (Giai đoạn 6)
+# Hybrid lấy 10 chunk ứng viên, cross-encoder chấm lại từng cặp (câu hỏi, chunk), giữ 5 chunk điểm cao nhất.
+# Nếu chunk tốt nhất có điểm dưới min_score: từ chối luôn, không gọi LLM (src/retriever.py, src/rag.py).
+name: finetuned_hybrid_q4b_rr
+embedding:
+  model: phongvt/uit-embedding-ft
+  revision: 1ca88a6a3847be09c51f3c07146e8be466d63cce   # bản push từ Colab ngày 16/12/2026 (val MRR@10 0,727)
+  max_seq_length: 8192
+  query_prefix: ""
+  device: mps
+index_dir: artifacts/index/finetuned
+retriever:
+  mode: hybrid
+  vector_k: 10
+  bm25_k: 10
+  weights: [0.5, 0.5]         # vector, bm25
+  final_k: 5
+reranker:
+  model: BAAI/bge-reranker-v2-m3   # cross-encoder đa ngôn ngữ, Apache-2.0, 2,27 GB
+  revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+  device: mps
+  max_length: 1024            # chunk dài nhất 884 token: không bị cắt
+  batch_size: 8
+  candidates: 10              # số chunk đưa vào reranker; chọn trên val GĐ 5 (88 câu): 10 cho MRR@10 82,3, 20 cho 81,7
+  min_score: 0.01             # chọn trên bộ dev: chặn 9/10 câu ngoài phạm vi (điểm ≤ 0,008), chặn nhầm 1/88 câu val
+llm:
+  provider: llamacpp
+  model: Qwen/Qwen3-4B-GGUF
+  file: Qwen3-4B-Q4_K_M.gguf
+  revision: bc640142c66e1fdd12af0bd68f40445458f3869b
+  tokenizer: Qwen/Qwen3-4B
+  device: mps
+  n_ctx: 8192
+  temperature: 0.1
+  max_new_tokens: 512
+  enable_thinking: false
+  prompt_version: 2

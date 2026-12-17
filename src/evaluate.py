@@ -97,12 +97,17 @@ def evaluate_retrieval(cfg: dict, test: list[dict], retriever) -> tuple[dict, li
     by_id = {c["chunk_id"]: c for c in chunks}
     retriever.search("khởi động", MRR_K)  # lần đầu chạy model chậm hơn: không tính vào thời gian
     rows, errors, ms = [], [], []
+    blocked = {"in_scope": [], "oos": []}  # câu bị ngưỡng reranker chặn (khi config có reranker.min_score)
     for q in test:
-        if not q["gold_chunk_ids"]:  # ngoài phạm vi: không có chunk đúng để chấm truy xuất
+        if not q["gold_chunk_ids"]:  # ngoài phạm vi: không có chunk đúng để chấm truy xuất, chỉ xem có bị chặn không
+            if retriever.min_score is not None and retriever.below_threshold(retriever.search(q["question"])):
+                blocked["oos"].append(q["id"])
             continue
         t = time.perf_counter()
         docs = retriever.search(q["question"], MRR_K)
         ms.append((time.perf_counter() - t) * 1000)
+        if retriever.min_score is not None and retriever.below_threshold(docs):
+            blocked["in_scope"].append(q["id"])
         got = [d.metadata["chunk_id"] for d in docs]
         s = retrieval_scores(q["gold_chunk_ids"], got, canon)
         rows.append({"id": q["id"], "type": q["type"], "source": q.get("source", ""), **s})
@@ -121,6 +126,10 @@ def evaluate_retrieval(cfg: dict, test: list[dict], retriever) -> tuple[dict, li
         "by_source": group(rows, "source", keys),
         "ms_per_query": round(mean(ms), 1) if ms else None,
     }
+    if retriever.min_score is not None:
+        n_oos = sum(1 for q in test if not q["gold_chunk_ids"])
+        res["threshold"] = {"min_score": retriever.min_score, "n_in_scope": len(rows), "n_oos": n_oos,
+                            "in_scope_blocked": blocked["in_scope"], "oos_blocked": blocked["oos"]}
     return res, errors
 
 
@@ -259,7 +268,8 @@ def summary() -> None:
               "|---|---|---|---|---|---|---|---|---|"]
     for d in data:
         a, rc = d["retrieval"]["all"], d["retriever"]
-        lines.append(f"| {d['config']} | {rc['mode']} | {rc.get('weights', '') if rc['mode'] == 'hybrid' else ''} "
+        mode = rc["mode"] + (" + rerank" if d.get("reranker") else "")
+        lines.append(f"| {d['config']} | {mode} | {rc.get('weights', '') if rc['mode'] == 'hybrid' else ''} "
                      f"| {pct(a['hit@1'])} | {pct(a['hit@3'])} | {pct(a['hit@5'])} | {pct(a['recall@5'])} "
                      f"| {pct(a['mrr@10'])} | {d['retrieval']['ms_per_query']} |")
     types = sorted({t for d in data for t in d["retrieval"]["by_type"]})
@@ -328,6 +338,9 @@ def main() -> None:
     print(f"\n{cfg['name']}: {a['n']} câu trong phạm vi")
     print("  " + "  ".join(f"{k} {v * 100:.1f}" for k, v in a.items() if k != "n"))
     print(f"  {res['ms_per_query']} ms/câu; {len(errors)} câu trượt top 5")
+    if th := res.get("threshold"):
+        print(f"  ngưỡng {th['min_score']}: chặn {len(th['oos_blocked'])}/{th['n_oos']} câu ngoài phạm vi, "
+              f"chặn nhầm {len(th['in_scope_blocked'])}/{th['n_in_scope']} câu trong phạm vi {th['in_scope_blocked']}")
     if args.limit:
         print(f"(chạy thử {args.limit} câu: không ghi results/)")
     else:
@@ -343,6 +356,7 @@ def main() -> None:
             "index": {"dir": cfg["index_dir"], "built_at": info["built_at"], "chunks_sha256": info["chunks_sha256"],
                       "embedding": (info.get("embedding") or {}).get("model")},
             "retriever": cfg["retriever"],
+            "reranker": cfg.get("reranker"),
             "retrieval": res,
         }
         if old.get("answers") and old["answers"].get("test_sha256") == sha:

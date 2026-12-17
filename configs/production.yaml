@@ -3,6 +3,9 @@
 #   và từ chối câu ngoài phạm vi tốt hơn.
 # - LLM Qwen3-4B Q4_K_M (llama.cpp): bộ test đúng 76,9 %, trích dẫn đúng 88,0 % (Qwen3-1.7B: 55,6 % / 77,8 %).
 # - Prompt bản 2, enable_thinking tắt (bật chỉ hơn khoảng 1 câu trên dev mà chậm gấp khoảng 3,5 lần).
+# - Không dùng reranker và ngưỡng từ chối (thử ở Giai đoạn 6 bước 10: truy xuất tốt hơn nhưng độ đúng không tăng,
+#   ngưỡng chặn nhầm câu không dấu). Code vẫn giữ trong src/retriever.py; muốn bật thì thêm mục `reranker:`
+#   như configs/finetuned_hybrid_q4b_rr.yaml.
 name: production
 embedding:
   model: phongvt/uit-embedding-ft

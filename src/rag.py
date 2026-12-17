@@ -3,6 +3,7 @@
     {docs: retriever, question} | assign(answer = to_prompt | llm | StrOutputParser())
 
 Trả về cả câu trả lời lẫn các chunk đã lấy, để giao diện hiện nguồn và evaluate chấm truy xuất.
+Nếu retriever trả về danh sách rỗng (reranker chặn vì điểm dưới ngưỡng), trả lời NO_DOCS_ANSWER, không gọi LLM.
 
 LLM chạy local: Qwen/Qwen3-1.7B qua HuggingFacePipeline (provider: local), hoặc file GGUF lượng tử hóa
 qua llama.cpp (provider: llamacpp, vd. Qwen3-4B Q4_K_M), nhanh và nhẹ hơn trên CPU.
@@ -42,10 +43,10 @@ from langchain_core.language_models.llms import LLM
 from langchain_core.messages import AIMessage, AIMessageChunk, convert_to_openai_messages
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResult, GenerationChunk
-from langchain_core.runnables import RunnableLambda, RunnableParallel, RunnablePassthrough
+from langchain_core.runnables import RunnableBranch, RunnableLambda, RunnableParallel, RunnablePassthrough
 
 from src.config import load_config
-from src.prompts import PROMPT_VERSION, build_messages, source_label
+from src.prompts import NO_DOCS_ANSWER, PROMPT_VERSION, build_messages, source_label
 from src.retriever import build_retriever
 
 
@@ -260,7 +261,10 @@ class RAG:
         self.tok, self.llm = llm or load_llm(cfg["llm"])
         self.enable_thinking = cfg["llm"].get("enable_thinking", False)
         self.prompt_version = cfg["llm"].get("prompt_version", PROMPT_VERSION)
-        answer = RunnableLambda(self.to_prompt) | self.llm | StrOutputParser()
+        answer = RunnableBranch(
+            (lambda x: not x["docs"], RunnableLambda(lambda _: NO_DOCS_ANSWER)),  # bị chặn bởi ngưỡng reranker
+            RunnableLambda(self.to_prompt) | self.llm | StrOutputParser(),
+        )
         self.chain = RunnableParallel(docs=self.retriever, question=RunnablePassthrough()) | RunnablePassthrough.assign(
             answer=answer
         )
