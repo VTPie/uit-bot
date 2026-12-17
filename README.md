@@ -20,7 +20,7 @@ Chatbot trả lời câu hỏi của sinh viên về quy chế, quy định và 
 | **Fine-tuning** | Fine-tune **embedding model** để tìm đúng tài liệu với câu hỏi kiểu sinh viên. Không dạy kiến thức cho model |
 | **LangChain** | Ghép các bước của pipeline RAG |
 | **Xử lý PDF** | Trích xuất text, OCR file scan, chuyển bảng và sơ đồ thành văn bản |
-| **LLM** | Sinh câu trả lời từ tài liệu tìm được |
+| **LLM** | Sinh câu trả lời từ tài liệu tìm được (Qwen3-4B lượng tử 4-bit, chạy bằng llama.cpp) |
 | **Giao diện / Deploy** | Chat và demo online |
 
 ## 3. Kho dữ liệu
@@ -115,6 +115,7 @@ uit-bot/
 │   ├── finetuned_hybrid.yaml     E. Hybrid, model fine-tune
 │   ├── finetuned_hybrid_p2.yaml  E2. Như E, prompt bản 2
 │   ├── finetuned_hybrid_q4b.yaml E3. Như E2, LLM Qwen3-4B 4-bit (llama.cpp)
+│   ├── finetuned_hybrid_api.yaml E4. Như E3, LLM là service bên ngoài (chuẩn OpenAI, base_url + api_key)
 │   └── production.yaml           Cấu hình chạy trên HF Space
 ├── results/
 │   ├── <tên config>.json         Chỉ số của từng cấu hình
@@ -123,7 +124,8 @@ uit-bot/
 │   └── answers/                  Câu trả lời để chấm tay (không commit)
 ├── app.py                        Giao diện Gradio
 ├── requirements.txt
-├── .env                          HF_TOKEN và biến môi trường bí mật (không commit)
+├── .env                          HF_TOKEN, LLM_API_KEY… (không commit; mẫu ở .env.example)
+├── .env.example                  Mẫu các biến môi trường cần đặt
 └── .gitignore                    Bỏ qua .venv/, .env, data/eval/, results/errors/, results/answers/, artifacts/, .claude/, cache
 ```
 
@@ -138,3 +140,19 @@ uit-bot/
 - Thứ tự đẩy lên: model, rồi build index bằng model đó và đẩy dataset, cuối cùng là Space.
 - LLM (`Qwen/Qwen3-4B` lượng tử 4-bit, GGUF, chạy bằng llama.cpp; chọn ở Giai đoạn 6) chạy ngay trong Space nên không cần API key. `HF_TOKEN` (khi repo model / dataset để private) đặt trong **Secrets** của Space, không đưa vào code.
 - Không đẩy lên Hub: file `.env`, PDF gốc, checkpoint trung gian, bộ test.
+
+### Dùng LLM qua service bên ngoài (tùy chọn)
+
+`configs/finetuned_hybrid_api.yaml` (`provider: openai`) gọi bất kỳ service nào theo chuẩn OpenAI `POST {base_url}/chat/completions`: OpenAI, OpenRouter, Groq, vLLM, Ollama… Không cần cài thêm thư viện (gọi bằng `httpx`), có stream. Đặt trong `.env` (hoặc Secrets của Space), không ghi key vào file config:
+
+```bash
+LLM_BASE_URL=https://api.openai.com/v1    # vd. Ollama: http://localhost:11434/v1
+LLM_API_KEY=...                           # để trống nếu service không cần key
+LLM_MODEL=...
+```
+
+```bash
+python app.py configs/finetuned_hybrid_api.yaml
+```
+
+Lưu ý: câu hỏi của người dùng và các đoạn quy định được gửi tới service đó. Cấu hình này chưa được đánh giá; muốn so với Qwen3-4B thì chạy `python -m src.evaluate configs/finetuned_hybrid_api.yaml --answers` rồi chấm như Giai đoạn 6.

@@ -144,8 +144,19 @@ def generate_answers(cfg: dict, test: list[dict], retriever, out: Path, force: b
         print(f"Đặt temperature = 0 (config ghi {cfg['llm']['temperature']}) để câu trả lời lặp lại được.")
         cfg["llm"]["temperature"] = 0
     rag = RAG(cfg, retriever=retriever)
+    # Ghi từng câu ra file tạm để chạy tiếp được khi bị ngắt (vd. LLM qua API mà mất mạng).
+    partial = out.with_suffix(".partial.jsonl")
+    done = {}
+    if partial.exists() and not force:
+        done = {r["id"]: r for r in map(json.loads, partial.open(encoding="utf-8"))}
+        print(f"Chạy tiếp: đã có {len(done)}/{len(test)} câu trong {partial.name}")
+    partial.parent.mkdir(parents=True, exist_ok=True)
+    pf = partial.open("a" if done else "w", encoding="utf-8")
     rows = []
     for i, q in enumerate(test, 1):
+        if q["id"] in done:
+            rows.append(done[q["id"]])
+            continue
         o = rag.invoke(q["question"])
         top = [d.metadata["chunk_id"] for d in o["docs"]]
         gold = set(q["gold_chunk_ids"])
@@ -156,12 +167,16 @@ def generate_answers(cfg: dict, test: list[dict], retriever, out: Path, force: b
             "answer": o["answer"], "seconds": o["seconds"], "tu_choi": int(REFUSAL in o["answer"].lower()),
             "dung": "", "trich_dan": "", "ghi_chu_cham": "",
         })
+        pf.write(json.dumps(rows[-1], ensure_ascii=False) + "\n")
+        pf.flush()
         print(f"[{i}/{len(test)}] {q['id']} {o['seconds']} giây")
+    pf.close()
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=ANSWER_COLS)
         w.writeheader()
         w.writerows(rows)
+    partial.unlink()
     print(f"\nĐã ghi {len(rows)} câu trả lời vào {out.relative_to(resolve('.'))}. Chấm cột dung, trich_dan rồi chạy:")
     print(f"    python -m src.evaluate --grade {out.relative_to(resolve('.'))}")
 

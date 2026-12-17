@@ -1,0 +1,36 @@
+# Như production (embedding fine-tune, hybrid [0.5, 0.5], prompt bản 2) nhưng LLM là một service bên ngoài
+# theo chuẩn OpenAI /chat/completions (OpenAI, OpenRouter, Groq, vLLM, Ollama…), gọi qua base_url + api_key.
+# Đặt trong .env (hoặc Secrets của Space), KHÔNG ghi api_key thẳng vào file này:
+#   LLM_BASE_URL=https://api.openai.com/v1       # vd. Ollama: http://localhost:11434/v1, OpenRouter: https://openrouter.ai/api/v1
+#   LLM_API_KEY=...                              # bỏ trống nếu service không cần key (Ollama, vLLM trên máy)
+#   LLM_MODEL=...                                # tên model theo service
+# Chạy: python -m src.rag configs/finetuned_hybrid_api.yaml "câu hỏi"   |   python app.py configs/finetuned_hybrid_api.yaml
+name: finetuned_hybrid_api
+embedding:
+  model: phongvt/uit-embedding-ft
+  revision: 1ca88a6a3847be09c51f3c07146e8be466d63cce   # cùng bản với index finetuned
+  max_seq_length: 8192        # xem configs/finetuned_hybrid.yaml
+  query_prefix: ""
+  device: cpu
+index_dir: artifacts/index/finetuned
+hub:
+  model_repo: phongvt/uit-embedding-ft
+  dataset_repo: phongvt/uit-regulations   # tải index về index_dir khi khởi động
+retriever:
+  mode: hybrid
+  vector_k: 10
+  bm25_k: 10
+  weights: [0.5, 0.5]         # vector, bm25
+  final_k: 5
+llm:
+  provider: openai            # service bên ngoài, chuẩn OpenAI
+  base_url: ${LLM_BASE_URL}
+  api_key: ${LLM_API_KEY}
+  model: ${LLM_MODEL}
+  temperature: 0.1
+  max_new_tokens: 512
+  timeout: 120                # giây
+  max_retries: 5              # thử lại khi lỗi mạng / 429 / 5xx (chờ 2, 4, 8, 16, 30 giây)
+  extra_body:                 # tham số riêng của service; vd. vLLM + Qwen3: {chat_template_kwargs: {enable_thinking: false}}
+    reasoning_effort: low     # model suy luận của OpenAI (đã đánh giá với gpt-6-luna); xóa nếu service không nhận
+  prompt_version: 2

@@ -1,6 +1,8 @@
-# Cấu hình chạy trên Hugging Face Space = finetuned_hybrid_q4b (chọn ở Giai đoạn 6, xem IMPLEMENTATION).
-# Hybrid [0.5, 0.5] thay vì vector: bền hơn với câu không dấu / viết tắt (tập val Hit@5 96,6 so với 92,0;
-# câu trả lời loại viết tắt đúng 47 % so với 37 %) và từ chối câu ngoài phạm vi tốt hơn (79 % so với 58 %).
+# Cấu hình chạy trên Hugging Face Space = finetuned_hybrid_q4b, chỉ khác device cpu (chọn ở Giai đoạn 6, xem IMPLEMENTATION).
+# - Embedding fine-tune + hybrid [0.5, 0.5]: bền hơn vector với câu không dấu / viết tắt (val Hit@5 96,6 so với 92,0)
+#   và từ chối câu ngoài phạm vi tốt hơn.
+# - LLM Qwen3-4B Q4_K_M (llama.cpp): bộ test đúng 76,9 %, trích dẫn đúng 88,0 % (Qwen3-1.7B: 55,6 % / 77,8 %).
+# - Prompt bản 2, enable_thinking tắt (bật chỉ hơn khoảng 1 câu trên dev mà chậm gấp khoảng 3,5 lần).
 name: production
 embedding:
   model: phongvt/uit-embedding-ft
@@ -23,11 +25,12 @@ llm:
   model: Qwen/Qwen3-4B-GGUF
   file: Qwen3-4B-Q4_K_M.gguf
   revision: bc640142c66e1fdd12af0bd68f40445458f3869b
-  tokenizer: Qwen/Qwen3-4B
+  tokenizer: Qwen/Qwen3-4B    # chỉ dùng chat template
+  tokenizer_revision: 1cfa9a7208912126459214e8b04321603b3df60c
   device: cpu                 # Space free chỉ có CPU (n_gpu_layers = 0)
   n_threads: 2                # Space CPU basic: 2 vCPU
   n_ctx: 8192
   temperature: 0.1
   max_new_tokens: 512
   enable_thinking: false      # tắt chế độ "suy nghĩ" của Qwen3 để trả lời trực tiếp
-  prompt_version: 2           # prompt bản 2, chọn ở Giai đoạn 6
+  prompt_version: 2

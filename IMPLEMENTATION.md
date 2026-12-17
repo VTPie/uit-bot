@@ -537,6 +537,23 @@ python -m src.evaluate --summary                          # → results/summary.
      4B hơn 1.7B ở 45 câu, kém ở 8 câu. Lỗi sinh giảm từ 51 xuống 28 câu. Khi chunk đúng có trong top 5, độ đúng từ 59 lên 82,5: khâu sinh không còn là nút thắt duy nhất. Câu ngoài phạm vi vẫn còn bị bịa (5/12: wifi, chuyển trường, vay vốn, môn GDTC). Độ ổn định chấm: câu trả lời 1.7B bản 2 chấm hai đợt trùng 115/120.
    - **Tốc độ chỉ dùng CPU** (M1, 2 luồng, không Metal, mô phỏng Space CPU basic): 31–66 giây/câu (5 câu). Space còn chậm hơn M1, nên **cần đo lại trên Space ở Giai đoạn 7**; nếu quá chậm: bật streaming trên giao diện, giảm `final_k` / `max_new_tokens`, hoặc nâng phần cứng Space.
    - **Thử bật `enable_thinking` (chỉ trên bộ dev):** tham số Qwen khuyến nghị cho chế độ này (temperature 0.6, top_p 0.95, top_k 20), `max_new_tokens` 4096; phần `<think>` tách bỏ trước khi chấm. Chấm mù chung với bản tắt suy nghĩ: đúng 83,8 so với 81,2; trích dẫn 85,0 so với 77,5; từ chối đúng ngoài phạm vi 90 so với 75 (10 câu); bật hơn ở 7 câu, kém ở 3. Mức chênh độ đúng chỉ tương đương 1 câu, nằm trong độ dao động của việc chấm (cùng câu trả lời bản tắt, hai đợt chấm cho 78,8 và 81,2). Model suy nghĩ bằng tiếng Anh, trung bình 476 token (tối đa 1871), nên chậm gấp khoảng 3,5 lần: 25,7 giây/câu trên Metal, khoảng 95 giây/câu trên CPU 2 luồng. → **Giữ `enable_thinking: false`**; không chạy bộ test.
+   - **Thêm `provider: openai`** (`src/rag.py`, lớp `OpenAICompatChat`): gọi service bên ngoài theo chuẩn OpenAI `/chat/completions` bằng `httpx` (không thêm thư viện), có invoke và stream, `base_url` / `api_key` / `model` lấy từ biến môi trường dạng `${LLM_BASE_URL}`; gửi thẳng message system / user thay vì chat template. Config mẫu `finetuned_hybrid_api.yaml`, mẫu biến môi trường `.env.example`. Đã thử với server giả lập (invoke, stream, không key, `extra_body`, lỗi 401, thiếu biến); chưa đánh giá với service thật.
+   - **Thử `gpt-6-luna` qua service bên ngoài (chỉ trên bộ dev):** `finetuned_hybrid_api.yaml`, `extra_body: {reasoning_effort: low}`, gọi qua một dịch vụ trung gian theo chuẩn OpenAI (chủ dự án đặt `LLM_BASE_URL` trong `.env`). Chấm mù chung với Qwen3-4B Q4:
+
+     | LLM (dev, 40 câu trong phạm vi + 10 ngoài phạm vi) | Đúng | Trích dẫn đúng | Từ chối đúng (ngoài phạm vi) | tinh_huong | van_noi | Giây/câu |
+     |---|---|---|---|---|---|---|
+     | Qwen3-4B Q4 (llama.cpp) | 77,5 | 75,0 | 70 | 70 | 65 | 7,3 (Metal); 31–66 (CPU 2 luồng) |
+     | **gpt-6-luna** (API) | **93,8** | **90,0** | **100** | **100** | **90** | 6,7 (1 câu 83 giây) |
+
+     gpt-6-luna hơn ở 15 câu, không kém câu nào; không bịa câu ngoài phạm vi nào (Qwen3-4B bịa 5 câu). Mức chênh lớn hơn nhiều so với độ dao động của việc chấm (Qwen3-4B qua 3 đợt chấm: 77,5–81,2). 3 câu cả hai cùng sai, chủ yếu do truy xuất (vd. thời hạn nộp KLTN "không quá 10 ngày" nằm ở Điều 9 nhưng bot lấy Phụ lục quy trình "t+20"). Chủ dự án đồng ý gửi bộ test qua service này (16/12/2026); kết quả ở mục dưới. Đánh đổi: dữ liệu câu hỏi đi qua bên thứ ba, phụ thuộc mạng / hạn mức, tốn phí (khoảng $0,0006 mỗi câu theo giá công bố), cần chống lạm dụng nếu Space công khai.
+   - **gpt-6-luna trên bộ test** (240 câu trả lời chấm mù chung một đợt với Qwen3-4B Q4; `evaluate` nay ghi từng câu ra `*.partial.jsonl` để chạy tiếp được khi mất mạng):
+
+     | LLM (prompt bản 2) | Đúng | Trích dẫn đúng | Từ chối đúng (ngoài phạm vi) | Đúng khi gold trong top 5 | trang_trong | van_noi | tinh_huong | viet_tat | Giây/câu |
+     |---|---|---|---|---|---|---|---|---|---|
+     | Qwen3-4B Q4 (llama.cpp) | 75,0 | 87,0 | 58,3 | 80,5 | 84,8 | 75,7 | 84,5 | 47,4 | 8,8 (Metal) |
+     | **gpt-6-luna** (API, `reasoning_effort: low`) | **91,7** | **92,6** | **100** | **98,5** | **95,7** | **91,9** | **98,3** | **76,3** | **5,1** |
+
+     gpt-6-luna hơn ở 37 câu, kém ở 4. Không bịa câu ngoài phạm vi nào (Qwen3-4B bịa 5/12). Khi chunk đúng có trong top 5, gần như luôn trả lời đúng (98,5): **nút thắt giờ là truy xuất** (7/11 câu mất điểm do truy xuất, như thời hạn nộp KLTN lấy nhầm Phụ lục, điều kiện KLTN của CTTT, lịch thi báo trước 30 ngày). Độ ổn định chấm: câu trả lời Qwen3-4B chấm hai đợt trùng 116/120 (76,9 và 75,0).
    - **Chọn cho production:** Qwen3-4B Q4 (`configs/production.yaml`: `provider: llamacpp`, `device: cpu`, `n_threads: 2`, prompt bản 2). Truy xuất vẫn là `finetuned_hybrid`.
 
 **Đầu ra:** `results/*.json`, `results/summary.md`, `results/answers/*.csv` (gitignored), phân tích lỗi ở trên, `configs/production.yaml` đã cập nhật.
@@ -550,11 +567,11 @@ python -m src.evaluate --summary                          # → results/summary.
 **Công việc**
 1. **Model repo:** embedding model fine-tune (đã push ở giai đoạn 5).
 2. **Dataset repo** (`phongvt/uit-regulations`): `data/chunks.jsonl` và nội dung `artifacts/index/finetuned/` (`faiss.index`, `faiss_meta.json`, `bm25.pkl`, `index_info.json`).
-3. **Space repo** (`phongvt/uit-bot`): `app.py`, `src/config.py`, `src/retriever.py`, `src/prompts.py`, `src/rag.py`, `configs/production.yaml`, `requirements-space.txt` (chỉ các thư viện cần cho serving), `README.md` có YAML header (`sdk: gradio`). Khi khởi động, app tải index từ dataset repo về `artifacts/index/finetuned/`.
+3. **Space repo** (`phongvt/uit-bot`): `app.py`, `src/config.py`, `src/retriever.py`, `src/prompts.py`, `src/rag.py`, `configs/production.yaml`, `requirements-space.txt` (chỉ các thư viện cần cho serving, gồm `llama-cpp-python`; nên dùng wheel dựng sẵn cho CPU, vì build từ mã nguồn trên Space rất lâu), `README.md` có YAML header (`sdk: gradio`). Khi khởi động, app tải index từ dataset repo về `artifacts/index/finetuned/`.
 4. Thêm Secret `HF_TOKEN` trong Space nếu repo model / dataset để private. LLM chạy ngay trong Space nên không cần API key.
 5. Khi khởi động, app kiểm tra `index_info.json` khớp với config.
 6. Giao diện: câu trả lời, nguồn trích dẫn, câu hỏi gợi ý, dòng lưu ý *"Thông tin mang tính tham khảo, vui lòng xác nhận với phòng ban liên quan"*.
-7. Thử trên Space: thời gian khởi động (tải embedding model và Qwen3-1.7B), thời gian trả lời của Qwen3-1.7B trên CPU. Nếu quá chậm, giảm `max_new_tokens` hoặc chuyển sang bản lượng tử hóa (GGUF, chạy bằng llama.cpp).
+7. Thử trên Space: thời gian khởi động (tải embedding model và file GGUF Qwen3-4B Q4_K_M 2,33 GB), thời gian trả lời trên CPU (trên M1 chỉ dùng CPU 2 luồng: 31–66 giây/câu). Nếu quá chậm: giao diện đã stream câu trả lời; giảm `final_k` / `max_new_tokens`, hoặc nâng phần cứng Space. Không quay lại Qwen3-1.7B nếu chưa cân nhắc: độ đúng giảm từ 76,9 xuống 55,6 (Giai đoạn 6).
 
 **Không đưa lên Hub:** `.env`, token, PDF gốc (trừ khi nhà trường cho phép), checkpoint trung gian, bộ test.
 

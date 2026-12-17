@@ -19,6 +19,7 @@ llm:
   file: Qwen3-4B-Q4_K_M.gguf  # lượng tử 4-bit, 2,33 GB
   revision: bc640142c66e1fdd12af0bd68f40445458f3869b
   tokenizer: Qwen/Qwen3-4B    # chỉ dùng chat template (enable_thinking)
+  tokenizer_revision: 1cfa9a7208912126459214e8b04321603b3df60c
   device: mps                 # mps: đẩy hết lớp lên GPU Metal; cpu: chỉ CPU (Space)
   n_ctx: 8192
   temperature: 0.1

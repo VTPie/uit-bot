@@ -1,7 +1,7 @@
 """Giao diện Gradio của UIT Bot (chạy trên máy và trên Hugging Face Space).
 
-Chạy: python app.py [configs/production.yaml]
-      python app.py configs/baseline_hybrid.yaml      # trên máy, trước khi có model fine-tune
+Chạy: python app.py [configs/production.yaml]          # như trên Space: Qwen3-4B Q4 chỉ dùng CPU, 2 luồng
+      python app.py configs/finetuned_hybrid_q4b.yaml  # trên Mac: cùng cấu hình, chạy GPU Metal (nhanh hơn)
 
 Mỗi câu hỏi được trả lời độc lập (chưa dùng lịch sử hội thoại để truy xuất).
 """

@@ -6,6 +6,9 @@ Trả về cả câu trả lời lẫn các chunk đã lấy, để giao diện 
 
 LLM chạy local: Qwen/Qwen3-1.7B qua HuggingFacePipeline (provider: local), hoặc file GGUF lượng tử hóa
 qua llama.cpp (provider: llamacpp, vd. Qwen3-4B Q4_K_M), nhanh và nhẹ hơn trên CPU.
+Hoặc gọi một service bên ngoài theo chuẩn OpenAI /chat/completions (provider: openai), có base_url và
+api_key: OpenAI, OpenRouter, Groq, vLLM, Ollama… Khi đó gửi thẳng danh sách message (system, user), không
+dùng chat template của tokenizer.
 
 Lưu ý: không dùng ChatHuggingFace. Lớp này gọi apply_chat_template mà không truyền
 enable_thinking=False, nên Qwen3 luôn "suy nghĩ" (<think>…, bằng tiếng Anh) trước khi trả lời.
@@ -28,13 +31,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import time
 from pathlib import Path
 from typing import Any, Iterator
 
+from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.language_models.llms import LLM
+from langchain_core.messages import AIMessage, AIMessageChunk, convert_to_openai_messages
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.outputs import GenerationChunk
+from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResult, GenerationChunk
 from langchain_core.runnables import RunnableLambda, RunnableParallel, RunnablePassthrough
 
 from src.config import load_config
@@ -47,12 +54,15 @@ def load_llm(lcfg: dict):
 
     provider: local     transformers (HuggingFacePipeline), model là repo Hugging Face
               llamacpp  file GGUF chạy bằng llama.cpp (load_llamacpp)
+              openai    service bên ngoài theo chuẩn OpenAI (load_openai); tokenizer trả về None
     """
     provider = lcfg.get("provider", "local")
     if provider == "llamacpp":
         return load_llamacpp(lcfg)
+    if provider == "openai":
+        return load_openai(lcfg)
     if provider != "local":
-        raise ValueError(f"llm.provider '{provider}' chưa hỗ trợ (local, llamacpp)")
+        raise ValueError(f"llm.provider '{provider}' chưa hỗ trợ (local, llamacpp, openai)")
 
     import torch
     from langchain_huggingface import HuggingFacePipeline
@@ -137,6 +147,112 @@ class LlamaCppLLM(LLM):
             yield GenerationChunk(text=text)
 
 
+def expand_env(value: Any, field: str, required: bool = True) -> Any:
+    """Thay ${TÊN_BIẾN} bằng giá trị biến môi trường (đọc từ .env hoặc Secrets của Space).
+    required=False: biến chưa đặt thì thay bằng chuỗi rỗng."""
+    if not isinstance(value, str):
+        return value
+
+    def sub(m: re.Match) -> str:
+        v = os.getenv(m.group(1))
+        if not v and required:
+            raise ValueError(f"llm.{field}: chưa đặt biến môi trường {m.group(1)} (trong .env hoặc Secrets của Space)")
+        return v or ""
+
+    return re.sub(r"\$\{(\w+)\}", sub, value)
+
+
+def load_openai(lcfg: dict):
+    """Service bên ngoài theo chuẩn OpenAI. Config: base_url, api_key, model, temperature, max_new_tokens,
+    timeout, extra_body. base_url / api_key / model nhận dạng ${TÊN_BIẾN}: nên để api_key trong .env, không
+    ghi thẳng vào file config (file config được commit)."""
+    base_url = expand_env(lcfg.get("base_url"), "base_url")
+    if not base_url:
+        raise ValueError("llm.base_url bắt buộc với provider openai")
+    llm = OpenAICompatChat(
+        base_url=base_url.rstrip("/"),
+        api_key=expand_env(lcfg.get("api_key"), "api_key", required=False) or None,
+        model=expand_env(lcfg["model"], "model"),
+        temperature=lcfg.get("temperature", 0) or 0.0,
+        max_tokens=lcfg.get("max_new_tokens", 512),
+        timeout=lcfg.get("timeout", 120),
+        extra_body=lcfg.get("extra_body") or {},
+        max_retries=lcfg.get("max_retries", 5),
+    )
+    return None, llm
+
+
+class OpenAICompatChat(BaseChatModel):
+    """Chat model của LangChain gọi POST {base_url}/chat/completions (chuẩn OpenAI) bằng httpx,
+    hỗ trợ invoke và stream (SSE). Không cần thư viện openai."""
+
+    base_url: str
+    api_key: str | None = None
+    model: str
+    temperature: float = 0.0
+    max_tokens: int = 512
+    timeout: float = 120
+    extra_body: dict = {}
+    max_retries: int = 5
+
+    @property
+    def _llm_type(self) -> str:
+        return "openai-compatible"
+
+    def _request(self, messages, stop, stream: bool) -> dict:
+        body = {"model": self.model, "messages": convert_to_openai_messages(messages),
+                "temperature": self.temperature, "max_tokens": self.max_tokens, "stream": stream, **self.extra_body}
+        if stop:
+            body["stop"] = stop
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        return {"method": "POST", "url": f"{self.base_url}/chat/completions", "json": body, "headers": headers,
+                "timeout": self.timeout}
+
+    @staticmethod
+    def _check(r) -> None:
+        if r.status_code >= 400:
+            r.read()
+            raise RuntimeError(f"API trả lỗi {r.status_code} từ {r.request.url}: {r.text[:500]}")
+
+    def _generate(self, messages, stop=None, run_manager=None, **kwargs: Any) -> ChatResult:
+        import httpx
+
+        for attempt in range(self.max_retries + 1):  # thử lại khi lỗi mạng, 429 hoặc 5xx
+            try:
+                r = httpx.request(**self._request(messages, stop, stream=False))
+                if r.status_code != 429 and r.status_code < 500:
+                    break
+            except httpx.TransportError:
+                if attempt == self.max_retries:
+                    raise
+            time.sleep(min(2 ** (attempt + 1), 30))  # 2, 4, 8, 16, 30 giây
+        self._check(r)
+        data = r.json()
+        text = data["choices"][0]["message"].get("content") or ""
+        return ChatResult(generations=[ChatGeneration(message=AIMessage(content=text))],
+                          llm_output={"usage": data.get("usage"), "model": data.get("model")})
+
+    def _stream(self, messages, stop=None, run_manager=None, **kwargs: Any) -> Iterator[ChatGenerationChunk]:
+        import httpx
+
+        with httpx.stream(**self._request(messages, stop, stream=True)) as r:
+            self._check(r)
+            for line in r.iter_lines():
+                if not line.startswith("data:"):
+                    continue
+                payload = line[5:].strip()
+                if payload == "[DONE]":
+                    break
+                choices = json.loads(payload).get("choices") or []
+                text = (choices[0].get("delta") or {}).get("content") if choices else None
+                if text:
+                    if run_manager:
+                        run_manager.on_llm_new_token(text)
+                    yield ChatGenerationChunk(message=AIMessageChunk(content=text))
+
+
 class RAG:
     def __init__(self, cfg: dict, retriever=None, llm: tuple | None = None):
         self.cfg = cfg
@@ -149,9 +265,12 @@ class RAG:
             answer=answer
         )
 
-    def to_prompt(self, x: dict) -> str:
+    def to_prompt(self, x: dict) -> str | list[dict]:
+        messages = build_messages(x["question"], x["docs"], self.prompt_version)
+        if self.tok is None:  # service bên ngoài (provider: openai): gửi thẳng danh sách message
+            return messages
         return self.tok.apply_chat_template(
-            build_messages(x["question"], x["docs"], self.prompt_version),
+            messages,
             tokenize=False,
             add_generation_prompt=True,
             enable_thinking=self.enable_thinking,
